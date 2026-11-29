@@ -1,6 +1,6 @@
 services:
   snipo:
-    image: "ghcr.io/mohamedelashri/snipo:2.2.6@sha256:e62a8d82f1e80fc63da7f12dffa6cd561320fa5768c8149434f599f87043fcec"
+    image: "ghcr.io/mohamedelashri/snipo:2.2.7@sha256:ca0ea589e0466d0e85ac0cad5dbfc7b1e07284f032c9212cafb82657f1290d16"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "1000:1000"
