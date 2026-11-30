@@ -1,6 +1,6 @@
 services:
   elizabeth:
-    image: "yunique001/elizabeth:2.0.2@sha256:7075becf9fec4d17a9abde0cc98a669a3ff91d4de4d2ec97c05369e95b62c8a9"
+    image: "yunique001/elizabeth:2.0.3@sha256:0ebc53c7068d21152ab19b156622290484c74899f205d409b2771e92236a791d"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     init: true
