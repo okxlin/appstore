@@ -2,7 +2,7 @@ services:
   tianji:
     container_name: ${CONTAINER_NAME}
     restart: always
-    image: moonrailgun/tianji:2.0.0
+    image: moonrailgun/tianji:2.1.0
     networks:
       - 1panel-network
     ports:
