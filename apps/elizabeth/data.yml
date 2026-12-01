@@ -21,6 +21,8 @@ additionalProperties:
     zh-Hant: "以 Rust 與 Next.js 構建的極簡、安全即時檔案與訊息分享房間"
     zh: "基于 Rust 与 Next.js 构建的极简、安全实时文件与消息共享房间"
     tr: "Rust ve Next.js ile oluşturulmuş minimal, güvenli gerçek zamanlı dosya ve mesaj paylaşım odaları"
+    fa: "اتاق‌های حداقلی و امن برای اشتراک‌گذاری بلادرنگ فایل و پیام، ساخته‌شده با Rust و Next.js"
+    lo: "ຫ້ອງແບ່ງປັນໄຟລ໌ ແລະຂໍ້ຄວາມແບບທັນທີທີ່ງ່າຍ ແລະປອດໄພ ສ້າງດ້ວຍ Rust ແລະ Next.js"
   type: website
   crossVersionUpdate: true
   limit: 0
