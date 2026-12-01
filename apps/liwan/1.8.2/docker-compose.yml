@@ -1,6 +1,6 @@
 services:
   liwan:
-    image: "ghcr.io/explodingcamera/liwan:1.8.2@sha256:a87a131a227b3dbdf1487b999aff35a605aeb37382a1e421b3c501924270db21"
+    image: "ghcr.io/explodingcamera/liwan:1.9.0@sha256:8c56504d72487be6544bd7ad788da90fbac24de17f1a8da74c8d29e85e067ad3"
     container_name: ${CONTAINER_NAME}
     ports:
       - "${PANEL_APP_PORT_HTTP}:9042"
