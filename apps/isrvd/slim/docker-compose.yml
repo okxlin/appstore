@@ -1,6 +1,6 @@
 services:
   isrvd:
-    image: "rehiy/isrvd:slim@sha256:aae5cf8a0fe674535a0795a05a364b61a65daa993bb4191c199c269d74a49c4a"
+    image: "rehiy/isrvd:slim@sha256:99e11adb22fc8847745f2f270b93d7d87b71db2819f41a7623b6ade20953ad8e"
     container_name: ${CONTAINER_NAME}
     entrypoint:
       - /data/conf/app-entrypoint.sh
