@@ -1,6 +1,6 @@
 services:
   dagu:
-    image: "ghcr.io/dagucloud/dagu:2.28.0"
+    image: "ghcr.io/dagucloud/dagu:2.28.1"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
