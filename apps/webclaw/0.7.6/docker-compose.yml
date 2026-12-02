@@ -1,6 +1,6 @@
 services:
   webclaw:
-    image: "ghcr.io/0xmassi/webclaw:v0.7.5@sha256:eae3489b12ba12284c4fbf254d2e67706f7ab63d395a2e98163216fd4740226d"
+    image: "ghcr.io/0xmassi/webclaw:v0.7.6@sha256:98bffc287b9860fa7188735ab8193b84d370f57a38c1e0788446ff1f769d9bfc"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     command:
