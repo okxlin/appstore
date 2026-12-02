@@ -1,6 +1,6 @@
 services:
   insomnia-kasm:
-    image: "kasmweb/insomnia:1.19.0-rolling-weekly@sha256:11d8f07b5654a9491f24d0819347ab1af4b39de1da81f93f209f4039f3116dc9"
+    image: "kasmweb/insomnia:1.19.0-rolling-weekly@sha256:f732532a4bc66d4270fa5693aaa50bfb428fc9c165a04479e0aa6482bbaea750"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
