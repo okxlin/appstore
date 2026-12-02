@@ -1,6 +1,6 @@
 services:
   pulse:
-    image: "docker.io/rcourtman/pulse:6.9.0@sha256:837e91b8e4310529cae15effa0cab5a3644c966c536237d04fe8cf4c160c2bdb"
+    image: "docker.io/rcourtman/pulse:6.10.0@sha256:d5df06f9f4746e7262af5050fd72c54adbda4d0560f59f065e2c00e4c39b2ea2"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "1000:1000"
