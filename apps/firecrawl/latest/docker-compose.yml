@@ -127,7 +127,7 @@ services:
       createdBy: "Apps"
 
   firecrawl-postgres:
-    image: "ghcr.io/firecrawl/nuq-postgres@sha256:d719b36160eac2fcbe16dc7e7360ddb9c82c40ea5da183d07bf4a755c6a0b2ae"
+    image: "ghcr.io/firecrawl/nuq-postgres@sha256:ee267d9b736b15939c8306029d138ec98b38896bcdfb62f7aaa54f5118b61426"
     container_name: ${CONTAINER_NAME}-postgres
     restart: always
     networks:
