@@ -1,6 +1,7 @@
 services:
   pterodactyl-china:
     image: ghcr.io/pterodactyl-china/panel:latest
+    # Keep external_id nullable; the upstream migration can restore it as NOT NULL.
     command: >
       /bin/sh -ec "
       cd /app;
@@ -13,6 +14,7 @@ services:
       else
         php artisan migrate --force;
       fi;
+      php artisan tinker --execute='if (DB::table(\"information_schema.columns\")->where(\"TABLE_SCHEMA\", DB::connection()->getDatabaseName())->where(\"TABLE_NAME\", \"users\")->where(\"COLUMN_NAME\", \"external_id\")->value(\"IS_NULLABLE\") !== \"YES\") { DB::statement(\"ALTER TABLE users MODIFY external_id VARCHAR(191) NULL DEFAULT NULL\"); }';
       if [ ! -f /app/var/initialized ]; then
         php artisan p:user:make --email=${MAIL_FROM} --username=admin --password=123456 --admin=1 --name-first=admin --name-last=admin;
         touch /app/var/initialized;
