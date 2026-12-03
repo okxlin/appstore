@@ -1,6 +1,6 @@
 services:
   codex2api:
-    image: "ghcr.io/james-6-23/codex2api:3.2.5@sha256:a7e62c358429502d6381435afa09c566199e261332334a38f5ac61ede8641c7c"
+    image: "ghcr.io/james-6-23/codex2api:3.2.6@sha256:91bab8319c44cec88beb3df19d33894cf3552981bed7ca3a73a92f2ae16fbd0f"
     container_name: ${CONTAINER_NAME}
     restart: always
     security_opt:
