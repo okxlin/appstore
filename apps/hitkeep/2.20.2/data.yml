@@ -65,3 +65,21 @@ additionalProperties:
         pt-br: Diretorio de dados
       required: true
       type: text
+    - default: ""
+      edit: true
+      envKey: HITKEEP_LEGACY_VOLUME
+      labelEn: Legacy Database Volume (advanced; usually leave blank)
+      labelZh: 旧数据库卷名（高级设置，通常留空）
+      label:
+        en: Legacy Database Volume (advanced; usually leave blank)
+        zh: 旧数据库卷名（高级设置，通常留空）
+        zh-Hant: 舊資料庫磁碟區名稱（進階設定，通常留空）
+        ja: 旧データベースボリューム名（詳細設定、通常は空欄）
+        ko: 기존 데이터베이스 볼륨 이름 (고급 설정, 보통 비워 둠)
+        ru: Имя старого тома базы данных (дополнительно; обычно не заполнять)
+        ms: Nama volum pangkalan data lama (lanjutan; biasanya kosongkan)
+        pt-br: Nome do volume antigo do banco de dados (avançado; normalmente deixe em branco)
+        es-es: Nombre del volumen de base de datos anterior (avanzado; normalmente déjelo vacío)
+        tr: Eski veritabanı birim adı (gelişmiş; genellikle boş bırakın)
+      required: false
+      type: text

@@ -116,3 +116,19 @@ fi
 
 [[ "$(stat -c '%u:%g' "$DATA_DIR_ABS")" == "65532:65532" ]] || \
   fail "HITKEEP_DATA_DIR must be owned by UID/GID 65532:65532"
+
+DB_DIR="${DATA_DIR_ABS}/database"
+[[ ! -L "$DB_DIR" ]] || fail "HitKeep database directory must not be a symbolic link"
+if [[ -e "$DB_DIR" && ! -d "$DB_DIR" ]]; then
+  fail "HitKeep database path must be a directory"
+fi
+if [[ -e "$DB_DIR" && "$(stat -c '%u:%g' "$DB_DIR")" != "65532:65532" ]]; then
+  rmdir -- "$DB_DIR" || fail "Existing HitKeep database directory must be owned by UID/GID 65532:65532"
+fi
+if [[ ! -e "$DB_DIR" ]]; then
+  install -d -m 0750 -- "$DB_DIR"
+  chown 65532:65532 -- "$DB_DIR"
+fi
+
+[[ "$(stat -c '%u:%g' "$DB_DIR")" == "65532:65532" ]] || \
+  fail "HitKeep database directory must be owned by UID/GID 65532:65532"

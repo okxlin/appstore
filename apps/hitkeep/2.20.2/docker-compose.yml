@@ -1,6 +1,6 @@
 services:
   hitkeep:
-    image: "docker.io/pascalebeier/hitkeep:2.20.1@sha256:d2591b969d002f940e09ab30169cf6267244d073831647155ac721bf8343bda0"
+    image: "docker.io/pascalebeier/hitkeep:2.20.2@sha256:f14417db5dbd3de75cb7bc67e7a8ee9f1b7bf64ea7afadc2962e136e128dedca"
     container_name: ${CONTAINER_NAME}
     ports:
       - "${PANEL_APP_PORT_HTTP}:8080"
@@ -18,6 +18,7 @@ services:
     restart: unless-stopped
     volumes:
       - "${HITKEEP_DATA_DIR}:/var/lib/hitkeep"
+      - "${HITKEEP_DATA_DIR}/database:/var/lib/hitkeep/data"
     networks:
       - 1panel-network
 
