@@ -80,22 +80,6 @@ additionalProperties:
         pt-br: 'IP de destino'
       required: false
       type: text
-    - default: tailscale
-      edit: true
-      envKey: TS_KUBE_SECRET
-      labelEn: Kubernetes Secret Name
-      labelZh: Kubernetes 密钥名称
-      label:
-        en: 'Kubernetes Secret Name'
-        zh: 'Kubernetes 密钥名称'
-        zh-Hant: 'Kubernetes 密鑰名稱'
-        ja: 'Kubernetes シークレット名'
-        ko: 'Kubernetes 시크릿 이름'
-        ru: 'Имя секрета Kubernetes'
-        ms: 'Nama Secret Kubernetes'
-        pt-br: 'Nome do Secret do Kubernetes'
-      required: false
-      type: text
     - default: my-tailscale-node
       edit: true
       envKey: TS_HOSTNAME
