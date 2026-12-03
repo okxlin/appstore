@@ -1,6 +1,6 @@
 services:
   downtify:
-    image: "ghcr.io/henriquesebastiao/downtify:3.14.0@sha256:5f288efa615440aaa441798015de640da037e85e42d9ed790eb0138b5992eabd"
+    image: "ghcr.io/henriquesebastiao/downtify:3.15.0@sha256:ee4dabdf9cec3b99342f6b222bbb5b94c65ace723f080df8f5a7c92c46b03b52"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "1000:1000"
