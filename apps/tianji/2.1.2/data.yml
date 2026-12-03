@@ -49,7 +49,6 @@ additionalProperties:
         ms: 'Nombor port pangkalan data'
         pt-br: 'Número da porta do banco de dados'
       required: true
-      rule: paramPort
       type: number
     - default: tianji
       edit: true
