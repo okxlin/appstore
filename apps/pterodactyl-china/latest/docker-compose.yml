@@ -2,12 +2,22 @@ services:
   pterodactyl-china:
     image: ghcr.io/pterodactyl-china/panel:latest
     command: >
-      /bin/sh -c "
+      /bin/sh -ec "
+      cd /app;
+      rm -f database/schema/mysql-schema.sql;
+      migration_seed_hash=$$(find database/migrations database/Seeders -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f1);
+      if [ ! -f /app/var/.migration-seed-fingerprint ] || [ $$migration_seed_hash != $$(cat /app/var/.migration-seed-fingerprint) ]; then
+        php artisan migrate --seed --force;
+        printf '%s\n' $$migration_seed_hash > /app/var/.migration-seed-fingerprint.tmp;
+        mv /app/var/.migration-seed-fingerprint.tmp /app/var/.migration-seed-fingerprint;
+      else
+        php artisan migrate --force;
+      fi;
       if [ ! -f /app/var/initialized ]; then
         php artisan p:user:make --email=${MAIL_FROM} --username=admin --password=123456 --admin=1 --name-first=admin --name-last=admin;
         touch /app/var/initialized;
       fi;
-      supervisord -n -c /etc/supervisord.conf"
+      exec supervisord -n -c /etc/supervisord.conf"
     container_name: ${CONTAINER_NAME}
     environment:
       - USER_UID=${USER_UID}
