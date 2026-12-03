@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ENV_FILE="${ENV_FILE:-./.env}"
-MASTODON_IMAGE="lscr.io/linuxserver/mastodon:4.6.4"
+MASTODON_IMAGE="lscr.io/linuxserver/mastodon:5.0.0"
 LEGACY_DB_PASSWORD="mastodon-change-me"
 LEGACY_ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY="fGWkJDBwyRYhILyO7akZGLSSz0gAjPpo"
 LEGACY_ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY="Z8BE3tc3XnmUr0MbRexRiPN7vcP52VX0"
@@ -11,24 +11,6 @@ LEGACY_SECRET_KEY_BASE="ae3ab77b9a041a4d760126dba8c4e24a33bdfcec7fdbadf3d973baf9
 LEGACY_OTP_SECRET="b3d6069b87df718c733a1b17a9adcbd7705b76ba0b48dd3f3ce58870dd52bed0d32d947a43a4eadac4230d508e11df0cee6f59ed85e40670134a52545f1131ac"
 LEGACY_VAPID_PRIVATE_KEY="1eF670mQsgs_-W_eb06ZZ46apD4qVDYNvFWu9eGWc7E="
 LEGACY_VAPID_PUBLIC_KEY="BOOqXKvCVA9tb8Bas05sdez6fGavnA5SrDJe88s7FMeIu7txiQ5sOqOZqKIpTSS_xmm5Wkd_MKHqj2UCQIwl9_8="
-
-ensure_env_default() {
-  local key="$1"
-  local value="$2"
-
-  if [[ ! -f "$ENV_FILE" ]]; then
-    echo "$ENV_FILE not found; skipped $key migration"
-    return
-  fi
-
-  if grep -qE "^${key}=" "$ENV_FILE"; then
-    echo "$key already exists"
-    return
-  fi
-
-  printf '%s=%s\n' "$key" "$value" >> "$ENV_FILE"
-  echo "Added $key"
-}
 
 read_env_value() {
   local key="$1"
@@ -238,14 +220,17 @@ if [[ -f "$ENV_FILE" ]]; then
     write_cache_value "$VAPID_PRIVATE_KEY_CACHE" "$(extract_generator_value "$vapid_output" "VAPID_PRIVATE_KEY")"
     write_cache_value "$VAPID_PUBLIC_KEY_CACHE" "$(extract_generator_value "$vapid_output" "VAPID_PUBLIC_KEY")"
   fi
-
-  ensure_env_default "REDIS_HOST" "mastodon-redis"
-  ensure_env_default "REDIS_PORT" "6379"
-  ensure_env_default "DB_HOST" "mastodon-db"
-  ensure_env_default "DB_PORT" "5432"
-  ensure_env_default "DB_USER" "mastodon"
-  ensure_env_default "DB_NAME" "mastodon"
-  ensure_env_default "MASTODON_PROMETHEUS_EXPORTER_ENABLED" "false"
-else
-  echo "$ENV_FILE not found; skipped LinuxServer environment migration"
 fi
+
+paths=(
+  "${CONFIG_PATH:-./data/config}"
+  "${DB_DATA_PATH:-./data/db}"
+  "${REDIS_DATA_PATH:-./data/redis}"
+)
+
+mkdir -p "${paths[@]}"
+for path in "${paths[@]}"; do
+  case "$path" in
+    ./*|../*) chown -R 1000:1000 "$path" 2>/dev/null || true ;;
+  esac
+done

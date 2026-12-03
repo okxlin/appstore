@@ -34,6 +34,10 @@ Mastodon 是由 LinuxServer.io 打包维护的 ActivityPub 社交网络服务，
 
 升级或迁移前，请在 1Panel 中备份上述数据目录。
 
+## 5.0.0 升级说明
+
+从 4.7.6 升级到 5.0.0 是主版本升级。上游发布说明标记了数据库迁移和 streaming 服务重启。升级前请在 1Panel 中备份并确认可恢复 `CONFIG_PATH`、`DB_DATA_PATH` 和 `REDIS_DATA_PATH`。等待新版本完成启动后再使用实例，不要让旧版本与新版本同时连接同一数据库。数据库迁移完成后，不要只切回 4.7.6 镜像；如需回滚，请停止应用、恢复升级前的三份数据备份，再启动旧版本。详见 [Mastodon 5.0.0 发布说明](https://github.com/mastodon/mastodon/releases/tag/v5.0.0)。
+
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
@@ -69,6 +73,10 @@ Mastodon 是由 LinuxServer.io 打包维护的 ActivityPub 社交网络服务，
 ## Introduction
 
 Mastodon is an ActivityPub social network server packaged and maintained by LinuxServer.io for running an independent federated social instance.
+
+## Upgrade notes
+
+Upgrading from 4.7.6 to 5.0.0 is a major release change. The upstream release notes flag database migrations and a streaming-server restart. Before upgrading, make and verify 1Panel backups of `CONFIG_PATH`, `DB_DATA_PATH`, and `REDIS_DATA_PATH`. Wait for the new version to finish starting before using the instance, and do not run old and new versions against the same database at the same time. After database migration, do not roll back by changing only the image tag; stop the app, restore all three pre-upgrade data backups, and then start the old version. See the [Mastodon 5.0.0 release notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.0).
 
 ## Features
 
