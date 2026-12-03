@@ -32,7 +32,6 @@ additionalProperties:
         ms: 'Port Perkhidmatan Pangkalan Data Postgres'
         pt-br: 'Porta do Serviço de Banco de Dados Postgres'
       required: true
-      rule: paramPort
       type: number
     - default: bytebase
       edit: true
