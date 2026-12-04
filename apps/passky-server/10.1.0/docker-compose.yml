@@ -1,6 +1,6 @@
 services:
   passky-server:
-    image: "rabbitcompany/passky-server:10.0.0@sha256:0c4c49a2b6e7f5e9224b2cb9942163c23634c383544bb2323446de14a05bf7a9"
+    image: "rabbitcompany/passky-server:10.1.0@sha256:133fd590f3d2d4ed5bd02248c9be6680802c2f3d1023f3693f2af40e70191c42"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
@@ -26,12 +26,6 @@ services:
       - TZ=${TIME_ZONE}
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - SETUID
-      - SETGID
-      - NET_BIND_SERVICE
     tmpfs:
       - /tmp:nodev,noexec,nosuid,mode=1777
     volumes:
