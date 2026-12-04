@@ -7,11 +7,39 @@ fail() {
 }
 
 [[ "$(id -u)" == "0" ]] || fail "APP_DATA_DIR ownership setup must run as root"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+APP_INSTALL_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd -P)"
+APP_VERSION_DIR="$APP_INSTALL_DIR"
+# 1Panel does not export .env values to lifecycle scripts; parse only this path value.
+if [[ -z "${APP_DATA_DIR:-}" && -f "$APP_INSTALL_DIR/.env" ]]; then
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    [[ "$line" =~ ^[[:space:]]*APP_DATA_DIR[[:space:]]*= ]] || continue
+
+    value="${line#*=}"
+    value="${value#"${value%%[![:space:]]*}"}"
+    value="${value%"${value##*[![:space:]]}"}"
+    first_char="${value:0:1}"
+    last_char="${value: -1}"
+    if [[ "$first_char" == "\"" || "$first_char" == "'" ]]; then
+      [[ "$last_char" == "$first_char" ]] || fail "APP_DATA_DIR in .env has unmatched quotes"
+      value="${value:1:${#value}-2}"
+      [[ "$value" != *"$first_char"* ]] || fail "APP_DATA_DIR in .env uses unsupported quoting"
+      case "$value" in
+        *\\*) fail "APP_DATA_DIR in .env uses unsupported escaping" ;;
+      esac
+    else
+      value="${value%%[[:space:]]#*}"
+      value="${value%"${value##*[![:space:]]}"}"
+      [[ "$value" != \#* ]] || value=""
+    fi
+    [[ "$value" != *'$'* ]] || fail "APP_DATA_DIR in .env must be a literal path"
+    APP_DATA_DIR="$value"
+    break
+  done < "$APP_INSTALL_DIR/.env"
+fi
 APP_DATA_DIR="${APP_DATA_DIR:-./data}"
 [[ -n "$APP_DATA_DIR" ]] || fail "APP_DATA_DIR must not be empty"
-
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-APP_VERSION_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd -P)"
 mkdir -p -- "$APP_DATA_DIR"
 APP_DATA_DIR="$(cd -- "$APP_DATA_DIR" && pwd -P)"
 CURRENT_DIR="$(pwd -P)"
