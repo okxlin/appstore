@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p "${APP_DATA_DIR:-./data}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+exec bash "$SCRIPT_DIR/ensure-data-owner.sh"
