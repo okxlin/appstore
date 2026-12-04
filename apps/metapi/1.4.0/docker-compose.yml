@@ -1,6 +1,7 @@
 services:
   metapi:
     image: "1467078763/metapi:v1.4.0"
+    container_name: ${CONTAINER_NAME}
     ports:
       - "${PANEL_APP_PORT_HTTP}:4000"
     environment:

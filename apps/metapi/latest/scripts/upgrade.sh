@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Reserved for future migrations.
-exit 0
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+exec bash "$SCRIPT_DIR/ensure-data-owner.sh"
