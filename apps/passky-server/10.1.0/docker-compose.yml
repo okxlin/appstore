@@ -26,12 +26,6 @@ services:
       - TZ=${TIME_ZONE}
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - SETUID
-      - SETGID
-      - NET_BIND_SERVICE
     tmpfs:
       - /tmp:nodev,noexec,nosuid,mode=1777
     volumes:
