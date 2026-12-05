@@ -1,0 +1,200 @@
+additionalProperties:
+  formFields:
+  - default: 18080
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Web port
+    labelZh: Web 端口
+    label:
+      en: Web port
+      zh: Web 端口
+      zh-hant: Web 連接埠
+      ja: ウェブポート
+      ko: 웹 포트
+      ru: Веб-порт
+      ms: Port web
+      pt-br: Porta web
+      tr: Web bağlantı noktası
+      es-es: Puerto web
+      fa: درگاه وب
+      lo: ພອດເວັບ
+      zh-Hant: Web 連接埠
+      pt-BR: Porta web
+      es-ES: Puerto web
+    description:
+      en: Local HTTP port; use a reverse proxy or SSH tunnel for remote access.
+      zh: 本机 HTTP 端口；远程访问请使用反向代理或 SSH 隧道。
+      zh-hant: 本機 HTTP 連接埠；遠端存取請使用反向代理或 SSH 通道。
+      ja: ローカルHTTPポート。リモート接続にはリバースプロキシまたはSSHトンネルを使います。
+      ko: 로컬 HTTP 포트입니다. 원격 접속에는 리버스 프록시 또는 SSH 터널을 사용하세요.
+      ru: Локальный HTTP-порт; для удалённого доступа используйте обратный прокси
+        или SSH-туннель.
+      ms: Port HTTP setempat; gunakan proksi songsang atau terowong SSH untuk akses
+        jauh.
+      pt-br: Porta HTTP local; use um proxy reverso ou túnel SSH para acesso remoto.
+      tr: Yerel HTTP bağlantı noktası; uzaktan erişim için ters proxy veya SSH tüneli
+        kullanın.
+      es-es: Puerto HTTP local; use un proxy inverso o un túnel SSH para el acceso
+        remoto.
+      fa: درگاه HTTP محلی؛ برای دسترسی از راه دور از پراکسی معکوس یا تونل SSH استفاده
+        کنید.
+      lo: ພອດ HTTP ພາຍໃນເຄື່ອງ; ໃຊ້ພຣັອກຊີຍ້ອນກັບ ຫຼື ອຸໂມງ SSH ເພື່ອເຂົ້າເຖິງຈາກໄລຍະໄກ.
+      zh-Hant: 本機 HTTP 連接埠；遠端存取請使用反向代理或 SSH 通道。
+      pt-BR: Porta HTTP local; use um proxy reverso ou túnel SSH para acesso remoto.
+      es-ES: Puerto HTTP local; use un proxy inverso o un túnel SSH para el acceso
+        remoto.
+    required: true
+    type: number
+    rule: paramPort
+  - default: 127.0.0.1,localhost,[::1]
+    edit: true
+    envKey: SITEWATCHER_WEB_ALLOWED_HOSTS
+    labelEn: Allowed hosts
+    labelZh: 允许访问的主机
+    label:
+      en: Allowed hosts
+      zh: 允许访问的主机
+      zh-hant: 允許存取的主機
+      ja: 許可するホスト
+      ko: 허용 호스트
+      ru: Разрешённые хосты
+      ms: Hos dibenarkan
+      pt-br: Hosts permitidos
+      tr: İzin verilen sunucular
+      es-es: Hosts permitidos
+      fa: میزبان‌های مجاز
+      lo: ໂຮສທີ່ອະນຸຍາດ
+      zh-Hant: 允許存取的主機
+      pt-BR: Hosts permitidos
+      es-ES: Hosts permitidos
+    description:
+      en: Enter the domains or IPs used to access the app, separated by commas; omit
+        scheme, port and *. Loopback hosts remain allowed.
+      zh: 填写实际访问的域名或 IP，以逗号分隔，不含协议、端口或 *；本机主机始终允许访问。
+      zh-hant: 填寫實際存取的網域或 IP，以逗號分隔，不含通訊協定、連接埠或 *；本機主機始終允許存取。
+      ja: アクセスに使うドメイン名またはIPをカンマで区切って入力します。スキーム、ポート、*は含めないでください。ループバックは常に許可されます。
+      ko: 앱 접속에 사용할 도메인 또는 IP를 쉼표로 구분해 입력하세요. 프로토콜, 포트, *는 제외하세요. 루프백 호스트는 항상 허용됩니다.
+      ru: Укажите домены или IP для доступа через запятую, без схемы, порта и *. Loopback-хосты
+        всегда разрешены.
+      ms: Masukkan domain atau IP untuk mengakses aplikasi, dipisahkan koma; tanpa
+        skema, port atau *. Hos gelung balik sentiasa dibenarkan.
+      pt-br: Informe os domínios ou IPs de acesso separados por vírgulas, sem protocolo,
+        porta ou *. Os hosts de loopback permanecem permitidos.
+      tr: Erişim için kullanılan alan adlarını veya IP adreslerini virgülle ayırın;
+        şema, bağlantı noktası ve * kullanmayın. Geri döngü sunucularına her zaman
+        izin verilir.
+      es-es: Introduzca los dominios o IP de acceso separados por comas, sin protocolo,
+        puerto ni *. Los hosts de bucle local siempre están permitidos.
+      fa: دامنه‌ها یا IPهای دسترسی را با ویرگول جدا کنید؛ بدون پروتکل، درگاه یا *.
+        میزبان‌های حلقهٔ محلی همیشه مجاز می‌مانند.
+      lo: ໃສ່ໂດເມນ ຫຼື IP ທີ່ໃຊ້ເຂົ້າເຖິງແອັບ ແລະ ແຍກດ້ວຍຈຸດຈ້ຳ; ບໍ່ໃສ່ໂປຣໂຕຄອນ, ພອດ
+        ຫຼື *. ໂຮສ loopback ຍັງເຂົ້າເຖິງໄດ້ສະເໝີ.
+      zh-Hant: 填寫實際存取的網域或 IP，以逗號分隔，不含通訊協定、連接埠或 *；本機主機始終允許存取。
+      pt-BR: Informe os domínios ou IPs de acesso separados por vírgulas, sem protocolo,
+        porta ou *. Os hosts de loopback permanecem permitidos.
+      es-ES: Introduzca los dominios o IP de acceso separados por comas, sin protocolo,
+        puerto ni *. Los hosts de bucle local siempre están permitidos.
+    required: true
+    type: text
+  - default: '0'
+    edit: true
+    envKey: SITEWATCHER_WEB_HTTPS
+    labelEn: HTTPS cookies
+    labelZh: HTTPS Cookie
+    label:
+      en: HTTPS cookies
+      zh: HTTPS Cookie
+      zh-hant: HTTPS Cookie
+      ja: HTTPS Cookie
+      ko: HTTPS 쿠키
+      ru: HTTPS-cookie
+      ms: Kuki HTTPS
+      pt-br: Cookies HTTPS
+      tr: HTTPS çerezleri
+      es-es: Cookies HTTPS
+      fa: کوکی‌های HTTPS
+      lo: ຄຸກກີ HTTPS
+      zh-Hant: HTTPS Cookie
+      pt-BR: Cookies HTTPS
+      es-ES: Cookies HTTPS
+    description:
+      en: Set 1 when users access through HTTPS; direct HTTP access requires 0.
+      zh: 用户通过 HTTPS 访问时设为 1；直接使用 HTTP 时设为 0。
+      zh-hant: 使用者透過 HTTPS 存取時設為 1；直接使用 HTTP 時設為 0。
+      ja: 利用者がHTTPSで接続する場合は1、直接HTTPで接続する場合は0にします。
+      ko: 사용자가 HTTPS로 접속하면 1, HTTP로 직접 접속하면 0으로 설정하세요.
+      ru: Выберите 1 для доступа по HTTPS; прямой доступ по HTTP требует 0.
+      ms: Tetapkan 1 untuk akses melalui HTTPS; akses HTTP terus memerlukan 0.
+      pt-br: Defina 1 para acesso por HTTPS; o acesso direto por HTTP exige 0.
+      tr: Kullanıcılar HTTPS üzerinden erişiyorsa 1, doğrudan HTTP erişimi için 0
+        seçin.
+      es-es: Seleccione 1 para el acceso por HTTPS; el acceso directo por HTTP requiere
+        0.
+      fa: برای دسترسی کاربران از طریق HTTPS مقدار 1 را انتخاب کنید؛ دسترسی مستقیم
+        HTTP به مقدار 0 نیاز دارد.
+      lo: ຕັ້ງເປັນ 1 ເມື່ອຜູ້ໃຊ້ເຂົ້າຜ່ານ HTTPS; ການເຂົ້າຜ່ານ HTTP ໂດຍກົງຕ້ອງໃຊ້ 0.
+      zh-Hant: 使用者透過 HTTPS 存取時設為 1；直接使用 HTTP 時設為 0。
+      pt-BR: Defina 1 para acesso por HTTPS; o acesso direto por HTTP exige 0.
+      es-ES: Seleccione 1 para el acceso por HTTPS; el acceso directo por HTTP requiere
+        0.
+    required: true
+    type: select
+    values:
+    - label: '0'
+      value: '0'
+    - label: '1'
+      value: '1'
+  - default: '0'
+    edit: true
+    envKey: SITEWATCHER_WEB_TRUST_PROXY
+    labelEn: Trust proxy headers
+    labelZh: 信任代理头
+    label:
+      en: Trust proxy headers
+      zh: 信任代理头
+      zh-hant: 信任代理標頭
+      ja: プロキシヘッダーを信頼
+      ko: 프록시 헤더 신뢰
+      ru: Доверять заголовкам прокси
+      ms: Percayai pengepala proksi
+      pt-br: Confiar nos cabeçalhos do proxy
+      tr: Proxy başlıklarına güven
+      es-es: Confiar en cabeceras del proxy
+      fa: اعتماد به سرآیندهای پراکسی
+      lo: ເຊື່ອຖືສ່ວນຫົວພຣັອກຊີ
+      zh-Hant: 信任代理標頭
+      pt-BR: Confiar nos cabeçalhos do proxy
+      es-ES: Confiar en cabeceras del proxy
+    description:
+      en: Set 1 only behind a trusted proxy that rewrites X-Forwarded-Proto; keep
+        the app port private.
+      zh: 仅在可信反向代理覆写 X-Forwarded-Proto 时设为 1；应用端口应保持私有。
+      zh-hant: 僅在可信反向代理覆寫 X-Forwarded-Proto 時設為 1；應用程式連接埠應保持私有。
+      ja: X-Forwarded-Protoを書き換える信頼済みプロキシの背後でのみ1にします。アプリのポートは非公開にしてください。
+      ko: X-Forwarded-Proto를 덮어쓰는 신뢰할 수 있는 프록시 뒤에서만 1로 설정하세요. 앱 포트는 비공개로 유지하세요.
+      ru: Выберите 1 только за доверенным прокси, перезаписывающим X-Forwarded-Proto;
+        порт приложения должен оставаться закрытым извне.
+      ms: Tetapkan 1 hanya di belakang proksi dipercayai yang menulis semula X-Forwarded-Proto;
+        pastikan port aplikasi tidak didedahkan.
+      pt-br: Defina 1 apenas atrás de um proxy confiável que reescreva X-Forwarded-Proto;
+        mantenha a porta da aplicação privada.
+      tr: Yalnızca X-Forwarded-Proto başlığını yeniden yazan güvenilir bir proxy arkasında
+        1 seçin; uygulama bağlantı noktasını özel tutun.
+      es-es: Seleccione 1 solo detrás de un proxy de confianza que reescriba X-Forwarded-Proto;
+        mantenga privado el puerto de la aplicación.
+      fa: فقط پشت پراکسی مطمئنی که X-Forwarded-Proto را بازنویسی می‌کند مقدار 1 را
+        انتخاب کنید؛ درگاه برنامه را خصوصی نگه دارید.
+      lo: ຕັ້ງເປັນ 1 ສະເພາະເມື່ອຢູ່ຫຼັງພຣັອກຊີທີ່ເຊື່ອຖືໄດ້ ແລະ ຂຽນ X-Forwarded-Proto
+        ໃໝ່; ຮັກສາພອດແອັບໃຫ້ເປັນສ່ວນຕົວ.
+      zh-Hant: 僅在可信反向代理覆寫 X-Forwarded-Proto 時設為 1；應用程式連接埠應保持私有。
+      pt-BR: Defina 1 apenas atrás de um proxy confiável que reescreva X-Forwarded-Proto;
+        mantenha a porta da aplicação privada.
+      es-ES: Seleccione 1 solo detrás de un proxy de confianza que reescriba X-Forwarded-Proto;
+        mantenga privado el puerto de la aplicación.
+    required: true
+    type: select
+    values:
+    - label: '0'
+      value: '0'
+    - label: '1'
+      value: '1'
