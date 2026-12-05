@@ -1,6 +1,6 @@
 services:
   whodb:
-    image: "clidey/whodb:0.142.0-compat"
+    image: "clidey/whodb:0.140.0-compat"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
