@@ -8,7 +8,7 @@ services:
       - "${PANEL_APP_PORT_HTTP}:80"
     volumes:
       - "${DATA_PATH}:/data"
-    image: talebook/talebook:v26.10.18
+    image: talebook/talebook:v26.12.04
     labels:
       createdBy: "Apps"
 
