@@ -1,6 +1,6 @@
 services:
   cook:
-    image: yunyoujun/cook:1.2.4
+    image: yunyoujun/cook:2.0.1
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
