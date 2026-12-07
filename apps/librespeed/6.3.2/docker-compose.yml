@@ -1,6 +1,6 @@
 services:
   librespeed:
-    image: "ghcr.io/librespeed/speedtest:6.3.1"
+    image: "ghcr.io/librespeed/speedtest:6.3.2"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
