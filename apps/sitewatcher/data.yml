@@ -1,0 +1,42 @@
+name: SiteWatcher
+tags:
+- Tool
+title: SiteWatcher
+description: 网站监控，支持定时检查、历史记录与状态页
+additionalProperties:
+  key: sitewatcher
+  name: SiteWatcher
+  tags:
+  - Tool
+  shortDescZh: 网站监控，支持定时检查、历史记录与状态页
+  shortDescEn: Website monitoring with scheduled checks, history and status pages
+  description:
+    en: Website monitoring with scheduled checks, history and status pages
+    zh: 网站监控，支持定时检查、历史记录与状态页
+    zh-hant: 網站監控，支援定時檢查、歷史記錄與狀態頁
+    ja: 定期チェック、履歴、ステータスページに対応するウェブサイト監視
+    ko: 정기 점검, 기록 및 상태 페이지를 제공하는 웹사이트 모니터링
+    ru: Мониторинг сайтов с проверками по расписанию, историей и страницами состояния
+    ms: Pemantauan laman web dengan semakan berjadual, sejarah dan halaman status
+    pt-br: Monitoramento de sites com verificações agendadas, histórico e páginas
+      de status
+    tr: Zamanlanmış kontroller, geçmiş ve durum sayfalarıyla web sitesi izleme
+    es-es: Monitorización de sitios web con comprobaciones programadas, historial
+      y páginas de estado
+    fa: پایش وب‌سایت با بررسی‌های زمان‌بندی‌شده، تاریخچه و صفحات وضعیت
+    lo: ຕິດຕາມເວັບໄຊດ້ດ້ວຍການກວດສອບຕາມກຳນົດເວລາ, ປະຫວັດ ແລະ ໜ້າສະຖານະ
+    zh-Hant: 網站監控，支援定時檢查、歷史記錄與狀態頁
+    pt-BR: Monitoramento de sites com verificações agendadas, histórico e páginas
+      de status
+    es-ES: Monitorización de sitios web con comprobaciones programadas, historial
+      y páginas de estado
+  type: tool
+  crossVersionUpdate: true
+  limit: 1
+  recommend: 0
+  website: https://github.com/NikKurkov/sitewatcher
+  github: https://github.com/NikKurkov/sitewatcher
+  document: https://github.com/NikKurkov/sitewatcher/blob/07149a616df17ebfad14b6113b486865258a6e8e/docs/usage.en.md
+  architectures:
+  - amd64
+  - arm64

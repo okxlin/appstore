@@ -30,7 +30,7 @@ services:
       createdBy: "Apps"
 
   memcached:
-    image: "memcached:1.6.45-alpine"
+    image: "memcached:1.6.46-alpine"
     container_name: ${CONTAINER_NAME}-memcached
     restart: unless-stopped
     command:
