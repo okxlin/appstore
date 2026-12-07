@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   lollypop:
-    image: "linuxserver/lollypop:1.4.45"
+    image: "linuxserver/lollypop:1.4.49"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
