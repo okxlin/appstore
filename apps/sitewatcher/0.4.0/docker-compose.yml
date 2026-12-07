@@ -1,0 +1,46 @@
+services:
+  web:
+    image: "ghcr.io/nikkurkov/sitewatcher@sha256:bf592e8f01584114b2c131a78609504608ebf9f37a214eb5f3b813f9e0112eff"
+    container_name: ${CONTAINER_NAME}
+    command: [sitewatcher, web]
+    restart: unless-stopped
+    environment:
+      - "DATABASE_PATH=/data/sitewatcher.db"
+      - "SITEWATCHER_WEB_BIND=0.0.0.0"
+      - "SITEWATCHER_WEB_ALLOWED_HOSTS=127.0.0.1,localhost,[::1],${SITEWATCHER_WEB_ALLOWED_HOSTS}"
+      - "SITEWATCHER_WEB_HTTPS=${SITEWATCHER_WEB_HTTPS}"
+      - "SITEWATCHER_WEB_TRUST_PROXY=${SITEWATCHER_WEB_TRUST_PROXY}"
+    ports:
+      - "127.0.0.1:${PANEL_APP_PORT_HTTP}:8080"
+    volumes:
+      - sitewatcher-data:/data
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080/healthz", timeout=3)']
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+    labels:
+      createdBy: "Apps"
+    networks:
+      - 1panel-network
+  worker:
+    image: "ghcr.io/nikkurkov/sitewatcher@sha256:bf592e8f01584114b2c131a78609504608ebf9f37a214eb5f3b813f9e0112eff"
+    container_name: ${CONTAINER_NAME}-worker
+    command: [sitewatcher, worker]
+    restart: unless-stopped
+    environment:
+      - "DATABASE_PATH=/data/sitewatcher.db"
+    volumes:
+      - sitewatcher-data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+    labels:
+      createdBy: "Apps"
+    networks:
+      - 1panel-network
+volumes:
+  sitewatcher-data:
+networks:
+  1panel-network:
+    external: true
