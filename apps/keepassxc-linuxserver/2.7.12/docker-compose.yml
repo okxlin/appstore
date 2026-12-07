@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   keepassxc:
-    image: "linuxserver/keepassxc:2.7.12"
+    image: "linuxserver/keepassxc:2.8.0"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
