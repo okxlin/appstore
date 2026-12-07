@@ -22,7 +22,7 @@ services:
     volumes:
       - ${WORK_PATH}:/opt/adguardhome/work
       - ${CONFIG_PATH}:/opt/adguardhome/conf
-    image: adguard/adguardhome:v1.0.1
+    image: adguard/adguardhome:v1.0.2
     labels:
       createdBy: "Apps"
 
