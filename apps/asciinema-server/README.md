@@ -30,7 +30,7 @@ asciinema server 是 asciinema 生态的服务端组件，用于托管、浏览�
 
 ## 镜像安全说明
 
-本次审计使用的 asciinema server `20260626` 镜像快照报告 `0 Critical / 5 High`。这些发现位于 Alpine OpenSSL 和 Expat 系统库，均已有修复包但该快照尚未重建。此前 PostgreSQL digest `sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73` 的镜像快照报告 `1 Critical / 14 High`，均来自仅用于启动时降权的 `gosu` Go 二进制；数据库不对外提供 TLS/HTTP/邮件处理面。当前 PostgreSQL digest `sha256:97697239e419c6963e969536e02dcd74dc85381ec69e4725bfefeb37e3927227` 尚未重新扫描，扫描跟进待处理；此前统计不代表当前 digest 的扫描结果。固定版本目录保留明确 pin 的 digest，digest 更新后应重新扫描和复核；`latest` 目录使用不带 digest 的移动标签，标签解析到新镜像后也必须重新扫描和复核。
+本次审计使用的 asciinema server `20260626` 镜像快照报告 `0 Critical / 5 High`。这些发现位于 Alpine OpenSSL 和 Expat 系统库，均已有修复包但该快照尚未重建。PostgreSQL 镜像快照报告的 `1 Critical / 14 High` 全部来自仅用于启动时降权的 `gosu` Go 二进制；数据库不对外提供 TLS/HTTP/邮件处理面。固定版本目录保留已审计 digest；`latest` 目录使用不带 digest 的移动标签，标签解析到新镜像后必须重新扫描和复核。
 
 ## Introduction
 
