@@ -1,6 +1,6 @@
 services:
   leafwiki:
-    image: "ghcr.io/perber/leafwiki:v0.15.1@sha256:4e66d2a9f19f9a1d11bad095dd6bd65be7d24e9e57cadb8e5712d919b5dc64ea"
+    image: "ghcr.io/perber/leafwiki:v0.15.2@sha256:9b99a1cdab68ba529c9614774122429ace5b0c39c70fbce5109cbd9d1b9fef95"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     init: true
