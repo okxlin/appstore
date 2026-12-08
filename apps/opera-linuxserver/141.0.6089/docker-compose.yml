@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   opera:
-    image: "linuxserver/opera:141.0.6089"
+    image: "linuxserver/opera:142.0.6098"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
