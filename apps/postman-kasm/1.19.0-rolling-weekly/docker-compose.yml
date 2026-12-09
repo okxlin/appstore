@@ -1,6 +1,6 @@
 services:
   postman-kasm:
-    image: "kasmweb/postman:1.19.0-rolling-weekly@sha256:f2271d1778bcfbc2c48ae2098c37402efc6ad91feb30d6fafb464ead29f5835e"
+    image: "kasmweb/postman:1.19.0-rolling-weekly@sha256:3368dbc830a6656ab48d7c2f6cc4b53c686d8d0e3245aa2203e1b8e662e28489"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
