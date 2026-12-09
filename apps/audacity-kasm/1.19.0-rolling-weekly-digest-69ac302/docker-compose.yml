@@ -1,6 +1,6 @@
 services:
   audacity-kasm:
-    image: "kasmweb/audacity:1.19.0-rolling-weekly@sha256:86315d52d12ca3b0c6699f7e40cdf44f61430bc3d7c2f3817bc12c680565e0c5"
+    image: "kasmweb/audacity:1.19.0-rolling-weekly@sha256:a6da7ffe261f9be745eb2b75ab68e92d72ab4533eaa1bfb836b36c2301de99d9"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
