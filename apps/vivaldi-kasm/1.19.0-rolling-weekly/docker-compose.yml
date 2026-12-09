@@ -1,6 +1,6 @@
 services:
   vivaldi-kasm:
-    image: "kasmweb/vivaldi:1.19.0-rolling-weekly@sha256:59f3ce948ac57714b62f5ac10d47b6028b5de19e8423dfc25b73bc8ed3ff9576"
+    image: "kasmweb/vivaldi:1.19.0-rolling-weekly@sha256:8032ef2ed172c9cb15698ff38af6627b973ae77ec64e7bd8b2d1705837898a04"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
