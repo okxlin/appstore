@@ -44,3 +44,8 @@ After deployment, to ensure OpenClaw operates correctly and can be accessed exte
    ```bash
    openclaw devices approve <request id>
    ```
+
+## Upgrade Notice
+
+- On an upgrade, first-run setup runs only when `OPENCLAW_CONFIG_DIR/openclaw.json` is missing or empty. Existing configuration and workspace contents are preserved.
+- Back up `data/conf` and `data/workspace` in 1Panel before upgrading.
