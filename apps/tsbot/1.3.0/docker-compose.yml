@@ -55,7 +55,7 @@ services:
       createdBy: "Apps"
 
   tsbot-web:
-    image: yumi118/neteasetsbot-web:v1.3.0
+    image: yumi118/neteasetsbot-web:v1.3.1
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
