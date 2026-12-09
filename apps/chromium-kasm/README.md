@@ -25,8 +25,8 @@ Kasm 官方说明，音频、上传、下载和麦克风透传等部分功能只
 ## 版本与安全说明
 
 - `workspaces-images` 使用 MIT 许可文本（SPDX: MIT），但上游声明只覆盖该仓库直接维护的源码，不自动覆盖镜像内第三方应用或依赖。各产品许可和商标条款仍独立适用；本应用包只引用上游镜像，不重分发镜像内容。
-- 本包固定 Kasm 官方 `1.19.0-rolling-weekly` 在 2026-07-22 发布的 amd64,arm64 digest `sha256:70426f2a3a15fdb08bc7bd96faa02ec611ff03009fdb6737cca1f0201a980313`，不会随远端标签静默变化。
-- 2026-07-28 对此精确 digest 的 fresh Trivy 扫描结果为 `0 Critical / 0 High`。
+- 本包固定 Kasm 官方 `1.19.0-rolling-weekly` 镜像 digest `sha256:1d6e79949539705fcff7f526d35023580d664a427da00ad10094b5cdc3c222a3`，不会随远端标签静默变化。
+- 本次维护已按要求跳过 CVE 扫描；此前对旧 digest 的扫描结果不代表当前镜像的漏洞状态。
 - 容器以上游 UID 1000 运行，移除全部 Linux capabilities，并启用 `no-new-privileges`。上游启动过程需要写入 `/dockerstartup` 和 `/var/run/pulse`，因此不能使用只读根文件系统。
 - `VNC_PW` 通过 1Panel 随机密码字段传入并保存在应用 `.env` 中。不要复用其他系统密码，并限制 1Panel、Docker 和应用目录的读取权限。
 
@@ -44,7 +44,7 @@ The `workspaces-images` source uses the MIT license text (SPDX: MIT) only for co
 
 Open `https://<server-ip>:<HTTPS-port>`, sign in as `kasm_user`, and use the access password generated during installation. The image presents a self-signed certificate. Use a trusted HTTPS reverse proxy and restrict source addresses for Internet-facing deployments.
 
-`APP_DATA_DIR` persists `/home/kasm-user`. The image is pinned to the 2026-07-22 `1.19.0-rolling-weekly` digest. A fresh Trivy scan of this exact digest on 2026-07-28 found `0 Critical / 0 High`.
+`APP_DATA_DIR` persists `/home/kasm-user`. The image is pinned to the `1.19.0-rolling-weekly` digest `sha256:1d6e79949539705fcff7f526d35023580d664a427da00ad10094b5cdc3c222a3`. CVE scanning was skipped for this maintenance update as requested; a prior scan of an older digest does not describe the current image's vulnerability status.
 
 ## References
 
