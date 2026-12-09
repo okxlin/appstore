@@ -1,6 +1,6 @@
 services:
   remmina-kasm:
-    image: "kasmweb/remmina:1.19.0-rolling-weekly@sha256:0266723814c0a2db88b91414a4281b2fbdc16e5036ad3b43ed79af1ad7453b37"
+    image: "kasmweb/remmina:1.19.0-rolling-weekly@sha256:27e9ba0107005e281ea779bcaacc1ef9f5fd085fc6c6bceb72227d44d6e15a43"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
