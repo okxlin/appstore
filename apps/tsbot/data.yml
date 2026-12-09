@@ -1,0 +1,37 @@
+name: TSBot
+tags:
+  - 多媒体
+  - 实用工具
+title: TeamSpeak 3/6 与 Discord 多平台音乐机器人
+description: 自托管 TeamSpeak 3/6 与 Discord 多平台音乐机器人，支持 yt-dlp、直链电台、本地音频、QQ 音乐、B 站与网易云音乐，自带中英双语 Web 控制台、16 套主题与 5 套全景播放页。
+additionalProperties:
+  key: tsbot
+  name: TSBot
+  tags:
+    - Media
+    - Tool
+  shortDescZh: TeamSpeak 3/6 与 Discord 多平台音乐机器人（含全景播放页）
+  shortDescEn: Self-hosted TeamSpeak 3/6 & Discord music bot with panoramic Web UI
+  description:
+    en: Self-hosted TeamSpeak 3/6 & Discord multi-platform music bot supporting yt-dlp, direct audio/radio URLs, local audio library, QQ Music, Bilibili, and Netease, with a bilingual Web UI, 16 themes, and 5 panoramic player layouts.
+    es-es: Bot de música autohospedado para TeamSpeak 3/6 y Discord compatible con yt-dlp, URLs directas/radio, biblioteca local, QQ Music, Bilibili y Netease, con interfaz web bilingüe, 16 temas y 5 diseños panorámicos.
+    ja: yt-dlp、ダイレクト URL/ラジオ、ローカル音楽、QQ 音楽、Bilibili、Netease に対応したセルフホスト TeamSpeak 3/6 & Discord 音楽ボット。多言語 Web UI、16 テーマ、5 種類の全画面プレイヤーを搭載。
+    ms: Bot muzik hos kendiri untuk TeamSpeak 3/6 & Discord yang menyokong yt-dlp, URL terus/radio, pustaka muzik tempatan, QQ Music, Bilibili dan Netease, dengan Web UI dwibahasa, 16 tema dan 5 susun atur pemain panoramik.
+    pt-br: Bot de música auto-hospedado para TeamSpeak 3/6 e Discord com suporte a yt-dlp, URLs diretas/rádio, biblioteca local, QQ Music, Bilibili e Netease, com interface web bilíngue, 16 temas e 5 layouts panorâmicos.
+    ru: Самостоятельно размещаемый музыкальный бот для TeamSpeak 3/6 и Discord с поддержкой yt-dlp, прямых аудио/радио URL, локальной медиатеки, QQ Music, Bilibili и Netease, с двуязычным веб-интерфейсом, 16 темами и 5 полноэкранными плеерами.
+    ko: yt-dlp, 직접 오디오/라디오 URL, 로컬 음원, QQ Music, Bilibili, Netease를 지원하는 셀프호스팅 TeamSpeak 3/6 & Discord 음악 봇으로 다국어 웹 UI, 16개 테마 및 5가지 풀스크린 플레이어를 제공합니다.
+    zh-Hant: 自託管 TeamSpeak 3/6 與 Discord 多平台音樂機器人，支援 yt-dlp、直連電台、本地音訊、QQ 音樂、B 站與網易雲音樂，內建中英雙語 Web 控制台、16 套主題與 5 套全景播放頁。
+    zh: 自托管 TeamSpeak 3/6 与 Discord 多平台音乐机器人，支持 yt-dlp、直链电台、本地音频、QQ 音乐、B 站与网易云音乐，自带中英双语 Web 控制台、16 套主题与 5 套全景播放页。
+    tr: yt-dlp, doğrudan ses/radyo URL'leri, yerel müzik arşivi, QQ Music, Bilibili ve Netease destekli, iki dilli Web arayüzü, 16 tema ve 5 panoramik oynatıcı düzenine sahip kendi kendine barındırılan TeamSpeak 3/6 ve Discord müzik botu.
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  batchInstallSupport: true
+  website: https://yichen11818.github.io/NeteaseTSBot/
+  github: https://github.com/yichen11818/NeteaseTSBot
+  document: https://github.com/yichen11818/NeteaseTSBot/blob/main/HOWTOSTART.md
+  architectures:
+    - amd64
+    - arm64
+  memoryRequired: 512
