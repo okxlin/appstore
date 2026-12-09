@@ -1,6 +1,6 @@
 services:
   inkscape-kasm:
-    image: "kasmweb/inkscape:1.19.0-rolling-weekly@sha256:54c7d0afece7eb13f9dee662750a0045c18ced30555e25b048f44d7b63da975b"
+    image: "kasmweb/inkscape:1.19.0-rolling-weekly@sha256:a4ccbb6797bc568a3dcf5868e42ad2769523457f0d8d6d71d3422ba0fc0503ba"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
