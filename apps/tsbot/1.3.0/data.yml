@@ -1,0 +1,154 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web Console Port
+      labelZh: Web 控制台端口
+      label:
+        en: Web Console Port
+        es-es: Puerto de Consola Web
+        ja: Web コンソールポート
+        ms: Port Konsol Web
+        pt-br: Porta do Console Web
+        ru: Порт веб-консоли
+        ko: 웹 콘솔 포트
+        zh-Hant: Web 控制台連接埠
+        zh: Web 控制台端口
+        tr: Web Konsol Portu
+      description:
+        en: "HTTP port for accessing the TSBot Web console (1-65535)"
+        es-es: "Puerto HTTP para acceder a la consola web de TSBot (1-65535)"
+        ja: "TSBot Web コンソールにアクセスするための HTTP ポート (1-65535)"
+        ms: "Port HTTP untuk mengakses konsol web TSBot (1-65535)"
+        pt-br: "Porta HTTP para acessar o console web do TSBot (1-65535)"
+        ru: "HTTP-порт для доступа к веб-консоли TSBot (1-65535)"
+        ko: "TSBot 웹 콘솔에 접근하기 위한 HTTP 포트 (1-65535)"
+        zh-Hant: "存取 TSBot Web 控制台的 HTTP 連接埠（1-65535）"
+        zh: "访问 TSBot Web 控制台的 HTTP 端口（1-65535）"
+        tr: "TSBot Web konsoluna erişmek için HTTP portu (1-65535)"
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: TSBOT_COOKIE_KEY
+      labelEn: Cookie Encryption Key
+      labelZh: 凭据加密密钥
+      label:
+        en: Cookie Encryption Key
+        es-es: Clave de Cifrado de Cookies
+        ja: Cookie 暗号化キー
+        ms: Kunci Penyulitan Kuki
+        pt-br: Chave de Criptografia de Cookies
+        ru: Ключ шифрования cookies
+        ko: 쿠키 암호화 키
+        zh-Hant: 憑證加密金鑰
+        zh: 凭据加密密钥
+        tr: Çerez Şifreleme Anahtarı
+      description:
+        en: "Random secret used to encrypt stored platform cookies in SQLite; keep unchanged across upgrades"
+        es-es: "Clave aleatoria utilizada para cifrar las cookies almacenadas en SQLite; manténgala sin cambios al actualizar"
+        ja: "SQLite に保存されたプラットフォーム Cookie を暗号化するためのランダムキー（アップグレード時も変更しないでください）"
+        ms: "Kunci rawak untuk menyulitkan kuki platform dalam SQLite; kekalkan tanpa perubahan semasa naik taraf"
+        pt-br: "Chave aleatória usada para criptografar cookies armazenados no SQLite; mantenha inalterada ao atualizar"
+        ru: "Случайный ключ для шифрования сохранённых cookies в SQLite; не изменяйте при обновлениях"
+        ko: "SQLite에 저장된 플랫폼 쿠키를 암호화하는 무작위 키(업그레이드 시 유지 필요)"
+        zh-Hant: "用於加密 SQLite 中平台憑證與 Cookie 的隨機金鑰，升級時請保持不變"
+        zh: "用于加密 SQLite 中平台凭据与 Cookie 的随机密钥，升级时请保持不变"
+        tr: "SQLite içinde saklanan platform çerezlerini şifrelemek için rastgele anahtar; yükseltmelerde değiştirmeyin"
+      random: true
+      required: true
+      type: password
+    - default: "neteasetsbot-voice-service"
+      edit: true
+      envKey: TSBOT_VOICE_DRIVER
+      labelEn: Voice Driver
+      labelZh: 语音驱动
+      label:
+        en: Voice Driver
+        es-es: Controlador de Voz
+        ja: 音声ドライバー
+        ms: Pemacu Suara
+        pt-br: Driver de Voz
+        ru: Голосовой драйвер
+        ko: 음성 드라이버
+        zh-Hant: 語音驅動
+        zh: 语音驱动
+        tr: Ses Sürücüsü
+      description:
+        en: "Choose between native TeamSpeak 3/6 Rust voice driver or Discord DAVE E2EE voice driver"
+        es-es: "Elija entre el controlador nativo Rust para TeamSpeak 3/6 o el controlador de Discord con DAVE E2EE"
+        ja: "TeamSpeak 3/6 ネイティブ Rust ドライバーまたは Discord DAVE E2EE ドライバーを選択します"
+        ms: "Pilih antara pemacu Rust asli TeamSpeak 3/6 atau pemacu suara Discord DAVE E2EE"
+        pt-br: "Escolha entre o driver nativo Rust para TeamSpeak 3/6 ou o driver Discord DAVE E2EE"
+        ru: "Выберите нативный Rust-драйвер для TeamSpeak 3/6 или голосовой драйвер Discord DAVE E2EE"
+        ko: "네이티브 TeamSpeak 3/6 Rust 드라이버 또는 Discord DAVE E2EE 음성 드라이버 중 선택"
+        zh-Hant: "選擇原生 TeamSpeak 3/6 Rust 語音驅動或 Discord DAVE E2EE 語音驅動"
+        zh: "选择原生 TeamSpeak 3/6 Rust 语音驱动或 Discord DAVE E2EE 语音驱动"
+        tr: "Yerel TeamSpeak 3/6 Rust ses sürücüsü veya Discord DAVE E2EE ses sürücüsü arasında seçim yapın"
+      required: true
+      type: select
+      values:
+        - label: TeamSpeak 3 / 6 (Rust voice-service)
+          value: neteasetsbot-voice-service
+        - label: Discord (DAVE E2EE discord-voice)
+          value: neteasetsbot-discord-voice
+    - default: "./music"
+      edit: true
+      envKey: TSBOT_MUSIC_HOST_PATH
+      labelEn: Local Music Folder
+      labelZh: 本地音频目录
+      label:
+        en: Local Music Folder
+        es-es: Carpeta de Música Local
+        ja: ローカル音楽フォルダ
+        ms: Folder Muzik Tempatan
+        pt-br: Pasta de Música Local
+        ru: Папка локальной музыки
+        ko: 로컬 음악 폴더
+        zh-Hant: 本地音訊目錄
+        zh: 本地音频目录
+        tr: Yerel Müzik Klasörü
+      description:
+        en: "Host directory mounted read-only to /app/music for local audio playback and sidecar .lrc lyrics"
+        es-es: "Directorio del host montado en modo solo lectura en /app/music para reproducción local y letras .lrc"
+        ja: "ローカル再生および同名 .lrc 歌詞用に /app/music へ読み取り専用マウントするホストディレクトリ"
+        ms: "Direktori hos yang dipasang baca-sahaja ke /app/music untuk main balik audio tempatan dan lirik .lrc"
+        pt-br: "Diretório do host montado somente leitura em /app/music para reprodução local e letras .lrc"
+        ru: "Каталог хоста, монтируемый только для чтения в /app/music для локального аудио и субтитров .lrc"
+        ko: "로컬 오디오 재생 및 .lrc 가사를 위해 /app/music에 읽기 전용으로 마운트할 호스트 디렉터리"
+        zh-Hant: "以唯讀方式掛載至 /app/music 的宿主持久目錄，用於本地音訊播放與同名 .lrc 歌詞"
+        zh: "以只读方式挂载至 /app/music 的宿主机目录，用于本地音频播放与同名 .lrc 歌词"
+        tr: "Yerel ses oynatma ve .lrc şarkı sözleri için /app/music konumuna salt okunur bağlanan ana makine dizini"
+      required: true
+      type: text
+    - default: "Asia/Shanghai"
+      edit: true
+      envKey: TZ
+      labelEn: Timezone
+      labelZh: 时区
+      label:
+        en: Timezone
+        es-es: Zona Horaria
+        ja: タイムゾーン
+        ms: Zon Masa
+        pt-br: Fuso Horário
+        ru: Часовой пояс
+        ko: 시간대
+        zh-Hant: 時區
+        zh: 时区
+        tr: Saat Dilimi
+      description:
+        en: "Container timezone (e.g. Asia/Shanghai, UTC, America/New_York)"
+        es-es: "Zona horaria del contenedor (ej. Asia/Shanghai, UTC, America/New_York)"
+        ja: "コンテナのタイムゾーン（例: Asia/Shanghai、UTC、America/New_York）"
+        ms: "Zon masa kontena (cth. Asia/Shanghai, UTC, America/New_York)"
+        pt-br: "Fuso horário do contêiner (ex.: Asia/Shanghai, UTC, America/New_York)"
+        ru: "Часовой пояс контейнера (например, Asia/Shanghai, UTC, America/New_York)"
+        ko: "컨테이너 시간대 (예: Asia/Shanghai, UTC, America/New_York)"
+        zh-Hant: "容器時區（例如 Asia/Shanghai、UTC、America/New_York）"
+        zh: "容器时区（例如 Asia/Shanghai、UTC、America/New_York）"
+        tr: "Kapsayıcı saat dilimi (ör. Asia/Shanghai, UTC, America/New_York)"
+      required: true
+      type: text
