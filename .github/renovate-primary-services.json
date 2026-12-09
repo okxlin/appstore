@@ -72,6 +72,10 @@
   "teldrive": [
     "teldrive"
   ],
+  "tsbot": [
+    "tsbot-backend",
+    "tsbot-web"
+  ],
   "unifi-network-application-linuxserver": [
     "unifi-network-application"
   ],

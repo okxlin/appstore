@@ -33,12 +33,13 @@ Dragonfly 是面向现代应用负载的高性能内存数据存储，兼容 Red
 
 升级前请确认快照成功并备份整个数据目录。生产环境建议使用固定版本；`latest` 包跟随上游浮动标签，仅适合明确接受镜像内容变化并在升级前重新验证的场景。
 
+从 Dragonfly v2.1 开始，含字段过期时间的哈希可能写入 v2.0.x 无法读取的 RDB 格式。升级前请备份数据；若需要回滚到 v2.0.x，不要直接复用 v2.1 写入的快照，请按上游升级说明操作。
+
 ## 许可证
 
-- Dragonfly 服务端采用 Business Source License 1.1，SPDX 标识为 `BUSL-1.1`；它是 source-available 软件，不是 OSI 批准的开源软件。
-- Additional Use Grant 禁止把本软件作为 **Service** 提供，即不得以允许第三方访问其功能的商业托管或托管式服务方式，与许可方产品或服务竞争；其他生产用途也必须满足许可证全文。
-- Change Date 为 **July 1, 2030**。每个具体版本会在该日期或首次公开发布满四周年（以较早者为准）转为 **Apache-2.0**。
-- 本说明不是法律意见。部署者应根据自身使用方式审阅上游许可证，必要时向许可方取得商业授权。
+- Dragonfly v2.1 及之后的服务端版本采用 Dragonfly Source-Available License（DSAL），不再是 v2.0.x 使用的 Business Source License 1.1。
+- DSAL 的生产使用上限为所有同时运行实例合计 100 vCPU；超出上限需取得商业许可。许可还限制将软件作为独立数据库或数据存储分发，并限制向第三方授予独立使用权。
+- 使用或分发前请阅读 [v2.2.0 上游许可证](https://github.com/dragonflydb/dragonfly/blob/v2.2.0/LICENSE.md)。本说明不是法律意见。
 
 ## 安全扫描快照
 
@@ -48,9 +49,9 @@ Dragonfly 是面向现代应用负载的高性能内存数据存储，兼容 Red
 
 Dragonfly is a high-performance in-memory data store compatible with the Redis and Memcached APIs. This package runs the official image as one service, requires password authentication, and persists DFS snapshots under `/data`. It does not depend on another database, Redis service, or 1Panel Runtime.
 
-The default resource settings are 1 GiB of maximum memory and two worker threads. Dragonfly v1.39.0 requires roughly 256 MiB per thread at startup, so memory must be increased when raising the thread count. Back up the data directory and verify a recent snapshot before upgrades.
+The default resource settings are 1 GiB of maximum memory and two worker threads. Dragonfly v1.39.0 requires roughly 256 MiB per thread at startup, so memory must be increased when raising the thread count. Back up the data directory and verify a recent snapshot before upgrades. Since v2.1, hashes with field expirations may use an RDB format that v2.0.x cannot read; do not roll back to v2.0.x by reusing a snapshot written by v2.1.
 
-Dragonfly is source-available under `BUSL-1.1`, including restrictions on offering the software as a hosted or managed Service. The license changes to Apache-2.0 on July 1, 2030 or the fourth anniversary of a specific version's first public distribution, whichever comes first. Review the upstream license before use.
+Dragonfly v2.1 and later use the Dragonfly Source-Available License (DSAL), rather than the BSL 1.1 used by v2.0.x. Production use is limited to 100 vCPUs in aggregate across concurrent instances; excess use requires a commercial license. The license also restricts distribution as a standalone database or data store and granting independent use rights. Review the [v2.2.0 license](https://github.com/dragonflydb/dragonfly/blob/v2.2.0/LICENSE.md) before use or distribution.
 
 ## Features
 
@@ -63,6 +64,7 @@ Dragonfly is source-available under `BUSL-1.1`, including restrictions on offeri
 - 文档：<https://www.dragonflydb.io/docs/>
 - 配置参数：<https://www.dragonflydb.io/docs/managing-dragonfly/flags>
 - 持久化：<https://www.dragonflydb.io/docs/managing-dragonfly/backups>
-- 许可证全文：<https://github.com/dragonflydb/dragonfly/blob/main/LICENSE.md>
+- 升级说明：<https://www.dragonflydb.io/docs/managing-dragonfly/upgrading>
+- 许可证全文：<https://github.com/dragonflydb/dragonfly/blob/v2.2.0/LICENSE.md>
 - 源码仓库：<https://github.com/dragonflydb/dragonfly>
-- v1.39.0 发布：<https://github.com/dragonflydb/dragonfly/releases/tag/v1.39.0>
+- v2.2.0 发布：<https://github.com/dragonflydb/dragonfly/releases/tag/v2.2.0>

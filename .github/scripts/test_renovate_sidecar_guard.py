@@ -140,6 +140,36 @@ class RepositoryPolicyTests(unittest.TestCase):
 
         self.assertEqual(decision.outcome, "review")
 
+    def test_tsbot_primary_images_are_allowed_as_a_coordinated_update(self) -> None:
+        self.assertEqual(
+            ["tsbot-backend", "tsbot-web"], self.primary_services["tsbot"]
+        )
+        base = compose(
+            **{
+                "tsbot-voice": "yumi118/voice:v1.3.0",
+                "tsbot-backend": "yumi118/neteasetsbot-backend:v1.3.0",
+                "tsbot-web": "yumi118/neteasetsbot-web:v1.3.0",
+            }
+        )
+        head = compose(
+            **{
+                "tsbot-voice": "yumi118/voice:v1.3.0",
+                "tsbot-backend": "yumi118/neteasetsbot-backend:v1.3.1",
+                "tsbot-web": "yumi118/neteasetsbot-web:v1.3.1",
+            }
+        )
+
+        decision = GUARD.compare_compose(
+            "tsbot",
+            "apps/tsbot/1.3.1/docker-compose.yml",
+            base,
+            head,
+            self.primary_services["tsbot"],
+        )
+
+        self.assertEqual("allow", decision.outcome)
+        self.assertEqual(["tsbot-backend", "tsbot-web"], decision.changed_services)
+
     def test_safeline_components_are_grouped_behind_management_service(self) -> None:
         self.assertEqual(self.primary_services["safeline"], ["safeline-mgt"])
         expected_images = {

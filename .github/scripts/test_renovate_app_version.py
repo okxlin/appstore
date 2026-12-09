@@ -746,7 +746,7 @@ class RenovateAppVersionTests(unittest.TestCase):
         self.assertIn("RENOVATE_DRY_RUN: lookup", workflow)
         self.assertIn("token: ${{ github.token }}", workflow)
         self.assertNotIn("token: ${{ secrets.GITHUBTOKEN }}", workflow)
-        self.assertIn("renovate-docker-v1-${{ runner.os }}-v44-", workflow)
+        self.assertIn("renovate-docker-v1-${{ runner.os }}-v45-", workflow)
         self.assertNotIn("renovate-docker-v1-${{ runner.os }}-v43-", workflow)
 
     def test_retry_gate_retries_only_mature_docker_hub_429_failures(self):
@@ -1284,6 +1284,36 @@ class RenovateAppVersionTests(unittest.TestCase):
         self.assertEqual(["woodpecker-server"], primary["woodpecker"])
         self.assertEqual(["yamtrack"], primary["yamtrack"])
         self.assertEqual(["zipline"], primary["zipline"])
+
+    def test_tsbot_coordinated_images_select_the_shared_release_version(self):
+        module = load_module()
+        primary = json.loads(
+            (REPO_ROOT / ".github" / "renovate-primary-services.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        selection = module.select_target_version(
+            "tsbot",
+            compose(
+                {
+                    "tsbot-voice": "yumi118/voice:v1.3.0",
+                    "tsbot-backend": "yumi118/neteasetsbot-backend:v1.3.0",
+                    "tsbot-web": "yumi118/neteasetsbot-web:v1.3.0",
+                }
+            ),
+            compose(
+                {
+                    "tsbot-voice": "yumi118/voice:v1.3.0",
+                    "tsbot-backend": "yumi118/neteasetsbot-backend:v1.3.1",
+                    "tsbot-web": "yumi118/neteasetsbot-web:v1.3.1",
+                }
+            ),
+            primary,
+        )
+
+        self.assertEqual("1.3.1", selection.version)
+        self.assertEqual(["tsbot-backend", "tsbot-web"], selection.changed_services)
 
     def test_automerge_whitelist_contains_only_single_service_apps(self):
         apps = [
