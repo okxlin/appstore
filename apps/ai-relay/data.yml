@@ -1,0 +1,35 @@
+name: AI Relay
+tags:
+  - AI
+title: 轻量个人多中转 AI API 网关
+description: 面向 Claude Code、Codex 与 Gemini 的个人多中转 AI API 网关，支持三协议互通、分级故障转移与统一余额探测
+additionalProperties:
+  key: ai-relay
+  name: AI Relay
+  tags:
+    - AI
+  shortDescZh: 轻量个人多中转 AI API 网关，支持 OpenAI / Claude / Gemini 原生三协议互通与多中转站聚合
+  shortDescEn: Lightweight personal multi-relay AI API gateway for OpenAI, Claude, and Gemini Native protocols
+  description:
+    en: Lightweight personal multi-relay AI API gateway for Claude Code, Codex, and Gemini Native with Tier routing, 429 cooldown, and balance probing
+    es-es: Pasarela API de IA personal ligera y multirrelevo compatible con OpenAI, Claude y Gemini Native
+    fa: دروازه سبک شخصی API هوش مصنوعی با پشتیبانی از OpenAI، Claude و Gemini Native
+    ja: OpenAI、Claude、Gemini Native に対応した軽量な個人向けマルチリレー AI API ゲートウェイ
+    ko: OpenAI, Claude 및 Gemini Native 프로토콜을 지원하는 경량 개인용 멀티 릴레이 AI API 게이트웨이
+    lo: ປະຕູ API AI ສ່ວນຕົວນ້ຳໜັກເບົາທີ່ຮອງຮັບໂປຣໂຕຄອນ OpenAI, Claude ແລະ Gemini Native
+    ms: Gerbang API AI peribadi ringan yang menyokong protokol OpenAI, Claude, dan Gemini Native
+    pt-br: Gateway de API de IA pessoal leve e multi-relay compatível com OpenAI, Claude e Gemini Native
+    ru: Легковесный персональный AI API-шлюз с поддержкой протоколов OpenAI, Claude и Gemini Native
+    tr: OpenAI, Claude ve Gemini Native protokollerini destekleyen hafif kişisel AI API ağ geçidi
+    zh-Hant: 輕量個人多中轉 AI API 網關，支援 OpenAI、Claude 與 Gemini 原生三協議互通與分級容災
+    zh: 轻量个人多中转 AI API 网关，支持 OpenAI、Claude 与 Gemini 原生三协议互通与分级容灾
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  architectures:
+    - amd64
+    - arm64
+  website: https://airelay.moyuday.com/demo
+  github: https://github.com/MoyuFamily/ai-relay
+  document: https://github.com/MoyuFamily/ai-relay/blob/main/docs/AGENT-OPS.md
