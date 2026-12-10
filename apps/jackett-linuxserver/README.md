@@ -1,43 +1,16 @@
 # Jackett
 
-## 应用简介
-Jackett 索引器代理。
+## 产品介绍
 
-英文说明：Tracker indexer proxy maintained by LinuxServer.io.
+Jackett 是一个种子索引器代理，为媒体管理工具提供统一的 Tracker 搜索接口。
 
-## 部署说明
-- 本应用使用 Docker Compose 在 1Panel 中部署。
-- 应用分类：媒体。
-- 支持架构：amd64、arm64。
-- 可选版本：`latest`；固定版本以应用商店当前版本目录和安装表单为准。
-- 安装后按应用表单中的端口访问 Web UI、SSH 或对应服务。
+## 主要功能
 
-## 端口
-| 变量 | 说明 | 默认值 | 必填 |
-| --- | --- | --- | --- |
-| PANEL_APP_PORT_HTTP | HTTP 端口 | 9117 | 是 |
+- 连接多个 Tracker，并通过统一接口转发索引查询。
+- 提供 Web 管理界面，用于配置和管理索引器。
 
-## 数据持久化
-| 变量 | 说明 | 默认值 | 必填 |
-| --- | --- | --- | --- |
-| CONFIG_PATH | 配置文件路径 | ./data/config | 是 |
-| DOWNLOAD_PATH | 黑洞下载目录 | ./data/downloads | 是 |
+## 访问说明
 
-升级或迁移前，请在 1Panel 中备份上述数据目录。
-
-## 配置项
-| 变量 | 说明 | 默认值 | 必填 |
-| --- | --- | --- | --- |
-| TIME_ZONE | 时区 | Asia/Shanghai | 是 |
-| AUTO_UPDATE | 自动更新 | true | 是 |
-| RUN_OPTS | 额外运行参数 | - | 否 |
-
-## 使用说明
-- 安装完成后，在 1Panel 应用页面查看运行状态、端口和日志。
-- 首次启用前，请按安装表单填写域名、账号、密码、Token、数据目录等参数。
-- 如需对外开放访问，请同步检查防火墙、安全组和反向代理配置。
-
-## 参考资料
-- 官网: <https://github.com/Jackett/Jackett>
-- 文档: <https://docs.linuxserver.io/images/docker-jackett/>
-- 源码: <https://github.com/linuxserver/docker-jackett>
+- 安装后通过应用表单配置的 HTTP 端口访问 Web 界面，默认端口为 `9117`。
+- `CONFIG_PATH` 保存 Jackett 配置，`DOWNLOAD_PATH` 用作黑洞下载目录。升级前请备份这两个目录。
+- 详细说明见 [Jackett 文档](https://docs.linuxserver.io/images/docker-jackett/) 和 [上游项目](https://github.com/Jackett/Jackett)。
