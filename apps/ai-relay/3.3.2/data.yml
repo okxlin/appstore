@@ -1,0 +1,83 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      label:
+        en: Port
+        es-es: Puerto
+        fa: پورت
+        ja: ポート
+        ko: 포트
+        lo: ພອດ
+        ms: Port
+        pt-br: Porta
+        ru: Порт
+        tr: Bağlantı Noktası
+        zh: 端口
+        zh-Hant: 埠
+      required: true
+      rule: paramPort
+      type: number
+    - default: ./data
+      edit: true
+      envKey: APP_DATA_DIR
+      labelEn: Data Directory
+      labelZh: 数据目录
+      label:
+        en: Data Directory
+        es-es: Directorio de datos
+        fa: پوشه داده
+        ja: データディレクトリ
+        ko: 데이터 디렉터리
+        lo: ໂຟນເດີຂໍ້ມູນ
+        ms: Direktori Data
+        pt-br: Diretório de dados
+        ru: Каталог данных
+        tr: Veri Dizini
+        zh: 数据目录
+        zh-Hant: 資料目錄
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: RELAY_API_KEY
+      labelEn: Relay Access Key (Optional)
+      labelZh: 网关访问密钥（留空则在 /admin 自动生成）
+      label:
+        en: Relay Access Key (Optional)
+        es-es: Clave de acceso (Opcional)
+        fa: کلید دسترسی دروازه (اختیاری)
+        ja: アクセスキー（省略可）
+        ko: 액세스 키 (선택)
+        lo: ລະຫັດເຂົ້າເຖິງ (ທາງເລືອກ)
+        ms: Kunci Akses (Pilihan)
+        pt-br: Chave de Acesso (Opcional)
+        ru: Ключ доступа (необязательно)
+        tr: Erişim Anahtarı (İsteğe Bağlı)
+        zh: 网关访问密钥（留空则在 /admin 自动生成）
+        zh-Hant: 網關存取金鑰（留空則在 /admin 自動產生）
+      required: false
+      type: text
+    - default: Asia/Shanghai
+      edit: true
+      envKey: TZ
+      labelEn: Timezone
+      labelZh: 时区
+      label:
+        en: Timezone
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        ja: タイムゾーン
+        ko: 시간대
+        lo: ເຂດເວລາ
+        ms: Zon waktu
+        pt-br: Fuso horário
+        ru: Часовой пояс
+        tr: Saat Dilimi
+        zh: 时区
+        zh-Hant: 時區
+      required: true
+      type: text
