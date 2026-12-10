@@ -20,7 +20,7 @@ services:
       createdBy: "Apps"
 
   database:
-    image: "postgres:18-alpine"
+    image: "postgres:19-alpine"
     container_name: ${CONTAINER_NAME}-db
     restart: always
     networks:

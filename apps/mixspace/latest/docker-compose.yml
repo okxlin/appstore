@@ -42,7 +42,7 @@ services:
 
   mixspace-postgres:
     container_name: ${CONTAINER_NAME}-postgres
-    image: "postgres:16-alpine"
+    image: "postgres:19-alpine"
     environment:
       - POSTGRES_USER=mx
       - POSTGRES_PASSWORD=${PG_PASSWORD}

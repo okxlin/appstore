@@ -31,7 +31,7 @@ services:
       createdBy: "Apps"
 
   fider-db:
-    image: "postgres:17"
+    image: "postgres:19"
     container_name: ${CONTAINER_NAME}-db
     restart: always
     networks:

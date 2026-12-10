@@ -48,7 +48,7 @@ services:
       createdBy: "Apps"
 
   odoo-db:
-    image: "postgres:15"
+    image: "postgres:19"
     container_name: ${CONTAINER_NAME}-db
     restart: always
     networks:

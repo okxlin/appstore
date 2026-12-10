@@ -1,6 +1,6 @@
 services:
   zipline-postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: ${CONTAINER_NAME}-postgres
     restart: unless-stopped
     user: "70:70"
