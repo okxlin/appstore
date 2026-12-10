@@ -24,21 +24,21 @@ additionalProperties:
     - default: ./data
       edit: true
       envKey: APP_DATA_DIR
-      labelEn: Data Directory
-      labelZh: 数据目录
+      labelEn: Data Directory (relative path under app directory)
+      labelZh: 数据目录（应用目录内的相对路径）
       label:
-        en: Data Directory
-        es-es: Directorio de datos
-        fa: پوشه داده
-        ja: データディレクトリ
-        ko: 데이터 디렉터리
-        lo: ໂຟນເດີຂໍ້ມູນ
-        ms: Direktori Data
-        pt-br: Diretório de dados
-        ru: Каталог данных
-        tr: Veri Dizini
-        zh: 数据目录
-        zh-Hant: 資料目錄
+        en: Data Directory (relative path under app directory)
+        es-es: Directorio de datos (ruta relativa dentro del directorio de la aplicación)
+        fa: پوشه داده (مسیر نسبی در پوشه برنامه)
+        ja: データディレクトリ（アプリディレクトリ内の相対パス）
+        ko: 데이터 디렉터리 (앱 디렉터리 내 상대 경로)
+        lo: ໂຟນເດີຂໍ້ມູນ (ເສັ້ນທາງສຳພັນໃນໂຟນເດີແອັບ)
+        ms: Direktori Data (laluan relatif dalam direktori aplikasi)
+        pt-br: Diretório de dados (caminho relativo no diretório do aplicativo)
+        ru: Каталог данных (относительный путь внутри каталога приложения)
+        tr: Veri Dizini (uygulama dizini içindeki göreli yol)
+        zh: 数据目录（应用目录内的相对路径）
+        zh-Hant: 資料目錄（應用目錄內的相對路徑）
       required: true
       type: text
     - default: ""
