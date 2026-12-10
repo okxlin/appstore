@@ -1,7 +1,12 @@
 #!/bin/sh
 set -eu
 
-CONFIG_PATH="${CONFIG_PATH:-/data/conf/isrvd.yml}"
+. /usr/local/lib/isrvd/entrypoint-functions.sh
+init_isrvd_config /data /etc/defaults/isrvd.yml
+
+CONFIG_PATH="${CONFIG_PATH:-${ISRVD_CONFIG:-$ISRVD_LOCAL_CONFIG}}"
+ISRVD_CONFIG="$CONFIG_PATH"
+export ISRVD_CONFIG
 INITIAL_PASSWORD_FILE="$(dirname "$CONFIG_PATH")/.initial-admin-password"
 
 if [ ! -s "$INITIAL_PASSWORD_FILE" ]; then
