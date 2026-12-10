@@ -26,7 +26,7 @@ services:
       createdBy: "Apps"
 
   tsbot-backend:
-    image: yumi118/neteasetsbot-backend:v1.3.1
+    image: yumi118/neteasetsbot-backend:v1.4.0
     container_name: ${CONTAINER_NAME}-backend
     restart: always
     networks:
