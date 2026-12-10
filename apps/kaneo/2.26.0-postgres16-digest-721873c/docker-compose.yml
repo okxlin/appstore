@@ -30,7 +30,7 @@ services:
       createdBy: "Apps"
 
   kaneo:
-    image: ghcr.io/usekaneo/kaneo:2.26.0@sha256:549af9f6faf74825171badeda63db124461125bf9151425519b580513d4e4f5b
+    image: ghcr.io/usekaneo/kaneo:2.51.0@sha256:48266b42c69e9f8af8c7fe8217fa79020e4b07ec2e084c961951ead9a073e013
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "1001:1001"
