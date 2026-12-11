@@ -9,3 +9,7 @@
 - **Panoramic Player & Themes**: 5 switchable fullscreen layouts (AMLL Liquid Glass, Vinyl Turntable, Hi-Fi Cassette Deck, Split, Stage), 4 WebGL/Canvas ambient backdrops, OKLab cover palette extraction, 16 WCAG-checked light/dark themes, and live stereo Audio FX.
 - **Full Bilingual UI (EN / ZH)**: Built-in English and Chinese interface with automatic language detection and instant switching.
 - **First Login**: After startup, read the one-time initial `admin` password from `./data/logs/initial-admin-password.txt`, change the password, and configure your voice server in System Settings.
+
+## v1.4.0 Upgrade Notice
+
+Before upgrading from v1.3.1, back up the application data directory, especially `data/app/tsbot.db`, `data/logs`, and identity files. Keep the existing `TSBOT_COOKIE_KEY`; changing it prevents stored platform cookies from being decrypted. v1.4.0 automatically adds the database table and default configuration needed for saved queues. Application data stays mounted under the same installation directory. The backend, Web, and selected voice-driver images are upgraded together to v1.4.0 to keep service versions aligned.
