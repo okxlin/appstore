@@ -1,6 +1,6 @@
 services:
   nxv:
-    image: "ghcr.io/utensils/nxv:0.7.3@sha256:246bb6e80317f0bfec7a3dc215f2f21850964a7113cc69a1f4e2f32f66af4df2"
+    image: "ghcr.io/utensils/nxv:0.7.5@sha256:0c6d35ab421e9c555d05ecff978397fedeca188f5911b3fd9c11b578842554eb"
     container_name: ${CONTAINER_NAME}
     command:
       - --db-path
