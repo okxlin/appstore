@@ -6,7 +6,7 @@ networks:
 
 services:
   tsbot-voice:
-    image: yumi118/${TSBOT_VOICE_DRIVER}:v1.3.0
+    image: yumi118/${TSBOT_VOICE_DRIVER}:v1.4.0
     container_name: ${CONTAINER_NAME}-voice
     restart: always
     networks:
@@ -55,7 +55,7 @@ services:
       createdBy: "Apps"
 
   tsbot-web:
-    image: yumi118/neteasetsbot-web:v1.3.1
+    image: yumi118/neteasetsbot-web:v1.4.0
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:

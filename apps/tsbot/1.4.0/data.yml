@@ -7,8 +7,10 @@ additionalProperties:
       labelZh: Web 控制台端口
       label:
         en: Web Console Port
+        fa: پورت کنسول وب
         es-es: Puerto de Consola Web
         ja: Web コンソールポート
+        lo: ພອດຄອນໂຊນເວັບ
         ms: Port Konsol Web
         pt-br: Porta do Console Web
         ru: Порт веб-консоли
@@ -18,8 +20,10 @@ additionalProperties:
         tr: Web Konsol Portu
       description:
         en: "HTTP port for accessing the TSBot Web console (1-65535)"
+        fa: "پورت HTTP برای دسترسی به کنسول وب TSBot (1-65535)"
         es-es: "Puerto HTTP para acceder a la consola web de TSBot (1-65535)"
         ja: "TSBot Web コンソールにアクセスするための HTTP ポート (1-65535)"
+        lo: "ພອດ HTTP ສຳລັບເຂົ້າໃຊ້ຄອນໂຊນ TSBot Web (1-65535)"
         ms: "Port HTTP untuk mengakses konsol web TSBot (1-65535)"
         pt-br: "Porta HTTP para acessar o console web do TSBot (1-65535)"
         ru: "HTTP-порт для доступа к веб-консоли TSBot (1-65535)"
@@ -37,8 +41,10 @@ additionalProperties:
       labelZh: 凭据加密密钥
       label:
         en: Cookie Encryption Key
+        fa: کلید رمزگذاری کوکی
         es-es: Clave de Cifrado de Cookies
         ja: Cookie 暗号化キー
+        lo: ຄີສຳລັບເຂົ້າລະຫັດຄຸກກີ
         ms: Kunci Penyulitan Kuki
         pt-br: Chave de Criptografia de Cookies
         ru: Ключ шифрования cookies
@@ -48,8 +54,10 @@ additionalProperties:
         tr: Çerez Şifreleme Anahtarı
       description:
         en: "Random secret used to encrypt stored platform cookies in SQLite; keep unchanged across upgrades"
+        fa: "کلید تصادفی برای رمزگذاری کوکی‌های ذخیره‌شده در SQLite؛ هنگام ارتقا آن را تغییر ندهید"
         es-es: "Clave aleatoria utilizada para cifrar las cookies almacenadas en SQLite; manténgala sin cambios al actualizar"
         ja: "SQLite に保存されたプラットフォーム Cookie を暗号化するためのランダムキー（アップグレード時も変更しないでください）"
+        lo: "ລະຫັດສຸ່ມສຳລັບເຂົ້າລະຫັດຄຸກກີທີ່ເກັບໃນ SQLite; ຢ່າປ່ຽນເມື່ອອັບເກຣດ"
         ms: "Kunci rawak untuk menyulitkan kuki platform dalam SQLite; kekalkan tanpa perubahan semasa naik taraf"
         pt-br: "Chave aleatória usada para criptografar cookies armazenados no SQLite; mantenha inalterada ao atualizar"
         ru: "Случайный ключ для шифрования сохранённых cookies в SQLite; не изменяйте при обновлениях"
@@ -67,8 +75,10 @@ additionalProperties:
       labelZh: 语音驱动
       label:
         en: Voice Driver
+        fa: درایور صدا
         es-es: Controlador de Voz
         ja: 音声ドライバー
+        lo: ໄດຣເວີສຽງ
         ms: Pemacu Suara
         pt-br: Driver de Voz
         ru: Голосовой драйвер
@@ -78,8 +88,10 @@ additionalProperties:
         tr: Ses Sürücüsü
       description:
         en: "Choose between native TeamSpeak 3/6 Rust voice driver or Discord DAVE E2EE voice driver"
+        fa: "درایور بومی Rust برای TeamSpeak 3/6 یا درایور صوتی Discord DAVE E2EE را انتخاب کنید"
         es-es: "Elija entre el controlador nativo Rust para TeamSpeak 3/6 o el controlador de Discord con DAVE E2EE"
         ja: "TeamSpeak 3/6 ネイティブ Rust ドライバーまたは Discord DAVE E2EE ドライバーを選択します"
+        lo: "ເລືອກໄດຣເວີສຽງ Rust ສຳລັບ TeamSpeak 3/6 ຫຼືໄດຣເວີສຽງ Discord DAVE E2EE"
         ms: "Pilih antara pemacu Rust asli TeamSpeak 3/6 atau pemacu suara Discord DAVE E2EE"
         pt-br: "Escolha entre o driver nativo Rust para TeamSpeak 3/6 ou o driver Discord DAVE E2EE"
         ru: "Выберите нативный Rust-драйвер для TeamSpeak 3/6 или голосовой драйвер Discord DAVE E2EE"
@@ -101,8 +113,10 @@ additionalProperties:
       labelZh: 本地音频目录
       label:
         en: Local Music Folder
+        fa: پوشه موسیقی محلی
         es-es: Carpeta de Música Local
         ja: ローカル音楽フォルダ
+        lo: ໂຟນເດີເພງທ້ອງຖິ່ນ
         ms: Folder Muzik Tempatan
         pt-br: Pasta de Música Local
         ru: Папка локальной музыки
@@ -112,8 +126,10 @@ additionalProperties:
         tr: Yerel Müzik Klasörü
       description:
         en: "Host directory mounted read-only to /app/music for local audio playback and sidecar .lrc lyrics"
+        fa: "پوشه میزبان که فقط‌خواندنی در /app/music برای پخش فایل‌های صوتی محلی و متن ترانه .lrc متصل می‌شود"
         es-es: "Directorio del host montado en modo solo lectura en /app/music para reproducción local y letras .lrc"
         ja: "ローカル再生および同名 .lrc 歌詞用に /app/music へ読み取り専用マウントするホストディレクトリ"
+        lo: "ໂຟນເດີໃນເຄື່ອງແມ່ຂ່າຍທີ່ mount ແບບອ່ານຢ່າງດຽວເປັນ /app/music ສຳລັບຫຼິ້ນສຽງທ້ອງຖິ່ນ ແລະໄຟລ໌ເນື້ອເພງ .lrc"
         ms: "Direktori hos yang dipasang baca-sahaja ke /app/music untuk main balik audio tempatan dan lirik .lrc"
         pt-br: "Diretório do host montado somente leitura em /app/music para reprodução local e letras .lrc"
         ru: "Каталог хоста, монтируемый только для чтения в /app/music для локального аудио и субтитров .lrc"
@@ -130,8 +146,10 @@ additionalProperties:
       labelZh: 时区
       label:
         en: Timezone
+        fa: منطقه زمانی
         es-es: Zona Horaria
         ja: タイムゾーン
+        lo: ເຂດເວລາ
         ms: Zon Masa
         pt-br: Fuso Horário
         ru: Часовой пояс
@@ -141,8 +159,10 @@ additionalProperties:
         tr: Saat Dilimi
       description:
         en: "Container timezone (e.g. Asia/Shanghai, UTC, America/New_York)"
+        fa: "منطقه زمانی کانتینر (برای نمونه Asia/Shanghai، UTC، America/New_York)"
         es-es: "Zona horaria del contenedor (ej. Asia/Shanghai, UTC, America/New_York)"
         ja: "コンテナのタイムゾーン（例: Asia/Shanghai、UTC、America/New_York）"
+        lo: "ເຂດເວລາຂອງ container (ເຊັ່ນ Asia/Shanghai, UTC, America/New_York)"
         ms: "Zon masa kontena (cth. Asia/Shanghai, UTC, America/New_York)"
         pt-br: "Fuso horário do contêiner (ex.: Asia/Shanghai, UTC, America/New_York)"
         ru: "Часовой пояс контейнера (например, Asia/Shanghai, UTC, America/New_York)"
