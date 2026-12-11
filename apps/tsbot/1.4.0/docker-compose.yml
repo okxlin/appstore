@@ -20,7 +20,7 @@ services:
     volumes:
       - ./data/logs:/app/logs
       - ./data/app:/app/data
-      - ${TSBOT_MUSIC_HOST_PATH}:/app/music:ro
+      - ${TSBOT_MUSIC_HOST_PATH:-./music}:/app/music:ro
       - voicetmp:/app/tmp
     labels:
       createdBy: "Apps"
@@ -49,7 +49,7 @@ services:
     volumes:
       - ./data/logs:/app/logs
       - ./data/app:/app/data
-      - ${TSBOT_MUSIC_HOST_PATH}:/app/music:ro
+      - ${TSBOT_MUSIC_HOST_PATH:-./music}:/app/music:ro
       - voicetmp:/app/tmp
     labels:
       createdBy: "Apps"
