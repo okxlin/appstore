@@ -299,7 +299,7 @@ services:
         condition: service_started
 
   agent_backend:
-    image: "langgenius/dify-agent-backend:1.20.0"
+    image: "langgenius/dify-agent-backend:1.21.0"
     container_name: ${CONTAINER_NAME}-agent-backend
     labels:
       createdBy: "Apps"

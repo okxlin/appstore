@@ -44,9 +44,9 @@ Immich is a high-performance open source photo and video management platform for
 
 升级或迁移前，请在 1Panel 中备份上述数据目录。
 
-从 `1.132.3` 升级到 `3.x` 前请特别注意：
+从 `1.132.3` 升级到 `release` 或 `3.x` 前请特别注意：
 
-- 仍在 `1.122.3` 或更早 1.x 版本的实例，应先升级到 `1.132.3` 并确认服务正常，再迁移到 `3.4.2`；不要跳过此过渡版本。
+- 仍在 `1.122.3` 或更早 1.x 版本的实例，应先升级到 `1.132.3` 并确认服务正常，再迁移到 `release` 或 `3.x`；不要跳过此过渡版本。
 
 - 必须先备份 `UPLOAD_LOCATION`，并通过 PostgreSQL 导出方式备份数据库；运行中的 `DB_PATH` 热拷贝不能作为可靠数据库备份。
 - 数据库镜像会从已弃用的 `pgvecto-rs` 切换到官方 VectorChord 兼容镜像。首次启动会执行扩展迁移和索引重建，大型图库可能需要较长时间。

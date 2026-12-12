@@ -1,0 +1,74 @@
+networks:
+  1panel-network:
+    external: true
+  tsbot-internal:
+    driver: bridge
+
+services:
+  tsbot-voice:
+    image: yumi118/${TSBOT_VOICE_DRIVER}:v1.4.0
+    container_name: ${CONTAINER_NAME}-voice
+    restart: always
+    networks:
+      1panel-network: {}
+      tsbot-internal:
+        aliases:
+          - voice-service
+    environment:
+      TZ: ${TZ}
+      TSBOT_VOICE_CONFIG_FILE: /app/logs/voice-service.json
+    volumes:
+      - ./data/logs:/app/logs
+      - ./data/app:/app/data
+      - ${TSBOT_MUSIC_HOST_PATH:-./music}:/app/music:ro
+      - voicetmp:/app/tmp
+    labels:
+      createdBy: "Apps"
+
+  tsbot-backend:
+    image: yumi118/neteasetsbot-backend:v1.4.0
+    container_name: ${CONTAINER_NAME}-backend
+    restart: always
+    networks:
+      1panel-network: {}
+      tsbot-internal:
+        aliases:
+          - backend
+    depends_on:
+      - tsbot-voice
+    environment:
+      TZ: ${TZ}
+      TSBOT_HOST: 0.0.0.0
+      TSBOT_PORT: 8009
+      TSBOT_VOICE_GRPC_ADDR: voice-service:50051
+      TSBOT_VOICE_CONFIG_FILE: /app/logs/voice-service.json
+      TSBOT_INITIAL_PASSWORD_FILE: /app/logs/initial-admin-password.txt
+      TSBOT_COOKIE_KEY: ${TSBOT_COOKIE_KEY}
+      TSBOT_LOCAL_MUSIC_DIR: /app/music
+      DATABASE_URL: sqlite:///./data/tsbot.db
+    volumes:
+      - ./data/logs:/app/logs
+      - ./data/app:/app/data
+      - ${TSBOT_MUSIC_HOST_PATH:-./music}:/app/music:ro
+      - voicetmp:/app/tmp
+    labels:
+      createdBy: "Apps"
+
+  tsbot-web:
+    image: yumi118/neteasetsbot-web:v1.4.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+      - tsbot-internal
+    depends_on:
+      - tsbot-backend
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8080"
+    environment:
+      TZ: ${TZ}
+    labels:
+      createdBy: "Apps"
+
+volumes:
+  voicetmp:
