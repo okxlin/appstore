@@ -241,6 +241,21 @@ class RenovateAppVersionTests(unittest.TestCase):
                 "demo", "0.2.1-rc.2-workstation", "0.2.1-rc.3-workstation", config
             )
         )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "matomo", "5.14.3-fpm-alpine", "6.0.0-fpm-alpine", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "mysql", "8.0.46", "8.4.13", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "zabbix-server", "6.4.13", "7.4.11", config
+            )
+        )
         excluded_config = {
             "packageRules": [
                 {
@@ -254,6 +269,41 @@ class RenovateAppVersionTests(unittest.TestCase):
                 "demo", "1.0.0-compat", "1.1.0-compat", excluded_config
             )
         )
+
+    def test_cross_suffix_pruning_requires_matching_package_content(self):
+        module = load_module()
+        old_version = "2.26.0-postgres16-digest-abc1234"
+        new_version = "2.52.0"
+
+        with tempfile.TemporaryDirectory(prefix="renovate-cross-suffix-prune-") as tmp:
+            repo = pathlib.Path(tmp)
+            source = repo / "apps" / "demo" / old_version
+            target = repo / "apps" / "demo" / new_version
+            source.mkdir(parents=True)
+            target.mkdir(parents=True)
+            (source / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: example/demo:2.52.0\n",
+                encoding="utf-8",
+            )
+            (target / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: example/demo:2.52.0\n",
+                encoding="utf-8",
+            )
+            (source / "data.yml").write_text("name: demo\n", encoding="utf-8")
+            (target / "data.yml").write_text("name: demo\n", encoding="utf-8")
+
+            self.assertTrue(
+                module.should_prune_source_version_directory(
+                    "demo", old_version, new_version, {}, repo_root=repo
+                )
+            )
+
+            (target / "data.yml").write_text("name: different-package\n", encoding="utf-8")
+            self.assertFalse(
+                module.should_prune_source_version_directory(
+                    "demo", old_version, new_version, {}, repo_root=repo
+                )
+            )
 
     def test_numeric_version_update_removes_old_directory(self):
         old_version = "0.2.1"

@@ -85,19 +85,93 @@ def renovate_excludes_version_directory(app: str, version: str, config: dict[str
     return False
 
 
+def renovate_allowed_version_tracks(app: str, version: str, config: dict[str, Any]) -> frozenset[str]:
+    compose_path = f"apps/{app}/{version}/docker-compose.yml"
+    tracks = {
+        json.dumps(
+            {
+                "allowedVersions": rule["allowedVersions"],
+                "matches": {
+                    key: value for key, value in rule.items() if key.startswith("match")
+                },
+            },
+            sort_keys=True,
+        )
+        for rule in config.get("packageRules", [])
+        if isinstance(rule, dict)
+        and isinstance(rule.get("allowedVersions"), str)
+        and isinstance(rule.get("matchFileNames"), list)
+        and any(
+            isinstance(pattern, str) and fnmatch.fnmatchcase(compose_path, pattern)
+            for pattern in rule["matchFileNames"]
+        )
+    }
+    return frozenset(tracks)
+
+
+def equivalent_package_trees(
+    app: str,
+    old_version: str,
+    new_version: str,
+    repo_root: Path,
+) -> bool:
+    if any(
+        not segment or segment in {".", ".."} or "/" in segment or "\\" in segment
+        for segment in (app, old_version, new_version)
+    ):
+        return False
+
+    root = repo_root.resolve()
+    app_root = (root / "apps" / app).resolve()
+    if app_root != root / "apps" / app or not app_root.is_dir():
+        return False
+
+    def snapshot(version: str) -> dict[str, bytes] | None:
+        directory = app_root / version
+        if directory.is_symlink() or not directory.is_dir():
+            return None
+        files: dict[str, bytes] = {}
+        for path in directory.rglob("*"):
+            if path.is_symlink():
+                return None
+            if path.is_file():
+                relative = path.relative_to(directory).as_posix()
+                if relative == "docker-compose.yml":
+                    continue
+                files[relative] = path.read_bytes()
+        return files
+
+    old_tree = snapshot(old_version)
+    new_tree = snapshot(new_version)
+    return old_tree is not None and new_tree is not None and old_tree == new_tree
+
+
 def should_prune_source_version_directory(
     app: str,
     old_version: str,
     new_version: str,
     config: dict[str, Any],
+    repo_root: Path | None = None,
 ) -> bool:
     old_suffix = version_directory_suffix(old_version)
     new_suffix = version_directory_suffix(new_version)
-    if old_suffix is None or old_suffix != new_suffix:
+    if old_suffix is None or new_suffix is None:
         return False
-    return not (
+    if (
         renovate_excludes_version_directory(app, old_version, config)
         or renovate_excludes_version_directory(app, new_version, config)
+    ):
+        return False
+
+    old_tracks = renovate_allowed_version_tracks(app, old_version, config)
+    new_tracks = renovate_allowed_version_tracks(app, new_version, config)
+    if old_tracks != new_tracks and (old_tracks or new_tracks):
+        return False
+
+    if old_suffix == new_suffix:
+        return True
+    return repo_root is not None and equivalent_package_trees(
+        app, old_version, new_version, repo_root
     )
 
 
@@ -247,7 +321,11 @@ def main() -> int:
         print(
             "true"
             if should_prune_source_version_directory(
-                args.app, args.old_version, args.target_version, config_payload
+                args.app,
+                args.old_version,
+                args.target_version,
+                config_payload,
+                repo_root=Path.cwd(),
             )
             else "false"
         )
