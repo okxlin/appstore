@@ -1,6 +1,6 @@
 services:
   trek:
-    image: "mauriceboe/trek:5.2.2@sha256:593377c1aa873fca6d5b513b00abde369fbcfae22ec57754bf1a287e2682d1ee"
+    image: "mauriceboe/trek:5.3.0@sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d"
     container_name: ${CONTAINER_NAME}
     read_only: true
     security_opt:
