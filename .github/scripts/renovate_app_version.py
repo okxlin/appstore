@@ -143,7 +143,36 @@ def equivalent_package_trees(
 
     old_tree = snapshot(old_version)
     new_tree = snapshot(new_version)
-    return old_tree is not None and new_tree is not None and old_tree == new_tree
+
+    def compose_without_service_images(version: str) -> dict[str, Any] | None:
+        path = app_root / version / "docker-compose.yml"
+        if path.is_symlink() or not path.is_file():
+            return None
+        try:
+            document = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, yaml.YAMLError):
+            return None
+        if not isinstance(document, dict):
+            return None
+        compose_services = document.get("services")
+        if not isinstance(compose_services, dict) or not compose_services:
+            return None
+        for service in compose_services.values():
+            if not isinstance(service, dict):
+                return None
+            service.pop("image", None)
+        return document
+
+    old_compose = compose_without_service_images(old_version)
+    new_compose = compose_without_service_images(new_version)
+    return (
+        old_tree is not None
+        and new_tree is not None
+        and old_tree == new_tree
+        and old_compose is not None
+        and new_compose is not None
+        and old_compose == new_compose
+    )
 
 
 def should_prune_source_version_directory(

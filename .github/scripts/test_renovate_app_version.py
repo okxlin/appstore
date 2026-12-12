@@ -305,6 +305,18 @@ class RenovateAppVersionTests(unittest.TestCase):
                 )
             )
 
+            (target / "data.yml").write_text("name: demo\n", encoding="utf-8")
+            (target / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: example/demo:2.52.0\n    volumes:\n      - /var/lib/demo:/data\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(
+                module.should_prune_source_version_directory(
+                    "demo", old_version, new_version, {}, repo_root=repo
+                ),
+                "different Compose mounts must preserve the older package",
+            )
+
     def test_numeric_version_update_removes_old_directory(self):
         old_version = "0.2.1"
         new_version = "0.2.2"
