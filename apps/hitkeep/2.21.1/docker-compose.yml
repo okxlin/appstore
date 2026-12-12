@@ -1,0 +1,27 @@
+services:
+  hitkeep:
+    image: "docker.io/pascalebeier/hitkeep:2.21.1@sha256:7c98ab1bfe9e53cb91913a1b17950f8bee122712cc3b78645d6af687bad27d3e"
+    container_name: ${CONTAINER_NAME}
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:8080"
+    environment:
+      HITKEEP_PUBLIC_URL: "${HITKEEP_PUBLIC_URL}"
+      HITKEEP_JWT_SECRET: "${HITKEEP_JWT_SECRET}"
+      HITKEEP_DB_PATH: /var/lib/hitkeep/data/hitkeep.db
+      HITKEEP_DATA_PATH: /var/lib/hitkeep/data
+      HITKEEP_ARCHIVE_PATH: /var/lib/hitkeep/archive
+      HITKEEP_BACKUP_PATH: /var/lib/hitkeep/backups
+      HITKEEP_BACKUP_INTERVAL: "60"
+      HITKEEP_BACKUP_RETENTION: "24"
+    labels:
+      createdBy: Apps
+    restart: unless-stopped
+    volumes:
+      - "${HITKEEP_DATA_DIR}:/var/lib/hitkeep"
+      - "${HITKEEP_DATA_DIR}/database:/var/lib/hitkeep/data"
+    networks:
+      - 1panel-network
+
+networks:
+  1panel-network:
+    external: true
