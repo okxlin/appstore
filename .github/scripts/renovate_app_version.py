@@ -48,6 +48,19 @@ def is_numeric_version_directory(version: str) -> bool:
     return re.fullmatch(r"\d+(?:\.\d+)*", version) is not None
 
 
+def version_directory_suffix(version: str) -> str | None:
+    match = re.fullmatch(
+        r"\d+(?:\.\d+)*(?:-(?P<suffix>[A-Za-z0-9][A-Za-z0-9.-]*))?",
+        version,
+    )
+    if match is None:
+        return None
+    suffix = match.group("suffix") or ""
+    if re.search(r"(^|[.-])(?:alpha|beta|rc)(?:[.-]|\d|$)", suffix, re.IGNORECASE):
+        return None
+    return suffix
+
+
 def renovate_excludes_version_directory(app: str, version: str, config: dict[str, Any]) -> bool:
     compose_path = f"apps/{app}/{version}/docker-compose.yml"
     for pattern in config.get("ignorePaths", []):
@@ -78,7 +91,9 @@ def should_prune_source_version_directory(
     new_version: str,
     config: dict[str, Any],
 ) -> bool:
-    if not is_numeric_version_directory(old_version) or not is_numeric_version_directory(new_version):
+    old_suffix = version_directory_suffix(old_version)
+    new_suffix = version_directory_suffix(new_version)
+    if old_suffix is None or old_suffix != new_suffix:
         return False
     return not (
         renovate_excludes_version_directory(app, old_version, config)

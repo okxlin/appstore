@@ -35,6 +35,26 @@
       "ignoreUnstable": false
     },
     {
+      "description": "Keep Matomo 5 LTS packages on the 5.x image line",
+      "matchFileNames": [
+        "apps/matomo/5.*-fpm-alpine/docker-compose.yml"
+      ],
+      "matchPackageNames": [
+        "matomo"
+      ],
+      "allowedVersions": "/^5\\.\\d+\\.\\d+-fpm-alpine$/"
+    },
+    {
+      "description": "Keep Matomo 6 packages on the 6.x image line",
+      "matchFileNames": [
+        "apps/matomo/6.*-fpm-alpine/docker-compose.yml"
+      ],
+      "matchPackageNames": [
+        "matomo"
+      ],
+      "allowedVersions": "/^6\\.\\d+\\.\\d+-fpm-alpine$/"
+    },
+    {
       "matchPackageNames": [
         "docker-compose"
       ],
