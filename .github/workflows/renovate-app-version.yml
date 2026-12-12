@@ -73,12 +73,23 @@ jobs:
           BASE_REF: ${{ steps.updated-files.outputs.base_ref }}
         run: |
           selected_files="$RUNNER_TEMP/selected-source-files.zlist"
+          obsolete_version_dirs="$RUNNER_TEMP/obsolete-version-dirs.zlist"
           python3 "$GITHUB_WORKSPACE/trusted-helper/.github/scripts/renovate_app_version_sources.py" \
             --base-ref "$BASE_REF" \
             --head-ref "$(git rev-parse HEAD)" \
             --changed-files "$RUNNER_TEMP/changed-files.zlist" \
             --policy-file "$GITHUB_WORKSPACE/trusted-helper/.github/renovate-primary-services.json" \
-            --output-file "$selected_files"
+            --output-file "$selected_files" \
+            --prune-output-file "$obsolete_version_dirs" \
+            --renovate-config "$GITHUB_WORKSPACE/trusted-helper/.github/renovate-docker.json"
+          while IFS= read -r -d '' source_dir; do
+            if [[ ! "$source_dir" =~ ^apps/[^/]+/[^/]+$ || ! -d "$source_dir" ]]; then
+              echo "invalid or missing obsolete version directory: $source_dir" >&2
+              exit 1
+            fi
+            git rm -r -- "$source_dir"
+            echo "removed obsolete equivalent version directory: $source_dir"
+          done < "$obsolete_version_dirs"
           while IFS= read -r -d '' file; do
             if [[ $file =~ ^apps/([^/]+)/([^/]+)/docker-compose\.yml$ ]]; then
               app_name="${BASH_REMATCH[1]}"
