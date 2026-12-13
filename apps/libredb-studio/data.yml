@@ -21,6 +21,10 @@ additionalProperties:
     ru: Браузерная IDE для баз данных, которую вы разворачиваете у себя. 41 драйвер обеспечивает доступ к 68 движкам.
     ms: IDE pangkalan data berasaskan pelayar yang anda hoskan sendiri. 41 pemacu memberi akses kepada 68 enjin.
     pt-br: IDE de banco de dados auto-hospedada e executada no navegador. 41 drivers dão acesso a 68 motores de banco de dados.
+    tr: Kendi sunucunuzda barındırabileceğiniz, tarayıcı tabanlı bir veritabanı IDE'si. 41 sürücü, 68 motora bağlanır.
+    es-es: IDE de bases de datos autoalojado y basado en navegador. 41 controladores permiten acceder a 68 motores.
+    fa: محیط توسعه پایگاه داده مبتنی بر مرورگر و خودمیزبان است. ۴۱ درایور به ۶۸ موتور متصل می‌شود.
+    lo: IDE ຖານຂໍ້ມູນຜ່ານບຣາວເຊີທີ່ໂຮສເອງ. ໄດເວີ 41 ຕົວເຊື່ອມຕໍ່ກັບ engine 68 ລາຍການ.
   type: tool
   crossVersionUpdate: true
   limit: 0
