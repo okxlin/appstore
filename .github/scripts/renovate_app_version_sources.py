@@ -9,7 +9,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from renovate_app_version import image_tag, load_yaml_text, services
+from renovate_app_version import (
+    equivalent_package_trees,
+    image_tag,
+    load_yaml_text,
+    services,
+    should_prune_source_version_directory,
+)
 
 
 VERSION_PREFIX_RE = re.compile(r"^[vV]?(\d+(?:\.\d+)*)(.*)$")
@@ -46,6 +52,33 @@ def git_path_exists(base_ref: str, path: str) -> bool:
         capture_output=True,
         check=False,
     )
+    return result.returncode == 0
+
+
+def git_directories(ref: str, path: str) -> list[str]:
+    if not git_path_exists(ref, path):
+        return []
+    result = subprocess.run(
+        ["git", "ls-tree", "-dz", "--name-only", f"{ref}:{path}"],
+        text=False,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise ValueError(f"unable to list base app packages beneath {path}: {detail}")
+    return [item.decode("utf-8") for item in result.stdout.split(b"\0") if item]
+
+
+def path_unchanged(base_ref: str, head_ref: str, path: str) -> bool:
+    result = subprocess.run(
+        ["git", "diff", "--quiet", base_ref, head_ref, "--", path],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode not in {0, 1}:
+        raise ValueError(f"unable to compare source package {path}: {result.stderr.strip()}")
     return result.returncode == 0
 
 
@@ -196,6 +229,83 @@ def select_sources(
     return selected
 
 
+def select_obsolete_added_package_sources(
+    paths: list[str],
+    base_ref: str,
+    head_ref: str,
+    policy: dict[str, list[str]],
+    renovate_config: dict[str, Any],
+    repo_root: Path,
+) -> list[str]:
+    """Find unchanged numeric packages superseded by an equivalent added package.
+
+    Renovate may add a new version directory instead of editing the old Compose
+    path. Such paths are invisible to ``select_sources`` because they do not
+    exist in the base tree. Retire only base packages whose candidate tree is
+    identical apart from image values and whose Renovate rules do not preserve
+    that version track.
+    """
+    if not all(re.fullmatch(r"[0-9a-fA-F]{40,64}", ref) for ref in (base_ref, head_ref)):
+        raise ValueError("base and head refs must be full Git commit SHAs")
+
+    selected: set[str] = set()
+    candidates = sorted({path for path in paths if path.endswith("/docker-compose.yml")})
+    for candidate_path in candidates:
+        app, new_version = parse_compose_path(candidate_path)
+        if new_version in ROLLING_VERSIONS or git_path_exists(base_ref, candidate_path):
+            continue
+        if not git_path_exists(head_ref, candidate_path):
+            continue
+        try:
+            new_version_key = version_order_key(new_version)
+            candidate_compose = compose_at(head_ref, candidate_path, "head")
+        except ValueError:
+            continue
+
+        matching_sources: list[str] = []
+        for old_version in git_directories(base_ref, f"apps/{app}"):
+            if old_version == new_version or old_version in ROLLING_VERSIONS:
+                continue
+            old_compose_path = f"apps/{app}/{old_version}/docker-compose.yml"
+            source_dir = f"apps/{app}/{old_version}"
+            if not git_path_exists(base_ref, old_compose_path):
+                continue
+            if not git_path_exists(head_ref, old_compose_path) or not path_unchanged(
+                base_ref, head_ref, source_dir
+            ):
+                continue
+
+            try:
+                old_compose = compose_at(base_ref, old_compose_path, "base")
+                image_versions = changed_primary_image_versions(
+                    old_compose, candidate_compose, app, policy
+                )
+                if image_versions is None:
+                    continue
+                old_tags, target_tag = image_versions
+                if not old_tags or target_tag != new_version:
+                    continue
+                if version_order_key(max(old_tags, key=version_order_key)) >= new_version_key:
+                    continue
+            except ValueError:
+                continue
+
+            if not equivalent_package_trees(app, old_version, new_version, repo_root):
+                continue
+            if should_prune_source_version_directory(
+                app,
+                old_version,
+                new_version,
+                renovate_config,
+                repo_root=repo_root,
+            ):
+                matching_sources.append(source_dir)
+
+        selected.update(matching_sources)
+
+    return sorted(selected)
+
+
 def load_policy(path: Path) -> dict[str, list[str]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
@@ -216,14 +326,36 @@ def main() -> int:
     parser.add_argument("--changed-files", required=True, type=Path)
     parser.add_argument("--policy-file", required=True, type=Path)
     parser.add_argument("--output-file", required=True, type=Path)
+    parser.add_argument("--prune-output-file", type=Path)
+    parser.add_argument("--renovate-config", type=Path)
     args = parser.parse_args()
+    if args.prune_output_file and not args.renovate_config:
+        parser.error("--prune-output-file requires --renovate-config")
 
     raw_paths = args.changed_files.read_bytes().split(b"\0")
     paths = [item.decode("utf-8") for item in raw_paths if item]
-    selected = select_sources(paths, args.base_ref, args.head_ref, load_policy(args.policy_file))
+    policy = load_policy(args.policy_file)
+    selected = select_sources(paths, args.base_ref, args.head_ref, policy)
     args.output_file.write_bytes(b"".join(path.encode("utf-8") + b"\0" for path in selected))
     for path in selected:
         print(path)
+    if args.prune_output_file:
+        config = json.loads(args.renovate_config.read_text(encoding="utf-8"))
+        if not isinstance(config, dict):
+            raise ValueError("Renovate config must decode to an object")
+        obsolete_sources = select_obsolete_added_package_sources(
+            paths,
+            args.base_ref,
+            args.head_ref,
+            policy,
+            config,
+            Path.cwd(),
+        )
+        args.prune_output_file.write_bytes(
+            b"".join(path.encode("utf-8") + b"\0" for path in obsolete_sources)
+        )
+        for path in obsolete_sources:
+            print(f"retire {path}")
     return 0
 
 
