@@ -37,8 +37,8 @@
 - 如需对外开放访问，请同步检查防火墙、安全组和反向代理配置。
 
 ## 安全提示
-- 当前 `t8y2/dbx:0.6.72` 固定到 manifest digest `sha256:30bc1628fef79e17d36ba0cfaf48c08f8d6f5e43124929b52689494aa216f01e`；当前 Compose 未使用 privileged、host network 或 Docker Socket。
-- 历史 Trivy 0.72.0 记录针对 `t8y2/dbx:0.6.16`，报告了以下 Critical 风险：CVE-2026-58016（libglib2.0-0）、CVE-2025-7458（libsqlite3-0）、CVE-2026-13221/CVE-2026-42496/CVE-2026-8376（perl-base）以及 CVE-2023-45853（zlib1g）。本次没有扫描 0.6.72，不能据此判断这些问题在新版本中是否仍存在。
+- 当前 `t8y2/dbx:0.6.80` 固定到 manifest digest `sha256:91e1e0683c1374c56c1e8eaf76a1f147ea0780e2fba9ccad25740ba84e31f750`；当前 Compose 未使用 privileged、host network 或 Docker Socket。
+- 历史 Trivy 0.72.0 记录针对 `t8y2/dbx:0.6.16`，报告了以下 Critical 风险：CVE-2026-58016（libglib2.0-0）、CVE-2025-7458（libsqlite3-0）、CVE-2026-13221/CVE-2026-42496/CVE-2026-8376（perl-base）以及 CVE-2023-45853（zlib1g）。本次没有扫描 0.6.80，不能据此判断这些问题在新版本中是否仍存在。
 - 请保持访问密码为强随机值，不要在不受信任的网络中关闭密码保护。
 
 ## 参考资料
