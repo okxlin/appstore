@@ -35,6 +35,58 @@
       "ignoreUnstable": false
     },
     {
+      "description": "Track Calibre-Web application versions, not bundled Calibre tags",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "apps/calibre-web/**/docker-compose.yml"
+      ],
+      "matchPackageNames": [
+        "linuxserver/calibre-web"
+      ],
+      "allowedVersions": "/^v?0\\./"
+    },
+    {
+      "description": "Keep Emby updates on the Emby 4.x release line",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "apps/emby-linuxserver/**/docker-compose.yml"
+      ],
+      "matchPackageNames": [
+        "linuxserver/emby"
+      ],
+      "allowedVersions": "/^v?4\\./"
+    },
+    {
+      "description": "Keep Lidarr updates on the Lidarr 3.x release line",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "apps/lidarr-linuxserver/**/docker-compose.yml"
+      ],
+      "matchPackageNames": [
+        "linuxserver/lidarr"
+      ],
+      "allowedVersions": "/^v?3\\./"
+    },
+    {
+      "description": "Keep Mylar3 updates on the Mylar3 0.x release line",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "apps/mylar3-linuxserver/**/docker-compose.yml"
+      ],
+      "matchPackageNames": [
+        "linuxserver/mylar3"
+      ],
+      "allowedVersions": "/^v?0\\./"
+    },
+    {
       "description": "Keep Matomo 5 LTS packages on the 5.x image line",
       "matchFileNames": [
         "apps/matomo/5.*-fpm-alpine/docker-compose.yml"
