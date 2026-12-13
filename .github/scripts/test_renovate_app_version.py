@@ -614,6 +614,104 @@ class RenovateAppVersionTests(unittest.TestCase):
                 output_file.read_bytes().decode("utf-8").rstrip("\0").split("\0"),
             )
 
+    def test_added_fixed_version_prunes_only_an_equivalent_non_exempt_source(self):
+        with tempfile.TemporaryDirectory(prefix="renovate-added-version-prune-") as tmp:
+            repo = pathlib.Path(tmp)
+            packages = {
+                "demo": ("1.9.0", "example/demo:1.9.0"),
+                "divergent": ("2.0.0", "example/divergent:2.0.0"),
+            }
+            for app, (version, image) in packages.items():
+                package = repo / "apps" / app / version
+                package.mkdir(parents=True)
+                (package / "data.yml").write_text(f"name: {app}\n", encoding="utf-8")
+                (package / "docker-compose.yml").write_text(
+                    f"services:\n  app:\n    image: {image}\n", encoding="utf-8"
+                )
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True)
+            subprocess.run(["git", "add", "apps"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "add current packages"], cwd=repo, check=True)
+            base_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=repo, check=True, text=True, capture_output=True
+            ).stdout.strip()
+
+            changed_paths = []
+            for app, (version, image) in packages.items():
+                target_version = "1.10.0" if app == "demo" else "2.1.0"
+                source = repo / "apps" / app / version
+                target = repo / "apps" / app / target_version
+                shutil.copytree(source, target)
+                compose_path = target / "docker-compose.yml"
+                compose_path.write_text(
+                    compose_path.read_text(encoding="utf-8").replace(
+                        image, f"{image.rsplit(':', 1)[0]}:{target_version}"
+                    ),
+                    encoding="utf-8",
+                )
+                if app == "divergent":
+                    (target / "data.yml").write_text("name: divergent-v2\n", encoding="utf-8")
+                changed_paths.append(f"apps/{app}/{target_version}/docker-compose.yml")
+            subprocess.run(["git", "add", "apps"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "add updated packages"], cwd=repo, check=True)
+            head_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=repo, check=True, text=True, capture_output=True
+            ).stdout.strip()
+
+            changed_file_list = repo / "changed-files.zlist"
+            changed_file_list.write_bytes(
+                b"\0".join(path.encode("utf-8") for path in changed_paths) + b"\0"
+            )
+            policy_file = repo / "policy.json"
+            policy_file.write_text("{}\n", encoding="utf-8")
+            renovate_config = repo / "renovate.json"
+            renovate_config.write_text('{"ignorePaths": [], "packageRules": []}\n', encoding="utf-8")
+            output_file = repo / "selected.zlist"
+            prune_file = repo / "obsolete-directories.zlist"
+            script = REPO_ROOT / ".github" / "scripts" / "renovate_app_version_sources.py"
+
+            def select(config_path):
+                return subprocess.run(
+                    [
+                        sys.executable,
+                        str(script),
+                        "--base-ref",
+                        base_ref,
+                        "--head-ref",
+                        head_ref,
+                        "--changed-files",
+                        str(changed_file_list),
+                        "--policy-file",
+                        str(policy_file),
+                        "--output-file",
+                        str(output_file),
+                        "--prune-output-file",
+                        str(prune_file),
+                        "--renovate-config",
+                        str(config_path),
+                    ],
+                    cwd=repo,
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                )
+
+            result = select(renovate_config)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(b"", output_file.read_bytes())
+            self.assertEqual(b"apps/demo/1.9.0\0", prune_file.read_bytes())
+            self.assertTrue((repo / "apps/demo/1.10.0/docker-compose.yml").is_file())
+            self.assertTrue((repo / "apps/divergent/2.0.0/docker-compose.yml").is_file())
+
+            renovate_config.write_text(
+                '{"ignorePaths": ["apps/demo/1.9.0/**"], "packageRules": []}\n',
+                encoding="utf-8",
+            )
+            result = select(renovate_config)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(b"", prune_file.read_bytes())
+
     def test_source_selector_migrates_architecture_tracks_and_prunes_old_versions(self):
         with tempfile.TemporaryDirectory(prefix="renovate-source-architectures-") as tmp:
             repo = pathlib.Path(tmp)
@@ -1714,6 +1812,10 @@ class RenovateAppVersionTests(unittest.TestCase):
         self.assertIn("renovate_app_version_sources.py", app_version)
         self.assertIn('--head-ref "$(git rev-parse HEAD)"', app_version)
         self.assertIn("selected-source-files.zlist", app_version)
+        self.assertIn("obsolete-version-dirs.zlist", app_version)
+        self.assertIn("--prune-output-file", app_version)
+        self.assertIn("--renovate-config", app_version)
+        self.assertIn('git rm -r -- "$source_dir"', app_version)
         self.assertIn('renovate_config="$script_dir/../renovate-docker.json"', app_version_script)
         self.assertIn('git rm -r -f -- "$source_dir"', app_version_script)
         self.assertIn('git diff --name-only -z "$base_ref...HEAD"', app_version)
