@@ -1,0 +1,66 @@
+services:
+  pterodactyl-china:
+    image: ghcr.io/pterodactyl-china/panel:v2.0.0.0
+    # Keep external_id nullable; the upstream migration can restore it as NOT NULL.
+    command: >
+      /bin/sh -ec "
+      cd /app;
+      rm -f database/schema/mysql-schema.sql;
+      migration_seed_hash=$$(find database/migrations database/Seeders -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f1);
+      if [ ! -f /app/var/.migration-seed-fingerprint ] || [ $$migration_seed_hash != $$(cat /app/var/.migration-seed-fingerprint) ]; then
+        php artisan migrate --seed --force;
+        printf '%s\n' $$migration_seed_hash > /app/var/.migration-seed-fingerprint.tmp;
+        mv /app/var/.migration-seed-fingerprint.tmp /app/var/.migration-seed-fingerprint;
+      else
+        php artisan migrate --force;
+      fi;
+      php artisan tinker --execute='if (DB::table(\"information_schema.columns\")->where(\"TABLE_SCHEMA\", DB::connection()->getDatabaseName())->where(\"TABLE_NAME\", \"users\")->where(\"COLUMN_NAME\", \"external_id\")->value(\"IS_NULLABLE\") !== \"YES\") { DB::statement(\"ALTER TABLE users MODIFY external_id VARCHAR(191) NULL DEFAULT NULL\"); }';
+      if [ ! -f /app/var/initialized ]; then
+        php artisan p:user:make --email=${MAIL_FROM} --username=admin --password=123456 --admin=1 --name-first=admin --name-last=admin;
+        touch /app/var/initialized;
+      fi;
+      exec supervisord -n -c /etc/supervisord.conf"
+    container_name: ${CONTAINER_NAME}
+    environment:
+      - USER_UID=${USER_UID}
+      - USER_GID=${USER_GID}
+      - DB_CONNECTION=mysql
+      - DB_HOST=${PANEL_DB_HOST}
+      - DB_PORT=${PANEL_DB_PORT}
+      - MYSQL_ATTR_SSL_CA=${PANEL_DB_SSL_CA:-}
+      - DB_DATABASE=${PANEL_DB_NAME}
+      - DB_USERNAME=${PANEL_DB_USER}
+      - DB_PASSWORD=${PANEL_DB_USER_PASSWORD}
+      - APP_URL=${PANEL_APP_URL}
+      - APP_TIMEZONE=${TIME_ZONE}
+      - APP_SERVICE_AUTHOR=${APP_SERVICE_AUTHOR}
+      - MAIL_FROM=${MAIL_FROM}
+      - MAIL_DRIVER=${MAIL_DRIVER}
+      - MAIL_HOST=${MAIL_HOST}
+      - MAIL_PORT=${MAIL_PORT}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - MAIL_ENCRYPTION=${MAIL_ENCRYPTION}
+      - APP_ENV=${APP_ENV}
+      - APP_ENVIRONMENT_ONLY=${APP_ENVIRONMENT_ONLY}
+      - CACHE_DRIVER=${CACHE_DRIVER}
+      - SESSION_DRIVER=${SESSION_DRIVER}
+      - QUEUE_DRIVER=${QUEUE_DRIVER}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PASSWORD=${PANEL_REDIS_ROOT_PASSWORD}
+      - RECAPTCHA_ENABLED=${PANEL_RECAPTCHA_ENABLED}
+    restart: always
+    networks:
+      - 1panel-network
+    volumes:
+      - ./data/var/:/app/var/
+      - ./data/nginx/:/etc/nginx/http.d/
+      - ./data/certs/:/etc/letsencrypt/
+      - ./data/logs/:/app/storage/logs
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:80"
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
