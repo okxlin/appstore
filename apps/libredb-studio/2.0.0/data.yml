@@ -14,6 +14,10 @@ additionalProperties:
         ru: Порт
         ms: Port
         pt-br: Porta
+        tr: Bağlantı noktası
+        es-es: Puerto
+        fa: درگاه
+        lo: ພອດ
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Часовой пояс
         ms: Zon waktu
         pt-br: Fuso horário
+        tr: Saat dilimi
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        lo: ເຂດເວລາ
       required: true
       type: text
     - default: ./data
@@ -47,5 +55,9 @@ additionalProperties:
         ru: Каталог данных 1
         ms: Direktori data 1
         pt-br: Diretório de dados 1
+        tr: Veri dizini 1
+        es-es: Directorio de datos 1
+        fa: مسیر داده ۱
+        lo: ໄດເຣັກທໍຣີຂໍ້ມູນ 1
       required: true
       type: text
