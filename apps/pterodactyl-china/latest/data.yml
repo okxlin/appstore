@@ -70,7 +70,6 @@ additionalProperties:
         ms: 'Port pangkalan data'
         pt-br: 'Porta do banco de dados'
       required: true
-      rule: paramPort
       type: number
     - default: ""
       edit: true
