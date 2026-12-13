@@ -27,5 +27,8 @@ additionalProperties:
     ko: CLI용 OpenAI 호환 API 인터페이스를 제공하는 프록시 서버
     ru: Прокси-сервер, предоставляющий OpenAI-совместимые API-интерфейсы для CLI
     ms: Pelayan proksi yang menyediakan antara muka API serasi OpenAI untuk CLI
-    pt-br: Um servidor proxy que fornece interfaces de API compatíveis com OpenAI
-      para CLI
+    pt-br: Um servidor proxy que fornece interfaces de API compatíveis com OpenAI para CLI
+    tr: CLI için OpenAI uyumlu API arayüzleri sunan bir proxy sunucusu
+    es-es: Servidor proxy que ofrece interfaces de API compatibles con OpenAI para CLI
+    fa: یک سرور پروکسی که رابط‌های API سازگار با OpenAI را برای CLI فراهم می‌کند
+    lo: ເຊີບເວີພຣັອກຊີທີ່ໃຫ້ອິນເຕີເຟດ API ທີ່ເຂົ້າກັນກັບ OpenAI ສຳລັບ CLI
