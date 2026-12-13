@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# This script adds an image-tagged version directory and retires an obsolete numeric source version.
+# This script adds an image-tagged version directory and retires an obsolete version on the same compatibility track.
 
 app_name=${1:?missing app name}
 old_version=${2:?missing source version}
@@ -51,7 +51,7 @@ if [[ -e "$target_dir" ]]; then
     && git cat-file -e "$base_ref:$target_dir/docker-compose.yml" 2>/dev/null \
     && [[ "$prune_source" == "true" ]]; then
     git rm -r -f -- "$source_dir"
-    echo "removed obsolete numeric version directory because target already exists: $source_dir"
+    echo "removed obsolete version directory because target already exists: $source_dir"
   else
     echo "skip: $target_dir already exists; restored the Renovate-edited source version"
   fi
@@ -63,7 +63,7 @@ git restore --source="$base_ref" --staged --worktree -- "$source_dir"
 
 if [[ "$prune_source" == "true" ]]; then
   git rm -r -f -- "$source_dir"
-  echo "removed obsolete numeric version directory: $source_dir"
+  echo "removed obsolete version directory: $source_dir"
 else
   echo "retained source version directory: $source_dir"
 fi

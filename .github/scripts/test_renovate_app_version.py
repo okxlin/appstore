@@ -94,6 +94,31 @@ class RenovateAppVersionTests(unittest.TestCase):
                 self.assertIsNotNone(match)
                 self.assertEqual("workstation", match.group("compatibility"))
 
+    def test_matomo_lts_and_current_major_lines_are_explicit(self):
+        config = json.loads(DOCKER_CONFIG.read_text(encoding="utf-8"))
+        rules = {
+            item["description"]: item
+            for item in config["packageRules"]
+            if item.get("description", "").startswith("Keep Matomo ")
+        }
+
+        self.assertEqual(
+            ["apps/matomo/5.*-fpm-alpine/docker-compose.yml"],
+            rules["Keep Matomo 5 LTS packages on the 5.x image line"]["matchFileNames"],
+        )
+        self.assertEqual(
+            "/^5\\.\\d+\\.\\d+-fpm-alpine$/",
+            rules["Keep Matomo 5 LTS packages on the 5.x image line"]["allowedVersions"],
+        )
+        self.assertEqual(
+            ["apps/matomo/6.*-fpm-alpine/docker-compose.yml"],
+            rules["Keep Matomo 6 packages on the 6.x image line"]["matchFileNames"],
+        )
+        self.assertEqual(
+            "/^6\\.\\d+\\.\\d+-fpm-alpine$/",
+            rules["Keep Matomo 6 packages on the 6.x image line"]["allowedVersions"],
+        )
+
     def test_non_numeric_workstation_update_preserves_old_version(self):
         old_version = "0.2.1-rc.2-workstation"
         new_version = "0.2.1-rc.3-workstation"
@@ -192,6 +217,106 @@ class RenovateAppVersionTests(unittest.TestCase):
             module.should_prune_source_version_directory("demo", "0.2.1-workstation", "0.2.2", config)
         )
 
+    def test_suffixed_version_retention_follows_renovate_path_exclusions(self):
+        module = load_module()
+        config = json.loads(DOCKER_CONFIG.read_text(encoding="utf-8"))
+
+        self.assertTrue(
+            module.should_prune_source_version_directory(
+                "matomo", "5.14.2-fpm-alpine", "5.14.3-fpm-alpine", config
+            )
+        )
+        self.assertTrue(
+            module.should_prune_source_version_directory(
+                "openclaw", "2026.11.3-sandbox", "2026.12.7-sandbox", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "vocechat", "0.5.40-arm64", "0.5.41", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "demo", "0.2.1-rc.2-workstation", "0.2.1-rc.3-workstation", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "matomo", "5.14.3-fpm-alpine", "6.0.0-fpm-alpine", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "mysql", "8.0.46", "8.4.13", config
+            )
+        )
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "zabbix-server", "6.4.13", "7.4.11", config
+            )
+        )
+        excluded_config = {
+            "packageRules": [
+                {
+                    "matchFileNames": ["apps/demo/1.*-compat/docker-compose.yml"],
+                    "enabled": False,
+                }
+            ]
+        }
+        self.assertFalse(
+            module.should_prune_source_version_directory(
+                "demo", "1.0.0-compat", "1.1.0-compat", excluded_config
+            )
+        )
+
+    def test_cross_suffix_pruning_requires_matching_package_content(self):
+        module = load_module()
+        old_version = "2.26.0-postgres16-digest-abc1234"
+        new_version = "2.52.0"
+
+        with tempfile.TemporaryDirectory(prefix="renovate-cross-suffix-prune-") as tmp:
+            repo = pathlib.Path(tmp)
+            source = repo / "apps" / "demo" / old_version
+            target = repo / "apps" / "demo" / new_version
+            source.mkdir(parents=True)
+            target.mkdir(parents=True)
+            (source / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: example/demo:2.52.0\n",
+                encoding="utf-8",
+            )
+            (target / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: example/demo:2.52.0\n",
+                encoding="utf-8",
+            )
+            (source / "data.yml").write_text("name: demo\n", encoding="utf-8")
+            (target / "data.yml").write_text("name: demo\n", encoding="utf-8")
+
+            self.assertTrue(
+                module.should_prune_source_version_directory(
+                    "demo", old_version, new_version, {}, repo_root=repo
+                )
+            )
+
+            (target / "data.yml").write_text("name: different-package\n", encoding="utf-8")
+            self.assertFalse(
+                module.should_prune_source_version_directory(
+                    "demo", old_version, new_version, {}, repo_root=repo
+                )
+            )
+
+            (target / "data.yml").write_text("name: demo\n", encoding="utf-8")
+            (target / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: example/demo:2.52.0\n    volumes:\n      - /var/lib/demo:/data\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(
+                module.should_prune_source_version_directory(
+                    "demo", old_version, new_version, {}, repo_root=repo
+                ),
+                "different Compose mounts must preserve the older package",
+            )
+
     def test_numeric_version_update_removes_old_directory(self):
         old_version = "0.2.1"
         new_version = "0.2.2"
@@ -240,7 +365,7 @@ class RenovateAppVersionTests(unittest.TestCase):
             )
 
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn("removed obsolete numeric version directory", result.stdout)
+            self.assertIn("removed obsolete version directory", result.stdout)
             self.assertFalse((repo / source).exists())
             self.assertIn(new_image, (repo / target / "docker-compose.yml").read_text(encoding="utf-8"))
             self.assertTrue((repo / target / "data.yml").is_file())
@@ -264,6 +389,71 @@ class RenovateAppVersionTests(unittest.TestCase):
         new_image = f"ghcr.io/example/demo:{new_version}"
 
         with tempfile.TemporaryDirectory(prefix="renovate-duplicate-target-prune-") as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / compose).parent.mkdir(parents=True)
+            (repo / compose).write_text(
+                f"services:\n  app:\n    image: {old_image}\n", encoding="utf-8"
+            )
+            (repo / source / "data.yml").write_text("name: demo\n", encoding="utf-8")
+            (repo / target).mkdir(parents=True)
+            (repo / target / "docker-compose.yml").write_text(
+                f"services:\n  app:\n    image: {new_image}\n", encoding="utf-8"
+            )
+            (repo / target / "data.yml").write_text("name: demo\n", encoding="utf-8")
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.com"], cwd=repo, check=True
+            )
+            subprocess.run(
+                ["git", "config", "user.name", "Test User"], cwd=repo, check=True
+            )
+            subprocess.run(["git", "add", "apps"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "add current versions"], cwd=repo, check=True)
+            base_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=repo,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout.strip()
+
+            (repo / compose).write_text(
+                (repo / compose).read_text(encoding="utf-8").replace(old_image, new_image),
+                encoding="utf-8",
+            )
+            script = REPO_ROOT / ".github" / "workflows" / "renovate-app-version.sh"
+            result = subprocess.run(
+                ["bash", str(script), app_key, old_version, compose.as_posix(), base_ref],
+                cwd=repo,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertIn("target already exists", result.stdout)
+            self.assertFalse((repo / source).exists())
+            self.assertIn(new_image, (repo / target / "docker-compose.yml").read_text(encoding="utf-8"))
+            deleted_source = subprocess.run(
+                ["git", "diff", "--cached", "--name-status", base_ref, "--", source.as_posix()],
+                cwd=repo,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout.strip()
+            self.assertTrue(deleted_source.startswith("D\t"), deleted_source)
+
+    def test_suffixed_duplicate_target_prunes_old_source_directory(self):
+        old_version = "2.19.1-distroless"
+        new_version = "2.19.3-distroless"
+        app_key = "demo"
+        source = pathlib.Path("apps") / app_key / old_version
+        target = pathlib.Path("apps") / app_key / new_version
+        compose = source / "docker-compose.yml"
+        old_image = f"example/demo:v{old_version}"
+        new_image = f"example/demo:v{new_version}"
+
+        with tempfile.TemporaryDirectory(prefix="renovate-suffixed-duplicate-prune-") as tmp:
             repo = pathlib.Path(tmp)
             (repo / compose).parent.mkdir(parents=True)
             (repo / compose).write_text(
@@ -424,7 +614,105 @@ class RenovateAppVersionTests(unittest.TestCase):
                 output_file.read_bytes().decode("utf-8").rstrip("\0").split("\0"),
             )
 
-    def test_source_selector_keeps_architecture_version_tracks(self):
+    def test_added_fixed_version_prunes_only_an_equivalent_non_exempt_source(self):
+        with tempfile.TemporaryDirectory(prefix="renovate-added-version-prune-") as tmp:
+            repo = pathlib.Path(tmp)
+            packages = {
+                "demo": ("1.9.0", "example/demo:1.9.0"),
+                "divergent": ("2.0.0", "example/divergent:2.0.0"),
+            }
+            for app, (version, image) in packages.items():
+                package = repo / "apps" / app / version
+                package.mkdir(parents=True)
+                (package / "data.yml").write_text(f"name: {app}\n", encoding="utf-8")
+                (package / "docker-compose.yml").write_text(
+                    f"services:\n  app:\n    image: {image}\n", encoding="utf-8"
+                )
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True)
+            subprocess.run(["git", "add", "apps"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "add current packages"], cwd=repo, check=True)
+            base_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=repo, check=True, text=True, capture_output=True
+            ).stdout.strip()
+
+            changed_paths = []
+            for app, (version, image) in packages.items():
+                target_version = "1.10.0" if app == "demo" else "2.1.0"
+                source = repo / "apps" / app / version
+                target = repo / "apps" / app / target_version
+                shutil.copytree(source, target)
+                compose_path = target / "docker-compose.yml"
+                compose_path.write_text(
+                    compose_path.read_text(encoding="utf-8").replace(
+                        image, f"{image.rsplit(':', 1)[0]}:{target_version}"
+                    ),
+                    encoding="utf-8",
+                )
+                if app == "divergent":
+                    (target / "data.yml").write_text("name: divergent-v2\n", encoding="utf-8")
+                changed_paths.append(f"apps/{app}/{target_version}/docker-compose.yml")
+            subprocess.run(["git", "add", "apps"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "add updated packages"], cwd=repo, check=True)
+            head_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=repo, check=True, text=True, capture_output=True
+            ).stdout.strip()
+
+            changed_file_list = repo / "changed-files.zlist"
+            changed_file_list.write_bytes(
+                b"\0".join(path.encode("utf-8") for path in changed_paths) + b"\0"
+            )
+            policy_file = repo / "policy.json"
+            policy_file.write_text("{}\n", encoding="utf-8")
+            renovate_config = repo / "renovate.json"
+            renovate_config.write_text('{"ignorePaths": [], "packageRules": []}\n', encoding="utf-8")
+            output_file = repo / "selected.zlist"
+            prune_file = repo / "obsolete-directories.zlist"
+            script = REPO_ROOT / ".github" / "scripts" / "renovate_app_version_sources.py"
+
+            def select(config_path):
+                return subprocess.run(
+                    [
+                        sys.executable,
+                        str(script),
+                        "--base-ref",
+                        base_ref,
+                        "--head-ref",
+                        head_ref,
+                        "--changed-files",
+                        str(changed_file_list),
+                        "--policy-file",
+                        str(policy_file),
+                        "--output-file",
+                        str(output_file),
+                        "--prune-output-file",
+                        str(prune_file),
+                        "--renovate-config",
+                        str(config_path),
+                    ],
+                    cwd=repo,
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                )
+
+            result = select(renovate_config)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(b"", output_file.read_bytes())
+            self.assertEqual(b"apps/demo/1.9.0\0", prune_file.read_bytes())
+            self.assertTrue((repo / "apps/demo/1.10.0/docker-compose.yml").is_file())
+            self.assertTrue((repo / "apps/divergent/2.0.0/docker-compose.yml").is_file())
+
+            renovate_config.write_text(
+                '{"ignorePaths": ["apps/demo/1.9.0/**"], "packageRules": []}\n',
+                encoding="utf-8",
+            )
+            result = select(renovate_config)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(b"", prune_file.read_bytes())
+
+    def test_source_selector_migrates_architecture_tracks_and_prunes_old_versions(self):
         with tempfile.TemporaryDirectory(prefix="renovate-source-architectures-") as tmp:
             repo = pathlib.Path(tmp)
             versions = {
@@ -543,10 +831,7 @@ class RenovateAppVersionTests(unittest.TestCase):
                 arm64_target["services"]["vocechat"]["image"],
             )
             self.assertFalse((repo / "apps/vocechat/0.5.40").exists())
-            self.assertIn(
-                "image: privoce/vocechat-server:v0.5.40-arm64\n",
-                (repo / "apps/vocechat/0.5.40-arm64/docker-compose.yml").read_text(encoding="utf-8"),
-            )
+            self.assertFalse((repo / "apps/vocechat/0.5.40-arm64").exists())
 
     def test_source_selector_ignores_base_only_non_compose_paths(self):
         with tempfile.TemporaryDirectory(prefix="renovate-source-base-only-") as tmp:
@@ -1527,6 +1812,10 @@ class RenovateAppVersionTests(unittest.TestCase):
         self.assertIn("renovate_app_version_sources.py", app_version)
         self.assertIn('--head-ref "$(git rev-parse HEAD)"', app_version)
         self.assertIn("selected-source-files.zlist", app_version)
+        self.assertIn("obsolete-version-dirs.zlist", app_version)
+        self.assertIn("--prune-output-file", app_version)
+        self.assertIn("--renovate-config", app_version)
+        self.assertIn('git rm -r -- "$source_dir"', app_version)
         self.assertIn('renovate_config="$script_dir/../renovate-docker.json"', app_version_script)
         self.assertIn('git rm -r -f -- "$source_dir"', app_version_script)
         self.assertIn('git diff --name-only -z "$base_ref...HEAD"', app_version)
