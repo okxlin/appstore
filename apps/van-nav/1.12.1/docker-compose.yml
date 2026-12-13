@@ -8,7 +8,7 @@ services:
       - "${PANEL_APP_PORT_HTTP}:6412"
     volumes:
       - "${DATA_PATH}:/app/data"
-    image: mereith/van-nav:v1.12.1
+    image: mereith/van-nav:v3.1.1
     labels:
       createdBy: "Apps"
 
