@@ -60,6 +60,22 @@ server {
       include proxy.conf;
     }
 
+    # OAuth discovery for MCP clients connecting to /mcp/knowledge.
+    location /.well-known/oauth-protected-resource {
+      proxy_pass http://api:5001;
+      include proxy.conf;
+    }
+
+    location /.well-known/oauth-authorization-server {
+      proxy_pass http://api:5001;
+      include proxy.conf;
+    }
+
+    location /callbacks/human-input/v2/im/ {
+      proxy_pass http://api:5001;
+      include proxy.conf;
+    }
+
     location /triggers {
       proxy_pass http://api:5001;
       include proxy.conf;

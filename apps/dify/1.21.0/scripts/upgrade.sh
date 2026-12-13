@@ -49,7 +49,7 @@ generate_agent_server_secret() {
   elif command -v base64 >/dev/null 2>&1; then
     value="$(head -c 32 /dev/urandom | base64)"
   else
-    echo "[dify:init] cannot generate DIFY_AGENT_SERVER_SECRET_KEY: openssl or base64 is required" >&2
+    echo "[dify:upgrade] cannot generate DIFY_AGENT_SERVER_SECRET_KEY: openssl or base64 is required" >&2
     return 1
   fi
 
@@ -95,8 +95,9 @@ ensure_env_secret() {
   if [[ -z "$value" ]]; then
     value="$(generate_random_secret)"
   fi
+
   set_env_value "$key" "$value"
-  echo "[dify:init] generated missing ${key}"
+  echo "[dify:upgrade] generated missing ${key}"
 }
 
 ensure_agent_server_secret() {
@@ -117,7 +118,7 @@ ensure_agent_server_secret() {
 
   value="$(generate_agent_server_secret)"
   set_env_value "DIFY_AGENT_SERVER_SECRET_KEY" "$value"
-  echo "[dify:init] replaced ${reason} DIFY_AGENT_SERVER_SECRET_KEY with a generated 32-byte Base64URL key"
+  echo "[dify:upgrade] replaced ${reason} DIFY_AGENT_SERVER_SECRET_KEY with a generated 32-byte Base64URL key"
 }
 
 resolve_app_path() {
@@ -267,6 +268,7 @@ PUBLIC_BASE_URL_RAW="${PUBLIC_BASE_URL:-$(get_env_value "PUBLIC_BASE_URL" "")}"
 ENABLE_COLLABORATION_MODE_RAW="${ENABLE_COLLABORATION_MODE:-$(get_env_value "ENABLE_COLLABORATION_MODE" "false")}"
 
 ensure_env_secret "DIFY_AGENT_SHELLCTL_AUTH_TOKEN"
+ensure_env_secret "DIFY_AGENT_API_TOKEN"
 ensure_agent_server_secret
 
 APP_DATA_DIR_ABS="$(resolve_app_path APP_DATA_DIR "$APP_DATA_DIR_RAW")"
@@ -288,8 +290,6 @@ touch "$CUSTOM_ENV_FILE_ABS"
 
 rewrite_managed_custom_env "$CUSTOM_ENV_FILE_ABS" "$PUBLIC_BASE_URL_RAW" "$ENABLE_COLLABORATION_MODE_RAW"
 
-echo "[dify:init] initialized persistent directories under ${APP_DATA_DIR_ABS}"
-echo "[dify:init] custom env file: ${CUSTOM_ENV_FILE_ABS}"
-if [[ -n "$PUBLIC_BASE_URL_RAW" ]]; then
-  echo "[dify:init] derived public callback settings from PUBLIC_BASE_URL=${PUBLIC_BASE_URL_RAW}"
-fi
+echo "[dify:upgrade] old local-sandbox /home/dify and /workspace data is not migrated automatically; restore a backup created before upgrade if applicable" >&2
+echo "[dify:upgrade] ensured persistent directories under ${APP_DATA_DIR_ABS}"
+echo "[dify:upgrade] refreshed managed custom env block in ${CUSTOM_ENV_FILE_ABS}"

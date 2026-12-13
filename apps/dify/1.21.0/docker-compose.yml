@@ -72,6 +72,7 @@ services:
       - CODE_EXECUTION_API_KEY=${SANDBOX_API_KEY}
       - PLUGIN_REMOTE_INSTALL_PORT=5003
       - AGENT_BACKEND_BASE_URL=http://agent_backend:5050
+      - AGENT_BACKEND_API_TOKEN=${DIFY_AGENT_API_TOKEN}
       - AGENT_BACKEND_STREAM_READ_TIMEOUT_SECONDS=30
       - AGENT_BACKEND_STREAM_MAX_RECONNECTS=3
       - AGENT_BACKEND_RUN_TIMEOUT_SECONDS=1200
@@ -155,6 +156,7 @@ services:
       - CODE_EXECUTION_API_KEY=${SANDBOX_API_KEY}
       - PLUGIN_MAX_PACKAGE_SIZE=52428800
       - AGENT_BACKEND_BASE_URL=http://agent_backend:5050
+      - AGENT_BACKEND_API_TOKEN=${DIFY_AGENT_API_TOKEN}
       - AGENT_BACKEND_STREAM_READ_TIMEOUT_SECONDS=30
       - AGENT_BACKEND_STREAM_MAX_RECONNECTS=3
       - AGENT_BACKEND_RUN_TIMEOUT_SECONDS=1200
@@ -317,6 +319,7 @@ services:
       - DIFY_AGENT_STUB_API_BASE_URL=http://agent_backend:5050/agent-stub
       - DIFY_AGENT_SANDBOX_FILES_BASE_URL=${DIFY_AGENT_SANDBOX_FILES_BASE_URL:-http://api:5001}
       - DIFY_AGENT_SERVER_SECRET_KEY=${DIFY_AGENT_SERVER_SECRET_KEY}
+      - DIFY_AGENT_API_TOKEN=${DIFY_AGENT_API_TOKEN}
       - DIFY_AGENT_SHUTDOWN_GRACE_SECONDS=30
       - DIFY_AGENT_RUN_RETENTION_SECONDS=259200
     depends_on:
@@ -329,7 +332,7 @@ services:
       - agent_sandbox_network
 
   plugin_daemon:
-    image: "langgenius/dify-plugin-daemon:0.6.15-local"
+    image: "langgenius/dify-plugin-daemon:0.6.17-local"
     container_name: ${CONTAINER_NAME}-plugin-daemon
     labels:
       createdBy: "Apps"
