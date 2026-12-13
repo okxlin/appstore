@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   freecad:
-    image: "linuxserver/freecad:26.3.20261204"
+    image: "linuxserver/freecad:26.3.20261213"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
