@@ -508,6 +508,72 @@ class RenovateAppVersionTests(unittest.TestCase):
             ).stdout.strip()
             self.assertTrue(deleted_source.startswith("D\t"), deleted_source)
 
+    def test_existing_matomo_target_preserves_non_equivalent_old_package(self):
+        old_version = "5.14.2-fpm-alpine"
+        new_version = "5.14.3-fpm-alpine"
+        app_key = "matomo"
+        source = pathlib.Path("apps") / app_key / old_version
+        target = pathlib.Path("apps") / app_key / new_version
+        compose = source / "docker-compose.yml"
+        old_image = f"matomo:{old_version}"
+        new_image = f"matomo:{new_version}"
+
+        with tempfile.TemporaryDirectory(prefix="renovate-matomo-existing-target-") as tmp:
+            repo = pathlib.Path(tmp)
+            for directory, image, upgrade_script in (
+                (source, old_image, "upgrade old users\n"),
+                (target, new_image, "upgrade current users\n"),
+            ):
+                (repo / directory / "scripts").mkdir(parents=True)
+                (repo / directory / "docker-compose.yml").write_text(
+                    f"services:\n  matomo:\n    image: {image}\n",
+                    encoding="utf-8",
+                )
+                (repo / directory / "scripts" / "upgrade.sh").write_text(
+                    upgrade_script, encoding="utf-8"
+                )
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.com"], cwd=repo, check=True
+            )
+            subprocess.run(
+                ["git", "config", "user.name", "Test User"], cwd=repo, check=True
+            )
+            subprocess.run(["git", "add", "apps"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-qm", "add Matomo version packages"], cwd=repo, check=True)
+            base_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=repo,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout.strip()
+
+            (repo / compose).write_text(
+                (repo / compose).read_text(encoding="utf-8").replace(old_image, new_image),
+                encoding="utf-8",
+            )
+            script = REPO_ROOT / ".github" / "workflows" / "renovate-app-version.sh"
+            result = subprocess.run(
+                ["bash", str(script), app_key, old_version, compose.as_posix(), base_ref],
+                cwd=repo,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertTrue((repo / source).is_dir(), result.stdout)
+            self.assertIn(old_image, (repo / compose).read_text(encoding="utf-8"))
+            source_status = subprocess.run(
+                ["git", "status", "--porcelain", "--", source.as_posix()],
+                cwd=repo,
+                check=True,
+                text=True,
+                capture_output=True,
+            ).stdout
+            self.assertEqual("", source_status)
+
     def test_source_selector_chooses_newest_primary_image_and_ignores_new_directories(self):
         with tempfile.TemporaryDirectory(prefix="renovate-source-selection-") as tmp:
             repo = pathlib.Path(tmp)

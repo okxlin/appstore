@@ -197,6 +197,11 @@ def should_prune_source_version_directory(
     if old_tracks != new_tracks and (old_tracks or new_tracks):
         return False
 
+    if repo_root is not None:
+        existing_target = Path(repo_root) / "apps" / app / new_version
+        if existing_target.exists() or existing_target.is_symlink():
+            return equivalent_package_trees(app, old_version, new_version, repo_root)
+
     if old_suffix == new_suffix:
         return True
     return repo_root is not None and equivalent_package_trees(
