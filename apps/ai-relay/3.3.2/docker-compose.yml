@@ -1,6 +1,6 @@
 services:
   ai-relay:
-    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    image: ghcr.io/moyufamily/ai-relay:3.4.0
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:

@@ -16,7 +16,8 @@
     "worker",
     "worker_beat",
     "web",
-    "sandbox"
+    "agent_backend",
+    "local_sandbox"
   ],
   "diskover-linuxserver": [
     "diskover"
