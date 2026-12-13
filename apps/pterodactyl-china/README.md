@@ -26,6 +26,14 @@
 
 升级或迁移前，请在 1Panel 中备份上述数据目录。
 
+## 从 1.x 升级到 2.0
+
+这是主版本迁移，请先在隔离副本上完成升级并确认数据可用，再升级正式实例。升级前备份外部 MySQL/MariaDB 数据库和本应用的数据目录；测试副本使用独立数据库和 Redis，并与正式 Wings 节点、邮件、备份存储及 webhook 隔离。
+
+Pterodactyl 2.0 上游测试的数据库版本为 MySQL 8/9 和 MariaDB 10.11/11；更旧的数据库先升级。此版本 Compose 会在容器启动时运行数据库迁移，请勿再执行 `php artisan p:upgrade`。升级时保留现有数据库配置和 `data/var/` 中的应用状态。
+
+2.0 会将 nests 转换为 tags，并移除 Application API 的 `/api/application/nests` 接口。依赖该接口的计费模块、自动化或扩展，请先确认兼容 2.0；升级后检查 egg/tag 配置。详见 [1.x 升级指南](https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1)、[升级测试指南](https://docs.pterodactyl.io/v2/upgrading/testing-the-upgrade) 和 [1.x 变更说明](https://docs.pterodactyl.io/v2/upgrading/changes-from-v1)。
+
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
