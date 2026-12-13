@@ -14,6 +14,10 @@ additionalProperties:
         ru: 'HTTP-порт'
         ms: 'Port HTTP'
         pt-br: 'Porta HTTP'
+        es-es: "Puerto HTTP"
+        fa: "درگاه HTTP"
+        lo: "ພອດ HTTP"
+        tr: "HTTP Bağlantı Noktası"
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: 'HTTPS порт'
         ms: 'Port HTTPS'
         pt-br: 'Porta HTTPS'
+        es-es: "Puerto HTTPS"
+        fa: "درگاه HTTPS"
+        lo: "ພອດ HTTPS"
+        tr: "HTTPS Bağlantı Noktası"
       required: true
       rule: paramPort
       type: number
@@ -48,6 +56,10 @@ additionalProperties:
         ru: 'Путь к данным'
         ms: 'Laluan data'
         pt-br: 'Caminho de dados'
+        es-es: "Ruta de datos"
+        fa: "مسیر داده"
+        lo: "ເສັ້ນທາງຂໍ້ມູນ"
+        tr: "Veri Yolu"
       required: true
       type: text
     - default: "Asia/Shanghai"
@@ -64,6 +76,10 @@ additionalProperties:
         ru: 'Часовой пояс'
         ms: 'Zon masa'
         pt-br: 'Fuso horário'
+        es-es: "Zona horaria"
+        fa: "منطقه زمانی"
+        lo: "ເຂດເວລາ"
+        tr: "Saat Dilimi"
       required: true
       type: text
     - default: ""
@@ -80,6 +96,10 @@ additionalProperties:
         ru: 'Почтовый ящик для автоматической заявки HTTPS-сертификата'
         ms: 'Peti mel untuk permohonan sijil https automatik'
         pt-br: 'Caixa de e-mail para solicitação automática de certificado https'
+        es-es: "Correo para solicitar certificados HTTPS automáticamente"
+        fa: "ایمیل برای درخواست خودکار گواهی HTTPS"
+        lo: "ອີເມວສຳລັບຂໍໃບຮັບຮອງ HTTPS ອັດຕະໂນມັດ"
+        tr: "Otomatik HTTPS sertifikası başvurusu için e-posta"
       required: false
       type: text
     - default: ""
@@ -96,6 +116,10 @@ additionalProperties:
         ru: 'URL CDN'
         ms: 'URL CDN'
         pt-br: 'URL do CDN'
+        es-es: "URL del CDN"
+        fa: "نشانی CDN"
+        lo: "URL CDN"
+        tr: "CDN adresi"
       required: false
       type: text
     - default: "waline"
@@ -111,6 +135,10 @@ additionalProperties:
         ru: 'Имя базы данных встроенной системы комментариев'
         ms: 'Nama pangkalan data sistem komen terbina dalam'
         pt-br: 'Nome do banco de dados do sistema de comentários incorporado'
+        es-es: "Nombre de la base de datos de comentarios integrada"
+        fa: "نام پایگاه داده سامانه دیدگاه داخلی"
+        lo: "ຊື່ຖານຂໍ້ມູນລະບົບຄຳເຫັນໃນຕົວ"
+        tr: "Yerleşik yorum sisteminin veritabanı adı"
       required: false
       type: text
       edit: true
@@ -129,6 +157,10 @@ additionalProperties:
         ru: 'Сервис базы данных'
         ms: 'Perkhidmatan Pangkalan Data'
         pt-br: 'Serviço de Banco de Dados'
+        es-es: "Servicio de base de datos"
+        fa: "سرویس پایگاه داده"
+        lo: "ບໍລິການຖານຂໍ້ມູນ"
+        tr: "Veritabanı Hizmeti"
       required: true
       type: service
     - default: "vanblog"
@@ -145,7 +177,10 @@ additionalProperties:
         ru: 'Имя базы данных'
         ms: 'Nama pangkalan data'
         pt-br: 'Nome do banco de dados'
-      random: true
+        es-es: "Nombre de la base de datos"
+        fa: "نام پایگاه داده"
+        lo: "ຊື່ຖານຂໍ້ມູນ"
+        tr: "Veritabanı Adı"
       required: true
       rule: paramCommon
       type: text
@@ -163,6 +198,10 @@ additionalProperties:
         ru: 'Имя пользователя базы данных'
         ms: 'Nama pengguna pangkalan data'
         pt-br: 'Nome de usuário do banco de dados'
+        es-es: "Usuario de la base de datos"
+        fa: "نام کاربری پایگاه داده"
+        lo: "ຊື່ຜູ້ໃຊ້ຖານຂໍ້ມູນ"
+        tr: "Veritabanı Kullanıcı Adı"
       required: true
       rule: paramCommon
       type: text
@@ -180,6 +219,10 @@ additionalProperties:
         ru: 'Пароль пользователя базы данных'
         ms: 'Kata laluan pengguna pangkalan data'
         pt-br: 'Senha do usuário do banco de dados'
+        es-es: "Contraseña de la base de datos"
+        fa: "گذرواژه پایگاه داده"
+        lo: "ລະຫັດຜ່ານຖານຂໍ້ມູນ"
+        tr: "Veritabanı Parolası"
       required: true
       rule: paramCommon
       type: password

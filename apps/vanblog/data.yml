@@ -19,6 +19,10 @@ additionalProperties:
     ru: "Простая, практичная и элегантная система личного блога."
     ms: "Sistem blog peribadi yang ringkas, praktikal dan elegan."
     pt-br: "Sistema de blog pessoal simples, prático e elegante."
+    es-es: "Sistema de blog personal sencillo, práctico y elegante."
+    fa: "سامانه وبلاگ شخصی ساده، کاربردی و زیبا."
+    lo: "ລະບົບບລັອກສ່ວນຕົວທີ່ງ່າຍ, ໃຊ້ງ່າຍ ແລະ ສວຍງາມ."
+    tr: "Sade, kullanışlı ve zarif kişisel blog sistemi."
   type: website
   crossVersionUpdate: true
   limit: 0
