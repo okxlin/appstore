@@ -1,6 +1,6 @@
 services:
   documenso:
-    image: "documenso/documenso:v2.22.0@sha256:f9976d2142d34ee89506e161b0a5ec859a0c327f3fe0a398b46d3941fc8dd35e"
+    image: "documenso/documenso:v2.23.1@sha256:0a3221a7075fd88f029bfb132c1bf863f70cc8b2c2302535b983b6b47eca52c2"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     command:
