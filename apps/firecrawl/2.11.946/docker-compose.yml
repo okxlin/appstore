@@ -103,7 +103,7 @@ services:
       createdBy: "Apps"
 
   firecrawl-rabbitmq:
-    image: "rabbitmq:4-management@sha256:73dca939cbad888a3111f3db20800f1d30d6c66cae55339423bbfa4e7a425fb7"
+    image: "rabbitmq:4-management@sha256:e0b4507d3738a5633930cf59c36f2e00ac337a3bc9749e84a3a9ed121d08218d"
     container_name: ${CONTAINER_NAME}-rabbitmq
     restart: always
     networks:
