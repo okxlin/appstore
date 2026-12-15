@@ -1,0 +1,33 @@
+name: Lazu
+tags:
+  - AI
+title: 面向编程 Agent 与视频生成 API 的开源 AI 网关与账本
+description: 面向编程 Agent 与视频生成 API 的开源 AI 网关与账本
+additionalProperties:
+  key: lazu
+  name: Lazu
+  tags:
+    - AI
+  shortDescZh: 面向编程 Agent 与视频生成 API 的开源 AI 网关与账本
+  shortDescEn: Open-source AI gateway and billing ledger for coding agents and video APIs
+  description:
+    en: Open-source AI gateway and billing ledger for coding agents and video APIs
+    es-es: Puerta de enlace de IA de código abierto y libro mayor de facturación para agentes de programación y API de vídeo
+    fa: دروازه هوش مصنوعی متن‌باز و دفتر کل صورتحساب برای عامل‌های برنامه‌نویسی و APIهای ویدیویی
+    ja: コーディングエージェントと動画生成 API 向けのオープンソース AI ゲートウェイ・利用台帳
+    ko: 코딩 에이전트 및 비디오 생성 API를 위한 오픈소스 AI 게이트웨이 및 과금 원장
+    ms: Gerbang AI sumber terbuka dan lejar pengebilan untuk ejen pengekodan dan API video
+    pt-br: Gateway de IA de código aberto e razão contábil para agentes de programação e APIs de vídeo
+    ru: AI-шлюз с открытым исходным кодом и журналом биллинга для кодинг-агентов и видео-API
+    tr: Kodlama ajanları ve video API'leri için açık kaynaklı AI ağ geçidi ve faturalandırma defteri
+    zh: 面向编程 Agent 与视频生成 API 的开源 AI 网关与账本
+    zh-Hant: 面向程式開發 Agent 與影片生成 API 的開源 AI 閘道與帳本
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://lazu.ai
+  github: https://github.com/lazu-ai/lazu
+  document: https://lazu.ai/docs
+  architectures:
+    - amd64
