@@ -59,7 +59,7 @@ services:
       createdBy: "Apps"
 
   firecrawl-playwright:
-    image: "ghcr.io/firecrawl/playwright-service@sha256:b8484a793fb87e5ef67f4c8c7281605399f8c1554ce8990038d6412cd4709c2b"
+    image: "ghcr.io/firecrawl/playwright-service@sha256:c9c1c9c48aa99b35a9714017b1d99e98fc4475ad5639a19a49667785b3406800"
     container_name: ${CONTAINER_NAME}-playwright
     restart: always
     networks:
