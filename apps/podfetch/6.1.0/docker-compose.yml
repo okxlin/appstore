@@ -1,6 +1,6 @@
 services:
   podfetch:
-    image: "docker.io/samuel19982/podfetch:v6.1.0@sha256:a20b3b57e88497e118c851504c15bfc329306dbfa79efbb7e03d3d7e5e00dc57"
+    image: "docker.io/samuel19982/podfetch:v6.1.0@sha256:4bf3714cc6f1f9e93299285f92e5501d6f7c29df3e685171476aaf148825093a"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "${PUID}:${PGID}"
