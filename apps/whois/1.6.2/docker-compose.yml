@@ -1,6 +1,6 @@
 services:
   whois:
-    image: "jinzeyang/whois:v1.6.1"
+    image: "jinzeyang/whois:v1.6.2"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
