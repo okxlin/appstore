@@ -1,6 +1,6 @@
 services:
   chevereto:
-    image: "chevereto/chevereto:4.5.9"
+    image: "chevereto/chevereto:5.0.0"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
