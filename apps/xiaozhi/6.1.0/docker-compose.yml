@@ -18,7 +18,7 @@ services:
       createdBy: "Apps"
 
   xiaozhi-server:
-    image: ghcr.io/joey-zhou/xiaozhi-server:6.1.0
+    image: ghcr.io/joey-zhou/xiaozhi-server:7.0.0
     container_name: ${CONTAINER_NAME}-server
     restart: always
     ports:
