@@ -22,19 +22,19 @@ services:
         fi;
         if [ -z \"$$admin_password\" ]; then
           admin_password=$$(php -r 'echo bin2hex(random_bytes(24));');
-          (umask 077; printf '%s\\n' \"$$admin_password\" > /app/var/.admin-password);
-          chmod 600 /app/var/.admin-password;
-          echo 'Generated initial admin password is stored in /app/var/.admin-password';
         fi;
         if [ $${#admin_password} -lt 8 ]; then
           echo 'PANEL_ADMIN_PASSWORD must contain at least 8 characters.' >&2;
           exit 1;
         fi;
+        (umask 077; printf '%s\\n' "$$admin_password" > /app/var/.admin-password);
+        chmod 600 /app/var/.admin-password;
+        echo 'Initial admin password is stored in /app/var/.admin-password';
         php artisan p:user:make --email=$${MAIL_FROM} --username=admin --password=\"$$admin_password\" --admin=1 --name-first=admin --name-last=admin;
         touch /app/var/initialized;
         unset admin_password;
       fi;
-      exec supervisord -n -c /etc/supervisord.conf"
+      exec /bin/ash /app/.github/docker/entrypoint.sh supervisord -n -c /etc/supervisord.conf"
     container_name: ${CONTAINER_NAME}
     environment:
       - USER_UID=${USER_UID}
