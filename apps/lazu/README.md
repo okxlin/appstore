@@ -12,8 +12,12 @@
 
 ## 首次使用
 
-1. 部署完成后，通过 `http://<服务器IP>:<端口>` 打开 Lazu 控制台。
+1. 部署完成后，通过 `http://<服务器IP>:<Web端口>` 打开 Lazu 控制台。
 2. 使用安装时设置的 `ROOT_USERNAME`（默认 `root`）与 `ROOT_PASSWORD` 登录，添加上游渠道并签发业务 API Key。
-3. 如绑定 HTTPS 域名，请同步将环境变量 `FRONTEND_BASE_URL` 更新为 `https://<你的域名>` 后重建容器。
+3. 安装时将 `FRONTEND_BASE_URL` 填为用户实际访问控制台的完整地址，例如 `http://<服务器IP>:<Web端口>` 或 `https://<你的域名>`。
+4. `API Port` 默认是 `3001`，直连 API 的地址为 `http://<服务器IP>:<API端口>`。控制台 Web 端口也会代理 API 路由。
+5. 已安装用户无需迁移数据库或移动数据目录。旧安装若仍使用默认值 `http://localhost:3000`，请改为用户实际访问的完整地址。API 端口默认 `3001`；旧 `.env` 没有 `PANEL_APP_PORT_API` 时也会回退到该端口。修改地址或端口后重建服务。保留现有数据库密码、`SESSION_SECRET` 和 `CRYPTO_SECRET`，不要因端口或地址变更而轮换。
+
+> `.env.sample` 仅用于独立 Docker Compose 部署，其中的密码和密钥是示例值；使用前必须替换为唯一且稳定的值。`POSTGRES_PASSWORD` 和 `REDIS_PASSWORD` 会拼入连接 URL，独立部署时请使用字母、数字、点、下划线或连字符。1Panel 安装会使用安装表单参数并限制这两个密码的字符集。
 
 > 说明：官方 `ghcr.io/lazu-ai/lazu/*` 镜像目前提供 `linux/amd64` 架构。

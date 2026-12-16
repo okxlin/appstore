@@ -16,6 +16,7 @@ additionalProperties:
     fa: دروازه هوش مصنوعی متن‌باز و دفتر کل صورتحساب برای عامل‌های برنامه‌نویسی و APIهای ویدیویی
     ja: コーディングエージェントと動画生成 API 向けのオープンソース AI ゲートウェイ・利用台帳
     ko: 코딩 에이전트 및 비디오 생성 API를 위한 오픈소스 AI 게이트웨이 및 과금 원장
+    lo: ເກດເວທີ AI ແບບໂອເພນຊອດ ແລະບັນຊີຄ່າໃຊ້ຈ່າຍສໍາລັບ Agent ຂຽນໂຄດ ແລະ API ວິດີໂອ
     ms: Gerbang AI sumber terbuka dan lejar pengebilan untuk ejen pengekodan dan API video
     pt-br: Gateway de IA de código aberto e razão contábil para agentes de programação e APIs de vídeo
     ru: AI-шлюз с открытым исходным кодом и журналом биллинга для кодинг-агентов и видео-API
