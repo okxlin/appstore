@@ -1,6 +1,6 @@
 services:
   pterodactyl-china:
-    image: ghcr.io/pterodactyl-china/panel:v2.0.0.0
+    image: ghcr.io/pterodactyl-china/panel:v2.0.0.1
     # Keep external_id nullable; the upstream migration can restore it as NOT NULL.
     command: >
       /bin/sh -ec "
@@ -16,10 +16,25 @@ services:
       fi;
       php artisan tinker --execute='if (DB::table(\"information_schema.columns\")->where(\"TABLE_SCHEMA\", DB::connection()->getDatabaseName())->where(\"TABLE_NAME\", \"users\")->where(\"COLUMN_NAME\", \"external_id\")->value(\"IS_NULLABLE\") !== \"YES\") { DB::statement(\"ALTER TABLE users MODIFY external_id VARCHAR(191) NULL DEFAULT NULL\"); }';
       if [ ! -f /app/var/initialized ]; then
-        php artisan p:user:make --email=${MAIL_FROM} --username=admin --password=123456 --admin=1 --name-first=admin --name-last=admin;
+        admin_password=$${PANEL_ADMIN_PASSWORD:-};
+        if [ -z \"$$admin_password\" ] && [ -f /app/var/.admin-password ]; then
+          admin_password=$$(cat /app/var/.admin-password);
+        fi;
+        if [ -z \"$$admin_password\" ]; then
+          admin_password=$$(php -r 'echo bin2hex(random_bytes(24));');
+        fi;
+        if [ $${#admin_password} -lt 8 ]; then
+          echo 'PANEL_ADMIN_PASSWORD must contain at least 8 characters.' >&2;
+          exit 1;
+        fi;
+        (umask 077; printf '%s\\n' "$$admin_password" > /app/var/.admin-password);
+        chmod 600 /app/var/.admin-password;
+        echo 'Initial admin password is stored in /app/var/.admin-password';
+        php artisan p:user:make --email=$${MAIL_FROM} --username=admin --password=\"$$admin_password\" --admin=1 --name-first=admin --name-last=admin;
         touch /app/var/initialized;
+        unset admin_password;
       fi;
-      exec supervisord -n -c /etc/supervisord.conf"
+      exec /bin/ash /app/.github/docker/entrypoint.sh supervisord -n -c /etc/supervisord.conf"
     container_name: ${CONTAINER_NAME}
     environment:
       - USER_UID=${USER_UID}
@@ -31,6 +46,7 @@ services:
       - DB_DATABASE=${PANEL_DB_NAME}
       - DB_USERNAME=${PANEL_DB_USER}
       - DB_PASSWORD=${PANEL_DB_USER_PASSWORD}
+      - PANEL_ADMIN_PASSWORD=${PANEL_ADMIN_PASSWORD:-}
       - APP_URL=${PANEL_APP_URL}
       - APP_TIMEZONE=${TIME_ZONE}
       - APP_SERVICE_AUTHOR=${APP_SERVICE_AUTHOR}
