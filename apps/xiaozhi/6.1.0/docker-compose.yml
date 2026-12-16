@@ -82,7 +82,7 @@ services:
       createdBy: "Apps"
 
   xiaozhi-web:
-    image: ghcr.io/joey-zhou/xiaozhi-web:6.1.0
+    image: ghcr.io/joey-zhou/xiaozhi-web:7.0.0
     container_name: ${CONTAINER_NAME}
     restart: always
     ports:
