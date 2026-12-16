@@ -1,6 +1,6 @@
 services:
   passky-server:
-    image: "rabbitcompany/passky-server:10.2.0@sha256:b131e3f52fd7f1c5e993c9acdc2ec8dcedb6cea1b40d288c5d639f8b729f5b7f"
+    image: "rabbitcompany/passky-server:10.3.0@sha256:b8d7717b65f0183cef81ce963e270d7504aa08e072556edfb057812ee38b6b1f"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
