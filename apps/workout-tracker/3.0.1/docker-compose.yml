@@ -1,6 +1,6 @@
 services:
   workout-tracker:
-    image: "ghcr.io/jovandeginste/workout-tracker:2.12.2@sha256:d1a0ffb34fe0d0d4976ac03e61048c51fce726e351b39b6f660ef19c3c13a4d1"
+    image: "ghcr.io/jovandeginste/workout-tracker:3.0.1@sha256:10f6f5afc1cde6bccf4e6dbb47a86580a366dee124d73257a49a5d90f09a2a93"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "1000:1000"
