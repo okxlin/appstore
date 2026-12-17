@@ -1469,8 +1469,8 @@ class RenovateAppVersionTests(unittest.TestCase):
         app_dir = REPO_ROOT / "apps" / "1panel"
         app_data = yaml.safe_load((app_dir / "data.yml").read_text(encoding="utf-8"))
         self.assertFalse(app_data["additionalProperties"]["crossVersionUpdate"])
-        self.assertTrue((app_dir / "1.10.34-lts").is_dir())
-        self.assertTrue((app_dir / "2.5.1").is_dir())
+        self.assertTrue((app_dir / "1.10.35-lts").is_dir())
+        self.assertTrue((app_dir / "2.6.1").is_dir())
         self.assertTrue((app_dir / "v1").is_dir())
         self.assertTrue((app_dir / "v2").is_dir())
         self.assertTrue((app_dir / "global-1.10.34-lts").is_dir())
@@ -1635,6 +1635,30 @@ class RenovateAppVersionTests(unittest.TestCase):
         self.assertEqual(["woodpecker-server"], primary["woodpecker"])
         self.assertEqual(["yamtrack"], primary["yamtrack"])
         self.assertEqual(["zipline"], primary["zipline"])
+        self.assertEqual(["xiaozhi-server"], primary["xiaozhi"])
+
+        module = load_module()
+        selection = module.select_target_version(
+            "xiaozhi",
+            compose(
+                {
+                    "xiaozhi-server": "ghcr.io/joey-zhou/xiaozhi-server:6.1.0",
+                    "xiaozhi-dialogue": "ghcr.io/joey-zhou/xiaozhi-dialogue:6.1.0",
+                    "xiaozhi-web": "ghcr.io/joey-zhou/xiaozhi-web:6.1.0",
+                }
+            ),
+            compose(
+                {
+                    "xiaozhi-server": "ghcr.io/joey-zhou/xiaozhi-server:7.0.0",
+                    "xiaozhi-dialogue": "ghcr.io/joey-zhou/xiaozhi-dialogue:6.1.0",
+                    "xiaozhi-web": "ghcr.io/joey-zhou/xiaozhi-web:6.1.0",
+                }
+            ),
+            primary,
+        )
+
+        self.assertEqual("7.0.0", selection.version)
+        self.assertEqual("xiaozhi-server", selection.service)
 
     def test_tsbot_coordinated_images_select_the_shared_release_version(self):
         module = load_module()
