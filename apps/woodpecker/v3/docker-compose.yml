@@ -52,13 +52,18 @@ services:
       - WOODPECKER_BITBUCKET_CLIENT=${WOODPECKER_BITBUCKET_CLIENT}
       - WOODPECKER_BITBUCKET_SECRET=${WOODPECKER_BITBUCKET_SECRET}
       #
+      #- WOODPECKER_GRPC_ADDR=:9000
+      #- WOODPECKER_SERVER_ADDR=
+      #- WOODPECKER_GRPC_SECURE=true # defaults to false
+      #- WOODPECKER_GRPC_VERIFY=true # default
+      #
       # MySQL
-      - WOODPECKER_DATABASE_DRIVER=mysql
-      - WOODPECKER_DATABASE_DATASOURCE=${PANEL_DB_USER}:${PANEL_DB_USER_PASSWORD}@tcp(${PANEL_DB_HOST}:${PANEL_DB_PORT})/${PANEL_DB_NAME}?parseTime=true
+      #- WOODPECKER_DATABASE_DRIVER=mysql
+      #- WOODPECKER_DATABASE_DATASOURCE=root:password@tcp(1.2.3.4:3306)/woodpecker?parseTime=true
       # Postgres
       #- WOODPECKER_DATABASE_DRIVER=postgres
       #- WOODPECKER_DATABASE_DATASOURCE=postgres://root:password@1.2.3.4:5432/postgres?sslmode=disable
-    image: woodpeckerci/woodpecker-server:latest
+    image: woodpeckerci/woodpecker-server:v3
     labels:
       createdBy: "Apps"
 
@@ -77,7 +82,7 @@ services:
     environment:
       - WOODPECKER_SERVER=woodpecker-server:9000
       - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
-    image: woodpeckerci/woodpecker-agent:latest
+    image: woodpeckerci/woodpecker-agent:v3
     labels:
       createdBy: "Apps"
 
