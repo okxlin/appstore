@@ -1,6 +1,6 @@
 services:
   hitkeep:
-    image: "docker.io/pascalebeier/hitkeep:2.21.1@sha256:7c98ab1bfe9e53cb91913a1b17950f8bee122712cc3b78645d6af687bad27d3e"
+    image: "docker.io/pascalebeier/hitkeep:2.22.0@sha256:5ed96376753a752cafd2d59e1c52052c84d70ded2be32fea4ed422e6b2f97fe5"
     container_name: ${CONTAINER_NAME}
     ports:
       - "${PANEL_APP_PORT_HTTP}:8080"
