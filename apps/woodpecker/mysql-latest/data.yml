@@ -29,7 +29,7 @@ additionalProperties:
         ms: 'Perkhidmatan Pangkalan Data'
         pt-br: 'Serviço de Banco de Dados'
       params:
-        - envKey: WOODPECKER_DB_PORT
+        - envKey: PANEL_DB_PORT
           key: mysql
           type: param
           value: "3306"

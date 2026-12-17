@@ -75,7 +75,7 @@ services:
     command: agent
     depends_on:
       woodpecker-server:
-        condition: service_healthy
+        condition: service_started
     volumes:
       - ${DATA_PATH}/agent/woodpecker:/etc/woodpecker
       - /var/run/docker.sock:/var/run/docker.sock
