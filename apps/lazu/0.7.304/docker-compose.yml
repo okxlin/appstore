@@ -1,0 +1,182 @@
+services:
+  lazu:
+    image: ghcr.io/lazu-ai/lazu/frontend:v0.7.304
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:80"
+    networks:
+      - 1panel-network
+      - lazu-internal
+    depends_on:
+      lazu-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/readyz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    labels:
+      createdBy: "Apps"
+
+  lazu-backend:
+    image: ghcr.io/lazu-ai/lazu/api:v0.7.304
+    container_name: ${CONTAINER_NAME}-backend
+    restart: always
+    command: --log-dir /data/logs
+    ports:
+      - "${PANEL_APP_PORT_API:-3001}:3000"
+    volumes:
+      - ./data/backend:/data
+    networks:
+      - lazu-internal
+    environment:
+      - DATABASE_URL=postgresql://lazu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@lazu-postgres:5432/lazu_app?sslmode=disable
+      - TELEMETRY_DATABASE_URL=postgresql://lazu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@lazu-telemetry:5432/lazu_telemetry?sslmode=disable
+      - REDIS_CONN_STRING=redis://default:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@lazu-redis:6379/0
+      - PROCESS_ROLE=api
+      - LAZU_RUN_MIGRATIONS_ON_START=true
+      - LAZU_BOOTSTRAP_LEDGER_ON_START=true
+      - ROOT_USERNAME=${ROOT_USERNAME:-root}
+      - ROOT_PASSWORD=${ROOT_PASSWORD:?Set ROOT_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET:?Set SESSION_SECRET}
+      - CRYPTO_SECRET=${CRYPTO_SECRET:?Set CRYPTO_SECRET}
+      - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:?Set FRONTEND_BASE_URL}
+      - LOG_LEVEL=warn
+      - ACCESS_LOG=false
+      - GORM_LOG_LEVEL=error
+      - ERROR_LOG_ENABLED=true
+      - TZ=${TZ:-Asia/Shanghai}
+      - GOMEMLIMIT=384MiB
+      - GOGC=50
+    depends_on:
+      lazu-redis:
+        condition: service_healthy
+      lazu-postgres:
+        condition: service_healthy
+      lazu-telemetry:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/readyz || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      createdBy: "Apps"
+
+  lazu-jobs:
+    image: ghcr.io/lazu-ai/lazu/api:v0.7.304
+    container_name: ${CONTAINER_NAME}-jobs
+    restart: always
+    entrypoint: ["/entrypoint.sh", "/worker"]
+    volumes:
+      - ./data/backend:/data
+    networks:
+      - lazu-internal
+    environment:
+      - DATABASE_URL=postgresql://lazu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@lazu-postgres:5432/lazu_app?sslmode=disable
+      - TELEMETRY_DATABASE_URL=postgresql://lazu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@lazu-telemetry:5432/lazu_telemetry?sslmode=disable
+      - REDIS_CONN_STRING=redis://default:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@lazu-redis:6379/0
+      - PROCESS_ROLE=worker
+      - LAZU_MIGRATION_MODE=validate
+      - SESSION_SECRET=${SESSION_SECRET:?Set SESSION_SECRET}
+      - CRYPTO_SECRET=${CRYPTO_SECRET:?Set CRYPTO_SECRET}
+      - LOG_LEVEL=warn
+      - GORM_LOG_LEVEL=error
+      - TRENDING_CACHE_WARMER_BASE_URL=http://lazu-backend:3000
+      - TRENDING_WARMER_INTERVAL_SECONDS=600
+      - TZ=${TZ:-Asia/Shanghai}
+      - GOMEMLIMIT=128MiB
+      - GOGC=50
+    depends_on:
+      lazu-backend:
+        condition: service_healthy
+    labels:
+      createdBy: "Apps"
+
+  lazu-postgres:
+    image: postgres:16-alpine
+    container_name: ${CONTAINER_NAME}-postgres
+    restart: always
+    networks:
+      - lazu-internal
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - effective_cache_size=512MB
+      - -c
+      - max_connections=30
+      - -c
+      - maintenance_work_mem=64MB
+    environment:
+      - POSTGRES_USER=lazu
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      - POSTGRES_DB=lazu_app
+      - TZ=${TZ:-Asia/Shanghai}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lazu -d lazu_app"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    labels:
+      createdBy: "Apps"
+
+  lazu-telemetry:
+    image: postgres:16-alpine
+    container_name: ${CONTAINER_NAME}-telemetry
+    restart: always
+    networks:
+      - lazu-internal
+    environment:
+      - POSTGRES_USER=lazu
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      - POSTGRES_DB=lazu_telemetry
+      - TZ=${TZ:-Asia/Shanghai}
+    volumes:
+      - ./data/telemetry:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lazu -d lazu_telemetry"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    labels:
+      createdBy: "Apps"
+
+  lazu-redis:
+    image: redis:7-alpine
+    container_name: ${CONTAINER_NAME}-redis
+    restart: always
+    networks:
+      - lazu-internal
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      - TZ=${TZ:-Asia/Shanghai}
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory 256mb --maxmemory-policy noeviction --appendonly yes --appendfsync everysec
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
+  lazu-internal:
+    driver: bridge
