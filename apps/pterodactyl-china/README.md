@@ -32,7 +32,7 @@
 
 Pterodactyl 2.0 上游测试的数据库版本为 MySQL 8/9 和 MariaDB 10.11/11；更旧的数据库先升级。此版本 Compose 会在容器启动时运行数据库迁移，请勿再执行 `php artisan p:upgrade`。升级时保留现有数据库配置和 `data/var/` 中的应用状态。
 
-2.0 会将 nests 转换为 tags，并移除 Application API 的 `/api/application/nests` 接口。依赖该接口的计费模块、自动化或扩展，请先确认兼容 2.0；升级后检查 egg/tag 配置。详见 [1.x 升级指南](https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1)、[升级测试指南](https://docs.pterodactyl.io/v2/upgrading/testing-the-upgrade) 和 [1.x 变更说明](https://docs.pterodactyl.io/v2/upgrading/changes-from-v1)。
+2.0 会将 nests 转换为 tags，并移除 Application API 的 `/api/application/nests` 接口。依赖该接口的计费模块、自动化或扩展，请先确认兼容 2.0；升级后检查 egg/tag 配置。详见 [1.x 升级指南](https://docs.pterodactyl.top/v2/upgrading/upgrading-from-v1)、[升级测试指南](https://docs.pterodactyl.top/v2/upgrading/testing-the-upgrade) 和 [1.x 变更说明](https://docs.pterodactyl.top/v2/upgrading/changes-from-v1)。
 
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |
@@ -60,5 +60,6 @@ Pterodactyl 2.0 上游测试的数据库版本为 MySQL 8/9 和 MariaDB 10.11/11
 初始管理员密码至少 8 个字符。
 
 ## 参考资料
-- 官网: <https://pterodactyl.top/>
+- 官网: <https://pterodactyl.top>
+- 文档: <https://docs.pterodactyl.top>
 - 源码: <https://github.com/pterodactyl-china/panel>
