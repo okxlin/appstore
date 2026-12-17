@@ -1,6 +1,6 @@
 services:
   gimp-kasm:
-    image: "kasmweb/gimp:1.19.0-rolling-weekly@sha256:a9597a3442aee450a0033010bf5bc0336e67ed32f2713729c3afcc98d7073115"
+    image: "kasmweb/gimp:1.19.0-rolling-weekly@sha256:f6cb934f4d066bc9088a6df9e503adec8235def962be4b6f86668a2cf41d13e4"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:

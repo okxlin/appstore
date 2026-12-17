@@ -1,0 +1,215 @@
+additionalProperties:
+  formFields:
+    - default: 3000
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web Port
+      labelZh: Web 端口
+      label:
+        en: Web Port
+        es-es: Puerto web
+        fa: پورت وب
+        ja: Web ポート
+        ko: 웹 포트
+        ms: Port Web
+        pt-br: Porta Web
+        ru: Веб-порт
+        tr: Web Bağlantı Noktası
+        lo: ພອດເວັບ
+        zh: Web 端口
+        zh-Hant: Web 埠
+      required: true
+      rule: paramPort
+      type: number
+    - default: 3001
+      edit: true
+      envKey: PANEL_APP_PORT_API
+      labelEn: API Port
+      labelZh: API 端口
+      label:
+        en: API Port
+        es-es: Puerto de API
+        fa: پورت API
+        ja: API ポート
+        ko: API 포트
+        lo: ພອດ API
+        ms: Port API
+        pt-br: Porta da API
+        ru: Порт API
+        tr: API Bağlantı Noktası
+        zh: API 端口
+        zh-Hant: API 埠
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: FRONTEND_BASE_URL
+      labelEn: External Access URL
+      labelZh: 外部访问地址
+      label:
+        en: External Access URL
+        es-es: URL de acceso externo
+        fa: نشانی دسترسی خارجی
+        ja: 外部アクセス URL
+        ko: 외부 접속 URL
+        lo: URL ສໍາລັບການເຂົ້າເຖິງຈາກພາຍນອກ
+        ms: URL Akses Luaran
+        pt-br: URL de acesso externo
+        ru: Внешний URL доступа
+        tr: Harici Erişim URL'si
+        zh: 外部访问地址
+        zh-Hant: 外部存取網址
+      required: true
+      type: text
+    - default: root
+      edit: false
+      envKey: ROOT_USERNAME
+      labelEn: Admin Username
+      labelZh: 管理员用户名
+      label:
+        en: Admin Username
+        es-es: Usuario administrador
+        fa: نام کاربری مدیر
+        ja: 管理者ユーザー名
+        ko: 관리자 사용자 이름
+        lo: ຊື່ຜູ້ໃຊ້ຜູ້ດູແລ
+        ms: Nama Pengguna Pentadbir
+        pt-br: Usuário administrador
+        ru: Имя администратора
+        tr: Yönetici Kullanıcı Adı
+        zh: 管理员用户名
+        zh-Hant: 管理員使用者名稱
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      edit: false
+      envKey: ROOT_PASSWORD
+      labelEn: Admin Password
+      labelZh: 管理员密码
+      label:
+        en: Admin Password
+        es-es: Contraseña de administrador
+        fa: رمز عبور مدیر
+        ja: 管理者パスワード
+        ko: 관리자 비밀번호
+        lo: ລະຫັດຜ່ານຜູ້ດູແລ
+        ms: Kata Laluan Pentadbir
+        pt-br: Senha de administrador
+        ru: Пароль администратора
+        tr: Yönetici Parolası
+        zh: 管理员密码
+        zh-Hant: 管理員密碼
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      edit: false
+      envKey: POSTGRES_PASSWORD
+      labelEn: PostgreSQL Password
+      labelZh: PostgreSQL 密码
+      label:
+        en: PostgreSQL Password
+        es-es: Contraseña de PostgreSQL
+        fa: رمز عبور PostgreSQL
+        ja: PostgreSQL パスワード
+        ko: PostgreSQL 비밀번호
+        lo: ລະຫັດຜ່ານ PostgreSQL
+        ms: Kata Laluan PostgreSQL
+        pt-br: Senha do PostgreSQL
+        ru: Пароль PostgreSQL
+        tr: PostgreSQL Parolası
+        zh: PostgreSQL 密码
+        zh-Hant: PostgreSQL 密碼
+      random: true
+      required: true
+      rule: paramCommon
+      type: password
+    - default: ""
+      edit: false
+      envKey: REDIS_PASSWORD
+      labelEn: Redis Password
+      labelZh: Redis 密码
+      label:
+        en: Redis Password
+        es-es: Contraseña de Redis
+        fa: رمز عبور Redis
+        ja: Redis パスワード
+        ko: Redis 비밀번호
+        lo: ລະຫັດຜ່ານ Redis
+        ms: Kata Laluan Redis
+        pt-br: Senha do Redis
+        ru: Пароль Redis
+        tr: Redis Parolası
+        zh: Redis 密码
+        zh-Hant: Redis 密碼
+      random: true
+      required: true
+      rule: paramCommon
+      type: password
+    - default: ""
+      edit: false
+      envKey: SESSION_SECRET
+      labelEn: Session Secret
+      labelZh: 会话密钥
+      label:
+        en: Session Secret
+        es-es: Secreto de sesión
+        fa: کلید نشست
+        ja: セッションシークレット
+        ko: 세션 시크릿
+        lo: ລະຫັດລັບເຊດຊັນ
+        ms: Rahsia Sesi
+        pt-br: Segredo de sessão
+        ru: Секрет сессии
+        tr: Oturum Gizli Anahtarı
+        zh: 会话密钥
+        zh-Hant: 工作階段金鑰
+      random: true
+      required: true
+      rule: paramCommon
+      type: password
+    - default: ""
+      edit: false
+      envKey: CRYPTO_SECRET
+      labelEn: Encryption Secret
+      labelZh: 加密密钥
+      label:
+        en: Encryption Secret
+        es-es: Secreto de cifrado
+        fa: کلید رمزنگاری
+        ja: 暗号化シークレット
+        ko: 암호화 시크릿
+        lo: ລະຫັດລັບການເຂົ້າລະຫັດ
+        ms: Rahsia Penyulitan
+        pt-br: Segredo de criptografia
+        ru: Ключ шифрования
+        tr: Şifreleme Gizli Anahtarı
+        zh: 加密密钥
+        zh-Hant: 加密金鑰
+      random: true
+      required: true
+      rule: paramCommon
+      type: password
+    - default: Asia/Shanghai
+      edit: true
+      envKey: TZ
+      labelEn: Time Zone
+      labelZh: 时区
+      label:
+        en: Time Zone
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        ja: タイムゾーン
+        ko: 시간대
+        lo: ເຂດເວລາ
+        ms: Zon Masa
+        pt-br: Fuso horário
+        ru: Часовой пояс
+        tr: Saat Dilimi
+        zh: 时区
+        zh-Hant: 時區
+      required: true
+      type: text

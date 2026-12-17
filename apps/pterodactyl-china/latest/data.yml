@@ -203,6 +203,26 @@ additionalProperties:
         pt-br: 'Senha do serviço Redis'
       required: true
       type: password
+    - default: ""
+      edit: false
+      envKey: PANEL_ADMIN_PASSWORD
+      labelEn: Initial Admin Password (new installs only)
+      labelZh: 初始管理员密码（仅新安装）
+      label:
+        en: 'Initial Admin Password (new installs only; leave empty to generate one)'
+        zh: '初始管理员密码（仅新安装使用；留空则自动生成）'
+        zh-Hant: '初始管理員密碼（僅新安裝使用；留空則自動產生）'
+        ja: '初期管理者パスワード（新規インストールのみ；空欄の場合は自動生成）'
+        ko: '초기 관리자 비밀번호 (새 설치 전용, 비우면 자동 생성)'
+        ru: 'Пароль администратора (только для новой установки; пустое поле — сгенерировать)'
+        ms: 'Kata laluan pentadbir awal (pemasangan baharu sahaja; kosongkan untuk jana secara automatik)'
+        pt-br: 'Senha inicial do administrador (somente em novas instalações; deixe vazio para gerar uma)'
+        tr: 'İlk yönetici parolası (yalnızca yeni kurulumlarda; boş bırakılırsa otomatik oluşturulur)'
+        es-es: 'Contraseña inicial del administrador (solo instalaciones nuevas; deje vacío para generar una)'
+        fa: 'گذرواژه مدیر اولیه (فقط نصب جدید؛ برای تولید خودکار خالی بگذارید)'
+        lo: 'ລະຫັດຜ່ານຜູ້ດູແລເລີ່ມຕົ້ນ (ສະເພາະການຕິດຕັ້ງໃໝ່; ປ່ອຍວ່າງເພື່ອສ້າງອັດຕະໂນມັດ)'
+      required: false
+      type: password
     - default: noreply@example.com
       edit: true
       envKey: MAIL_FROM
