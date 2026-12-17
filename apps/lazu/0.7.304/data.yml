@@ -15,12 +15,34 @@ additionalProperties:
         pt-br: Porta Web
         ru: Веб-порт
         tr: Web Bağlantı Noktası
+        lo: ພອດເວັບ
         zh: Web 端口
         zh-Hant: Web 埠
       required: true
       rule: paramPort
       type: number
-    - default: http://localhost:3000
+    - default: 3001
+      edit: true
+      envKey: PANEL_APP_PORT_API
+      labelEn: API Port
+      labelZh: API 端口
+      label:
+        en: API Port
+        es-es: Puerto de API
+        fa: پورت API
+        ja: API ポート
+        ko: API 포트
+        lo: ພອດ API
+        ms: Port API
+        pt-br: Porta da API
+        ru: Порт API
+        tr: API Bağlantı Noktası
+        zh: API 端口
+        zh-Hant: API 埠
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
       edit: true
       envKey: FRONTEND_BASE_URL
       labelEn: External Access URL
@@ -31,6 +53,7 @@ additionalProperties:
         fa: نشانی دسترسی خارجی
         ja: 外部アクセス URL
         ko: 외부 접속 URL
+        lo: URL ສໍາລັບການເຂົ້າເຖິງຈາກພາຍນອກ
         ms: URL Akses Luaran
         pt-br: URL de acesso externo
         ru: Внешний URL доступа
@@ -50,6 +73,7 @@ additionalProperties:
         fa: نام کاربری مدیر
         ja: 管理者ユーザー名
         ko: 관리자 사용자 이름
+        lo: ຊື່ຜູ້ໃຊ້ຜູ້ດູແລ
         ms: Nama Pengguna Pentadbir
         pt-br: Usuário administrador
         ru: Имя администратора
@@ -70,6 +94,7 @@ additionalProperties:
         fa: رمز عبور مدیر
         ja: 管理者パスワード
         ko: 관리자 비밀번호
+        lo: ລະຫັດຜ່ານຜູ້ດູແລ
         ms: Kata Laluan Pentadbir
         pt-br: Senha de administrador
         ru: Пароль администратора
@@ -91,6 +116,7 @@ additionalProperties:
         fa: رمز عبور PostgreSQL
         ja: PostgreSQL パスワード
         ko: PostgreSQL 비밀번호
+        lo: ລະຫັດຜ່ານ PostgreSQL
         ms: Kata Laluan PostgreSQL
         pt-br: Senha do PostgreSQL
         ru: Пароль PostgreSQL
@@ -112,6 +138,7 @@ additionalProperties:
         fa: رمز عبور Redis
         ja: Redis パスワード
         ko: Redis 비밀번호
+        lo: ລະຫັດຜ່ານ Redis
         ms: Kata Laluan Redis
         pt-br: Senha do Redis
         ru: Пароль Redis
@@ -133,6 +160,7 @@ additionalProperties:
         fa: کلید نشست
         ja: セッションシークレット
         ko: 세션 시크릿
+        lo: ລະຫັດລັບເຊດຊັນ
         ms: Rahsia Sesi
         pt-br: Segredo de sessão
         ru: Секрет сессии
@@ -154,6 +182,7 @@ additionalProperties:
         fa: کلید رمزنگاری
         ja: 暗号化シークレット
         ko: 암호화 시크릿
+        lo: ລະຫັດລັບການເຂົ້າລະຫັດ
         ms: Rahsia Penyulitan
         pt-br: Segredo de criptografia
         ru: Ключ шифрования
@@ -175,6 +204,7 @@ additionalProperties:
         fa: منطقه زمانی
         ja: タイムゾーン
         ko: 시간대
+        lo: ເຂດເວລາ
         ms: Zon Masa
         pt-br: Fuso horário
         ru: Часовой пояс

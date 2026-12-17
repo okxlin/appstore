@@ -24,6 +24,8 @@ services:
     container_name: ${CONTAINER_NAME}-backend
     restart: always
     command: --log-dir /data/logs
+    ports:
+      - "${PANEL_APP_PORT_API:-3001}:3000"
     volumes:
       - ./data/backend:/data
     networks:
@@ -39,7 +41,7 @@ services:
       - ROOT_PASSWORD=${ROOT_PASSWORD:?Set ROOT_PASSWORD}
       - SESSION_SECRET=${SESSION_SECRET:?Set SESSION_SECRET}
       - CRYPTO_SECRET=${CRYPTO_SECRET:?Set CRYPTO_SECRET}
-      - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:-http://localhost:3000}
+      - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:?Set FRONTEND_BASE_URL}
       - LOG_LEVEL=warn
       - ACCESS_LOG=false
       - GORM_LOG_LEVEL=error
