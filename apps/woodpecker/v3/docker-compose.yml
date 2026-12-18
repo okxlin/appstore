@@ -1,6 +1,6 @@
 services:
   woodpecker-data-permissions:
-    image: busybox:1.38.0@sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     command: ["sh", "-c", "chown -R 1000:1000 /var/lib/woodpecker && exec tail -f /dev/null"]
     restart: unless-stopped
     network_mode: none
