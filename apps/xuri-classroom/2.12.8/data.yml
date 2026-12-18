@@ -1,0 +1,77 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 访问端口
+      label:
+        en: Port
+        zh: 访问端口
+        zh-hant: 訪問埠
+      required: true
+      rule: paramPort
+      type: number
+    - default: surveyking
+      edit: false
+      envKey: DB_NAME
+      labelEn: Database Name
+      labelZh: 数据库名
+      label:
+        en: Database Name
+        zh: 数据库名
+        zh-hant: 資料庫名稱
+      required: true
+      rule: paramCommon
+      type: text
+    - default: xuri
+      edit: false
+      envKey: DB_USER
+      labelEn: Database User
+      labelZh: 数据库用户名
+      label:
+        en: Database User
+        zh: 数据库用户名
+        zh-hant: 資料庫使用者名稱
+      required: true
+      rule: paramCommon
+      type: text
+    - default: ""
+      edit: true
+      envKey: DB_PASSWORD
+      labelEn: Database Password
+      labelZh: 数据库密码
+      label:
+        en: Database Password
+        zh: 数据库密码
+        zh-hant: 資料庫密碼
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password
+    - default: ""
+      edit: true
+      envKey: JWT_SECRET
+      labelEn: JWT Secret
+      labelZh: JWT 签名密钥
+      label:
+        en: JWT Secret
+        zh: JWT 签名密钥
+        zh-hant: JWT 簽章密鑰
+      random: true
+      required: true
+      type: password
+    - default: "-Xmx768m"
+      edit: true
+      envKey: JAVA_OPTS
+      labelEn: JVM Options
+      labelZh: JVM 内存参数
+      label:
+        en: JVM Options
+        zh: JVM 内存参数
+        zh-hant: JVM 記憶體參數
+      description:
+        en: "Recommended: -Xmx768m for 4GB RAM, -Xmx1536m for 8GB RAM"
+        zh: "4GB 内存建议 -Xmx768m，8GB 内存建议 -Xmx1536m"
+      required: false
+      type: text
