@@ -48,6 +48,10 @@ NAS 媒体库自动化管理工具。
 | PROXY_HOST | 网络代理 | - | 否 |
 | TMDB_API_DOMAIN | TMDB API 地址 | api.themoviedb.org | 是 |
 
+## 安全提醒
+- `DOCKER_SOCK_PATH` 挂载 Docker 套接字后，MoviePilot 可通过 Docker API 控制宿主机 Docker；即使挂载标记为只读，也不能限制 API 操作，权限近似宿主机 root。仅在可信环境部署，并限制应用及其 API 的访问。
+- 首次部署前请将 `SUPERUSER_PASSWORD` 和 `API_TOKEN` 改为各自唯一的强随机值，避免继续使用示例默认值；迁移或升级时先备份配置目录。
+
 ## 使用说明
 安装完成后通过容器日志获取登录密码
 - 类似：
