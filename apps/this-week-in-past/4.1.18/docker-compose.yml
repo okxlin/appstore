@@ -1,6 +1,6 @@
 services:
   this-week-in-past:
-    image: "rouhim/this-week-in-past:4.1.18@sha256:6ff876242e2317e8740187974d5fc95f9ee8b62181b9db877d8382838606b7cf"
+    image: "rouhim/this-week-in-past:4.1.19@sha256:1a9b9f3f6a8d03a7d7c2a712da6b5940dcb3364e9c0f6d6466655c1fea5bdcaf"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     environment:
