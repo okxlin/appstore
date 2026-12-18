@@ -1,6 +1,6 @@
 services:
   firecrawl:
-    image: "ghcr.io/firecrawl/firecrawl:2.11.952"
+    image: "ghcr.io/firecrawl/firecrawl:2.11.977"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
@@ -59,7 +59,7 @@ services:
       createdBy: "Apps"
 
   firecrawl-playwright:
-    image: "ghcr.io/firecrawl/playwright-service@sha256:c9c1c9c48aa99b35a9714017b1d99e98fc4475ad5639a19a49667785b3406800"
+    image: "ghcr.io/firecrawl/playwright-service@sha256:937fd57c1f093a2117d40ce0493bee4c9743ecc37f79564653b67425750903d6"
     container_name: ${CONTAINER_NAME}-playwright
     restart: always
     networks:
@@ -103,7 +103,7 @@ services:
       createdBy: "Apps"
 
   firecrawl-rabbitmq:
-    image: "rabbitmq:4-management@sha256:e0b4507d3738a5633930cf59c36f2e00ac337a3bc9749e84a3a9ed121d08218d"
+    image: "rabbitmq:4-management@sha256:55a4d0c7057da93a9888eaba861745a673c863b6fd161e2bb01f0de4802c1df5"
     container_name: ${CONTAINER_NAME}-rabbitmq
     restart: always
     networks:
