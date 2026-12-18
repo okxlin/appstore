@@ -1,6 +1,6 @@
 services:
   rembg:
-    image: "danielgatis/rembg:2.0.93"
+    image: "danielgatis/rembg:2.0.94"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
