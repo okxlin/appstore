@@ -1,6 +1,6 @@
 services:
   vanblog:
-    image: mereith/van-blog:v2.6.0
+    image: mereith/van-blog:v2.8.2
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:

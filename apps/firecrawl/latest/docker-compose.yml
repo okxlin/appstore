@@ -1,6 +1,6 @@
 services:
   firecrawl:
-    image: "ghcr.io/firecrawl/firecrawl:2.11.952"
+    image: "ghcr.io/firecrawl/firecrawl:2.11.977"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
@@ -59,7 +59,7 @@ services:
       createdBy: "Apps"
 
   firecrawl-playwright:
-    image: "ghcr.io/firecrawl/playwright-service@sha256:c9c1c9c48aa99b35a9714017b1d99e98fc4475ad5639a19a49667785b3406800"
+    image: "ghcr.io/firecrawl/playwright-service@sha256:937fd57c1f093a2117d40ce0493bee4c9743ecc37f79564653b67425750903d6"
     container_name: ${CONTAINER_NAME}-playwright
     restart: always
     networks:
