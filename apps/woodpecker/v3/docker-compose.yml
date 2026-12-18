@@ -1,6 +1,6 @@
 services:
   woodpecker-data-permissions:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082
     command: ["sh", "-c", "chown -R 1000:1000 /var/lib/woodpecker && exec tail -f /dev/null"]
     restart: unless-stopped
     network_mode: none
@@ -52,13 +52,18 @@ services:
       - WOODPECKER_BITBUCKET_CLIENT=${WOODPECKER_BITBUCKET_CLIENT}
       - WOODPECKER_BITBUCKET_SECRET=${WOODPECKER_BITBUCKET_SECRET}
       #
+      #- WOODPECKER_GRPC_ADDR=:9000
+      #- WOODPECKER_SERVER_ADDR=
+      #- WOODPECKER_GRPC_SECURE=true # defaults to false
+      #- WOODPECKER_GRPC_VERIFY=true # default
+      #
       # MySQL
-      - WOODPECKER_DATABASE_DRIVER=mysql
-      - WOODPECKER_DATABASE_DATASOURCE=${PANEL_DB_USER}:${PANEL_DB_USER_PASSWORD}@tcp(${PANEL_DB_HOST}:${WOODPECKER_DB_PORT})/${PANEL_DB_NAME}?parseTime=true
+      #- WOODPECKER_DATABASE_DRIVER=mysql
+      #- WOODPECKER_DATABASE_DATASOURCE=root:password@tcp(1.2.3.4:3306)/woodpecker?parseTime=true
       # Postgres
       #- WOODPECKER_DATABASE_DRIVER=postgres
       #- WOODPECKER_DATABASE_DATASOURCE=postgres://root:password@1.2.3.4:5432/postgres?sslmode=disable
-    image: woodpeckerci/woodpecker-server:latest
+    image: woodpeckerci/woodpecker-server:v3
     labels:
       createdBy: "Apps"
 
@@ -70,14 +75,14 @@ services:
     command: agent
     depends_on:
       woodpecker-server:
-        condition: service_healthy
+        condition: service_started
     volumes:
       - ${DATA_PATH}/agent/woodpecker:/etc/woodpecker
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - WOODPECKER_SERVER=woodpecker-server:9000
       - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
-    image: woodpeckerci/woodpecker-agent:latest
+    image: woodpeckerci/woodpecker-agent:v3
     labels:
       createdBy: "Apps"
 

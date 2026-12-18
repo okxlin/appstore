@@ -1,6 +1,6 @@
 services:
   woodpecker-data-permissions:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082
     command: ["sh", "-c", "chown -R 1000:1000 /var/lib/woodpecker && exec tail -f /dev/null"]
     restart: unless-stopped
     network_mode: none
@@ -75,7 +75,7 @@ services:
     command: agent
     depends_on:
       woodpecker-server:
-        condition: service_healthy
+        condition: service_started
     volumes:
       - ${DATA_PATH}/agent/woodpecker:/etc/woodpecker
       - /var/run/docker.sock:/var/run/docker.sock
