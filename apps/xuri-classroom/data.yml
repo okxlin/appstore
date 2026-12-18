@@ -1,0 +1,28 @@
+name: 旭日云课堂
+tags:
+  - 建站
+title: 开源私有化在线考试、题库刷题与问卷平台
+description: 开源私有化在线考试、题库刷题与问卷平台，支持 AI 录题、自动判卷、防作弊与多格式导出
+additionalProperties:
+  key: xuri-classroom
+  name: 旭日云课堂
+  tags:
+    - Website
+  shortDescZh: 开源私有化在线考试、题库刷题与问卷平台
+  shortDescEn: Open-source self-hosted exam, question bank, practice & survey platform
+  description:
+    en: Open-source self-hosted exam, question bank, practice & survey platform with AI & MCP support
+    zh: 开源私有化在线考试、题库刷题与问卷平台，支持 AI 录题、自动判卷与多格式导出
+    zh-hant: 開源私有化線上考試、題庫刷題與問卷平台，支援 AI 錄題、自動判卷與多格式匯出
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://exem.1618030.xyz
+  github: https://github.com/Hermannmayer/xuri-classroom
+  document: https://hermannmayer.github.io/xuri-classroom/
+  memoryRequired: 1024
+  architectures:
+    - amd64
+    - arm64
+  gpuSupport: false
