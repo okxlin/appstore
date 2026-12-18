@@ -1,13 +1,36 @@
 services:
   woodpecker-data-permissions:
-    image: busybox:1.38.0@sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082
-    command: ["sh", "-c", "chown -R 1000:1000 /var/lib/woodpecker && exec tail -f /dev/null"]
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
+    command:
+      - sh
+      - -ec
+      - |
+        secret=/var/lib/woodpecker/grpc-secret
+        if [ -L "$$secret" ] || { [ -e "$$secret" ] && [ ! -f "$$secret" ]; }; then
+          echo "refusing unsafe gRPC secret file" >&2
+          exit 1
+        fi
+        if [ ! -s "$$secret" ]; then
+          umask 077
+          tmp="$$(mktemp /var/lib/woodpecker/grpc-secret.XXXXXX)"
+          trap 'rm -f "$$tmp"' EXIT
+          head -c 32 /dev/urandom | od -An -v -tx1 | tr -d ' \n' > "$$tmp"
+          test "$$(wc -c < "$$tmp")" -eq 64
+          grep -Eq '^[0-9a-f]{64}$$' "$$tmp"
+          chown 1000:1000 "$$tmp"
+          chmod 600 "$$tmp"
+          mv -f "$$tmp" "$$secret"
+          trap - EXIT
+        fi
+        chown -R 1000:1000 /var/lib/woodpecker
+        chmod 600 "$$secret"
+        exec tail -f /dev/null
     restart: unless-stopped
     network_mode: none
     volumes:
       - ${DATA_PATH}/server/woodpecker:/var/lib/woodpecker
     healthcheck:
-      test: ["CMD-SHELL", "test \"$(stat -c '%u:%g' /var/lib/woodpecker)\" = \"1000:1000\""]
+      test: ["CMD-SHELL", "test \"$(stat -c '%u:%g' /var/lib/woodpecker)\" = \"1000:1000\" && test -s /var/lib/woodpecker/grpc-secret"]
       interval: 5s
       timeout: 3s
       retries: 6
@@ -30,6 +53,7 @@ services:
       - WOODPECKER_OPEN=${REGISTER_SWITCH}
       - WOODPECKER_HOST=${WOODPECKER_HOST}
       - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
+      - WOODPECKER_GRPC_SECRET_FILE=/var/lib/woodpecker/grpc-secret
       # GitHub
       - WOODPECKER_GITHUB=${GITHUB_ENABLE_SWITCH}
       - WOODPECKER_GITHUB_URL=${WOODPECKER_GITHUB_URL}
