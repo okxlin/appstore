@@ -29,6 +29,7 @@ Web 端口默认只允许本机访问，请先在 1Panel 中配置 HTTPS 反向�
 
 数据库、视频片段、缩略图、日志和备份保存在安装版本目录下的 `data` 中。
 卸载不会删除该目录。升级前请备份整个目录。
+从 0.2.5 升级到 0.3.0 前，请备份完整数据目录和自定义 Web 界面文件。升级后确认原有数据库、媒体文件和推流配置正常，再清理旧安装目录。
 
 ## Introduction
 
@@ -57,6 +58,9 @@ federation features to browsers.
 The SQLite database, video segments, thumbnails, logs, and backups are stored in
 `data` below the installed version directory. Uninstall does not remove this
 directory. Back up the complete directory before upgrades.
+Before upgrading from 0.2.5 to 0.3.0, back up the complete data directory and any
+custom web interface files. Verify the existing database, media files, and
+streaming configuration after the upgrade before removing old installation data.
 
 ## References
 

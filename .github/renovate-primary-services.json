@@ -134,6 +134,10 @@
   "opencloud": [
     "opencloud"
   ],
+  "owncast": [
+    "owncast",
+    "owncast-init"
+  ],
   "odoo": [
     "odoo"
   ],
