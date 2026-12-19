@@ -4,7 +4,7 @@ networks:
 
 services:
   xuri-classroom-db:
-    image: mysql:9.7
+    image: mysql:26.10
     container_name: ${CONTAINER_NAME}-db
     restart: always
     networks:
