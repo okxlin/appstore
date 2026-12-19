@@ -102,7 +102,7 @@ if [[ -d "${DATA_DIR}/postgresql" ]]; then
 fi
 
 if [[ -z "$DB_HOST" ]]; then
-  refuse_direct_upgrade "PANEL_DB_HOST is missing; select a PostgreSQL service before upgrading to 3.10.3."
+  refuse_direct_upgrade "PANEL_DB_HOST is missing; select a PostgreSQL service before upgrading."
 fi
 
 if ! bash "${SCRIPT_DIR}/init.sh"; then
