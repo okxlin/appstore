@@ -85,7 +85,7 @@ additionalProperties:
         required: true
         type: service
     - default: 5432
-      edit: true
+      edit: false
       envKey: PANEL_DB_PORT
       labelEn: Database port
       labelZh: 数据库端口
@@ -102,7 +102,7 @@ additionalProperties:
       rule: paramPort
       type: number
     - default: next_terminal
-      edit: true
+      edit: false
       envKey: PANEL_DB_NAME
       labelEn: Database name
       labelZh: 数据库名
@@ -120,7 +120,7 @@ additionalProperties:
       rule: paramCommon
       type: text
     - default: next_terminal
-      edit: true
+      edit: false
       envKey: PANEL_DB_USER
       labelEn: Database user
       labelZh: 数据库用户
@@ -138,7 +138,7 @@ additionalProperties:
       rule: paramCommon
       type: text
     - default: next_terminal
-      edit: true
+      edit: false
       envKey: PANEL_DB_USER_PASSWORD
       labelEn: Database password
       labelZh: 数据库用户密码
