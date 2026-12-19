@@ -18,6 +18,7 @@
 
 ## Notes
 
-1. This package bundles a dedicated MySQL 8.0 container with automatic first-boot schema initialization (`init-mysql.sql`).
-2. Initial startup takes about 30–60 seconds for MySQL initialization and Spring Boot boot-up.
-3. Licensed under AGPL-3.0. Full documentation: [https://hermannmayer.github.io/xuri-classroom/](https://hermannmayer.github.io/xuri-classroom/).
+1. This package bundles a dedicated MySQL 26.10 container with automatic first-boot schema initialization (`init-mysql.sql`).
+2. Upgrading an existing installation reuses its MySQL data directory and lets MySQL 26.10 perform the upgrade. Back up the application and database data first. MySQL does not support a direct downgrade from 26.10 to 9.7; rollback requires restoring the pre-upgrade backup. See [Before You Begin](https://dev.mysql.com/doc/refman/26.10/en/upgrade-before-you-begin.html).
+3. Initial startup takes about 30–60 seconds for MySQL initialization and Spring Boot boot-up.
+4. Licensed under AGPL-3.0. Full documentation: [https://hermannmayer.github.io/xuri-classroom/](https://hermannmayer.github.io/xuri-classroom/).
