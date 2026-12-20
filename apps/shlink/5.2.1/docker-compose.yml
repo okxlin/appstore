@@ -1,6 +1,6 @@
 services:
   shlink:
-    image: "shlinkio/shlink:5.2.0"
+    image: "shlinkio/shlink:5.2.1"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
