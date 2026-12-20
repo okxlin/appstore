@@ -2,8 +2,8 @@ networks:
   1panel-network:
     external: true
 services:
-  wireshark:
-    image: "linuxserver/wireshark:4.6.10"
+  flycast:
+    image: "linuxserver/flycast:2.7.20261220"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
@@ -19,7 +19,7 @@ services:
       - TZ=${TIME_ZONE}
       - CUSTOM_USER=${CUSTOM_USER}
       - PASSWORD=${PASSWORD}
-      - TITLE=${TITLE:-Wireshark}
+      - TITLE=${TITLE:-Flycast}
       - SELKIES_UI_TITLE=${SELKIES_UI_TITLE:-Selkies}
       - DASHBOARD=${DASHBOARD:-selkies-dashboard}
       - LC_ALL=${LC_ALL}
