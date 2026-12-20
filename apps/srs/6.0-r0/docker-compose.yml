@@ -1,6 +1,6 @@
 services:
   srs:
-    image: "ossrs/srs:v6.0-r0"
+    image: "ossrs/srs:7.0-r0"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
