@@ -1,5 +1,7 @@
 {
   "schema_version": 1,
   "app": "apps/deepseek-harness-workstation",
-  "versions": {}
+  "versions": {
+    "0.3.0-rc.2-workstation": "2026-12-21T03:02:47+00:00"
+  }
 }
