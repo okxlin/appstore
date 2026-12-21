@@ -32,7 +32,7 @@ services:
       createdBy: "Apps"
 
   xuri-classroom:
-    image: ghcr.io/hermannmayer/xuri-classroom:2.12.8
+    image: ghcr.io/hermannmayer/xuri-classroom:2.12.9
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
