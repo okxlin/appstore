@@ -4,9 +4,10 @@ services:
     restart: always
     networks:
       - 1panel-network
-    image: "ghcr.io/immich-app/immich-server:v3.4.3"
+    image: "ghcr.io/immich-app/immich-server:v4.0.0"
     volumes:
       - ${UPLOAD_LOCATION}:/data
+      - ${SERVER_CACHE_PATH}:/cache
       - /etc/localtime:/etc/localtime:ro
     environment:
       - DB_PASSWORD=${PANEL_DB_USER_PASSWORD}
@@ -29,7 +30,7 @@ services:
     restart: always
     networks:
       - 1panel-network
-    image: "ghcr.io/immich-app/immich-machine-learning:v3.4.3"
+    image: "ghcr.io/immich-app/immich-machine-learning:v4.0.0"
     volumes:
       - ${CACHE_PATH}:/cache
     environment:
