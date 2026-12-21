@@ -13,7 +13,13 @@ Socket Proxy Docker API 访问代理。
 - 该应用未声明固定 Web 端口，请按服务类型和版本配置使用。
 
 ## 数据持久化
-本应用不声明持久化数据目录，`DOCKER_SOCK_PATH` 用于只读挂载 Docker Socket。
+本应用不声明持久化数据目录。`DOCKER_SOCK_PATH` 将宿主 Docker Socket 以只读挂载方式提供给代理；`:ro` 只限制挂载点的文件操作，不限制通过 Socket 发出的 Docker API 请求。
+
+## 安全提示
+Docker daemon 通常具备宿主机 root 权限。当前默认 `POST=0`，仅允许 GET/HEAD 请求；启用 `POST` 或写入类 API 后，代理客户端可能获得宿主 Docker 控制权限。请只启用所需 API，并将代理限制在可信内部网络，不要将代理端口公开到互联网。
+
+## Security
+The host Docker socket is mounted read-only, but `:ro` only restricts filesystem operations on the mount; it does not make Docker API requests read-only. Docker daemons commonly run with host-root privileges. The default `POST=0` allows only GET/HEAD requests; enabling `POST` or write APIs may give proxy clients control of the host Docker daemon. Enable only required APIs, keep the proxy on a trusted internal network, and never expose its port publicly.
 
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |
