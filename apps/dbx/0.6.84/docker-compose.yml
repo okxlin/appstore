@@ -1,6 +1,6 @@
 services:
   dbx:
-    image: "t8y2/dbx:0.6.84@sha256:3672e69af693237a705b876916677a6d5409f6e4bd0cf8e6625f275d9f560031"
+    image: "t8y2/dbx:0.6.84"
     container_name: ${CONTAINER_NAME}
     ports:
       - "${PANEL_APP_PORT_HTTP}:4224"
