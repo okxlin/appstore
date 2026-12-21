@@ -32,7 +32,7 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-    image: dushixiang/next-terminal:v3.11.0@sha256:1c57fc59a5707dba6723e546f0a6b53dea92679c43d6579b5c8568233b9dc775
+    image: dushixiang/next-terminal:v3.11.1@sha256:84039fe0ea9679e6f3a6712d31d9d30608e93570bce2785aef08b62e04eaebef
     labels:
       createdBy: "Apps"
 
