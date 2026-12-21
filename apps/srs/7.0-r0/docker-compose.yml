@@ -3,6 +3,10 @@ services:
     image: "ossrs/srs:7.0-r0"
     container_name: ${CONTAINER_NAME}
     restart: always
+    ulimits:
+      nofile:
+        soft: 10000
+        hard: 10000
     networks:
       - 1panel-network
     ports:
