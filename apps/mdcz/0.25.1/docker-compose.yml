@@ -1,6 +1,6 @@
 services:
   mdcz:
-    image: "ghcr.io/shotheadman/mdcz:0.25.1@sha256:076d01d2058a853ccb9a3be44860c0693e2ec5babe0993623421d911a208fc4d"
+    image: "ghcr.io/shotheadman/mdcz:0.25.1"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     environment:
