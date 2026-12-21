@@ -1,6 +1,6 @@
 services:
   zerobyte:
-    image: "ghcr.io/nicotsx/zerobyte:v0.46.0@sha256:6716f979d7bdc5116943304171a86cc2b6292d667ea7c4cdda31953fa5c3f96d"
+    image: "ghcr.io/nicotsx/zerobyte:v0.47.0@sha256:523268a1d81bba36313288cded7ad8c15df7554c0f3f218c800da49745515146"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
