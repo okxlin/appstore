@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   healthchecks:
-    image: "linuxserver/healthchecks:5.1.20261215"
+    image: "linuxserver/healthchecks:5.1.20261221"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
