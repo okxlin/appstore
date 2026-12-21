@@ -32,11 +32,11 @@
 | --- | --- | --- | --- |
 | TLS_ENABLE_SWITCH | 服务端与客户端的通信是否启用 TLS | true | 是 |
 | NPS_WEB_HOST | 外部访问地址(若默认地址请替换 localhost 为当前服务 IP) | http://localhost:40209 | 是 |
-| NPS_WEB_USERNAME | web 界面管理账号 | admin | 是 |
-| NPS_WEB_PASSWORD | web 界面管理密码 | 123 | 是 |
+| NPS_WEB_USERNAME | web 界面管理账号 | 安装时随机生成 | 是 |
+| NPS_WEB_PASSWORD | web 界面管理密码 | 安装时随机生成 | 是 |
 | NPS_WEB_OPEN_SSL | web 界面开启 https 访问 | false | 是 |
-| NPS_PUBLIC_VKEY | 客户端以配置文件模式启动时的密钥 | xly7traGe3r0t6UWltristuh1 | 是 |
-| NPS_AUTH_CRYPT_KEY | 16 位 AES 加密密钥 | gl8r0tujikih7br5 | 是 |
+| NPS_PUBLIC_VKEY | 客户端以配置文件模式启动时的密钥 | 每次 1Panel 安装生成独立随机值 | 是 |
+| NPS_AUTH_CRYPT_KEY | 16 位 AES 加密密钥 | 每次 1Panel 安装生成 16 位随机值 | 是 |
 | NPS_HTTP_PROXY_IP | 域名代理 http 代理监听地址 | 0.0.0.0 | 是 |
 
 ## 使用说明
@@ -47,3 +47,8 @@
 ## 参考资料
 - 官网: <https://ehang-io.github.io/nps>
 - 源码: <https://github.com/yisier/nps>
+## 安全与升级提示
+
+- 1Panel 安装表单会为 `NPS_PUBLIC_VKEY` 和 `NPS_AUTH_CRYPT_KEY` 生成安装级随机值。手动使用 Docker Compose 时，请自行设置唯一的 vkey 与 16 位 auth crypt key。
+- 已有安装请检查当前 `NPS_PUBLIC_VKEY`。若仍使用仓库旧默认值，请手动轮换，并同步更新使用该 vkey 的 NPC 客户端；调整 `NPS_AUTH_CRYPT_KEY` 会影响依赖 `auth/getauthkey` 的 API 客户端。
+- Web UI HTTPS 默认关闭；应用包不再携带共享样例证书/私钥。启用时请在 `conf` 中放置自有 `server.pem`/`server.key`。TLS bridge 会在运行时生成证书；已启用 Web HTTPS 的老用户请检查现有配置并替换旧仓库样例证书。

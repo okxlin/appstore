@@ -175,7 +175,8 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
-    - default: "xly7traGe3r0t6UWltristuh1"
+    - default: "nps-vkey1"
+      random: true
       edit: true
       envKey: NPS_PUBLIC_VKEY
       labelEn: Key When the Client Starts in Configuration File Mode
@@ -192,7 +193,8 @@ additionalProperties:
       required: true
       rule: paramCommon
       type: text
-    - default: "gl8r0tujikih7br5"
+    - default: "npscrypt1"
+      random: true
       edit: true
       envKey: NPS_AUTH_CRYPT_KEY
       labelEn: 16-bit AES Encryption Key
