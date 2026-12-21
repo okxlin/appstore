@@ -749,7 +749,8 @@
     {
       "description": "Group Immich server and machine-learning images",
       "matchFileNames": [
-        "apps/immich/3.*/docker-compose.yml"
+        "apps/immich/3.*/docker-compose.yml",
+        "apps/immich/4.*/docker-compose.yml"
       ],
       "matchPackageNames": [
         "ghcr.io/immich-app/immich-server",
@@ -760,7 +761,8 @@
     {
       "description": "Disable sidecar-only Renovate updates for Immich multi-service tracks",
       "matchFileNames": [
-        "apps/immich/3.*/docker-compose.yml"
+        "apps/immich/3.*/docker-compose.yml",
+        "apps/immich/4.*/docker-compose.yml"
       ],
       "matchPackageNames": [
         "docker.io/valkey/valkey",

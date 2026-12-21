@@ -41,6 +41,26 @@ additionalProperties:
         lo: 'ເສັ້ນທາງໂຟນເດີສຳລັບອັບໂຫຼດ'
       required: true
       type: text
+    - default: ./data/server-cache
+      edit: true
+      envKey: SERVER_CACHE_PATH
+      labelEn: Server cache folder path
+      labelZh: 服务端缓存文件夹路径
+      label:
+        en: 'Server cache folder path'
+        zh: '服务端缓存文件夹路径'
+        zh-Hant: '伺服器快取資料夾路徑'
+        ja: 'サーバーキャッシュフォルダーパス'
+        ko: '서버 캐시 폴더 경로'
+        ru: 'Путь к папке кэша сервера'
+        ms: 'Laluan folder cache pelayan'
+        pt-br: 'Caminho da pasta de cache do servidor'
+        tr: 'Sunucu önbellek klasörü yolu'
+        es-es: 'Ruta de la carpeta de caché del servidor'
+        fa: 'مسیر پوشه حافظه نهان سرور'
+        lo: 'ເສັ້ນທາງໂຟນເດີແຄດຂອງເຊີບເວີ'
+      required: true
+      type: text
     - default: ./data/cache
       edit: true
       envKey: CACHE_PATH
