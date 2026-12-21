@@ -51,4 +51,4 @@
 
 - 1Panel 安装表单会为 `NPS_PUBLIC_VKEY` 和 `NPS_AUTH_CRYPT_KEY` 生成安装级随机值。手动使用 Docker Compose 时，请自行设置唯一的 vkey 与 16 位 auth crypt key。
 - 已有安装请检查当前 `NPS_PUBLIC_VKEY`。若仍使用仓库旧默认值，请手动轮换，并同步更新使用该 vkey 的 NPC 客户端；调整 `NPS_AUTH_CRYPT_KEY` 会影响依赖 `auth/getauthkey` 的 API 客户端。
-- `conf/server.pem` 和 `conf/server.key` 是公开样例证书/私钥。Web UI HTTPS 默认关闭；启用时请换成自己的证书与私钥。
+- Web UI HTTPS 默认关闭；应用包不再携带共享样例证书/私钥。启用时请在 `conf` 中放置自有 `server.pem`/`server.key`。TLS bridge 会在运行时生成证书；已启用 Web HTTPS 的老用户请检查现有配置并替换旧仓库样例证书。
