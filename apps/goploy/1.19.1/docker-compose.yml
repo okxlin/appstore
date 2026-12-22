@@ -1,6 +1,6 @@
 services:
   goploy:
-    image: zhenorzz/goploy:v1.19.1
+    image: zhenorzz/goploy:v1.19.2
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
