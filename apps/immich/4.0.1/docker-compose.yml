@@ -4,7 +4,7 @@ services:
     restart: always
     networks:
       - 1panel-network
-    image: "ghcr.io/immich-app/immich-server:v4.0.0"
+    image: "ghcr.io/immich-app/immich-server:v4.0.1"
     volumes:
       - ${UPLOAD_LOCATION}:/data
       - ${SERVER_CACHE_PATH:-./data/server-cache}:/cache
@@ -30,7 +30,7 @@ services:
     restart: always
     networks:
       - 1panel-network
-    image: "ghcr.io/immich-app/immich-machine-learning:v4.0.0"
+    image: "ghcr.io/immich-app/immich-machine-learning:v4.0.1"
     volumes:
       - ${CACHE_PATH}:/cache
     environment:
