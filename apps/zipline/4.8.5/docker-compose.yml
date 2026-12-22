@@ -30,7 +30,7 @@ services:
       createdBy: "Apps"
 
   zipline:
-    image: ghcr.io/diced/zipline:4.8.4@sha256:9fef0ad6ed0c176c737a8016abccf6f098d26f2f84f6931f39fcbb1d2004499d
+    image: ghcr.io/diced/zipline:4.8.5@sha256:e2628430fa0af22771d87697e6c0801400b573756590b33e59f851e239e3adb5
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "1000:1000"
