@@ -25,7 +25,7 @@ services:
       createdBy: "Apps"
 
   godoxy:
-    image: "ghcr.io/yusing/godoxy:v0.35.3@sha256:d3f2ab8e5ebe329eac1b375267ac90700b6fb49b6201d94374c78d090b2e59cf"
+    image: "ghcr.io/yusing/godoxy:v0.36.0@sha256:98b25717138d1adad7d3d9873ceb7c361161beb604c4c41ebf3ec2632bf9b7d8"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     depends_on:
