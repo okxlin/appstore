@@ -1,6 +1,6 @@
 services:
   peerbanhelper:
-    image: "ghostchu/peerbanhelper:v9.7.1"
+    image: "ghostchu/peerbanhelper:v9.7.2"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
