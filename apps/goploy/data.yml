@@ -1,0 +1,38 @@
+name: Goploy
+tags:
+  - DevOps
+title: 轻量级 Web 代码部署与服务器运维平台
+description: 轻量级 Web 代码部署与服务器运维平台，支持多源发布、一键回滚、健康监控与 Web 终端
+additionalProperties:
+  key: goploy
+  name: Goploy
+  tags:
+    - DevOps
+  shortDescZh: 轻量级 Web 代码部署与服务器运维平台
+  shortDescEn: Lightweight web-based deployment and server operations platform
+  description:
+    en: Lightweight web-based deployment and server operations platform
+    zh: 轻量级 Web 代码部署与服务器运维平台
+    zh-hant: 輕量級 Web 程式碼部署與伺服器維運平台
+    zh-Hant: 輕量級 Web 程式碼部署與伺服器維運平台
+    ja: 軽量な Web ベースのコードデプロイおよびサーバー運用プラットフォーム
+    ko: 경량 웹 기반 코드 배포 및 서버 운영 플랫폼
+    ru: Легковесная веб-платформа для развертывания кода и администрирования серверов
+    ms: Platform web ringan untuk pengedaran kod dan operasi pelayan
+    pt-br: Plataforma web leve de implantação de código e operações de servidor
+    pt-BR: Plataforma web leve de implantação de código e operações de servidor
+    tr: Hafif web tabanlı kod dağıtım ve sunucu operasyon platformu
+    es-es: Plataforma web ligera de despliegue de código y operaciones de servidores
+    es-ES: Plataforma web ligera de despliegue de código y operaciones de servidores
+    fa: پلتفرم وب سبک برای استقرار کد و عملیات مدیریت سرور
+    lo: ແພລດຟອມເວັບນ້ຳໜັກເບົາສຳລັບການປ່ອຍໂຄດ ແລະ ການດູແລເຊີບເວີ
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://goploy.cn/
+  github: https://github.com/zhenorzz/goploy
+  document: https://docs.goploy.cn/
+  architectures:
+    - amd64
+    - arm64
