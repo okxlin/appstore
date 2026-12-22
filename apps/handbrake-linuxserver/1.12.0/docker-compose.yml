@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   handbrake:
-    image: "linuxserver/handbrake:1.11.2"
+    image: "linuxserver/handbrake:1.12.0"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
