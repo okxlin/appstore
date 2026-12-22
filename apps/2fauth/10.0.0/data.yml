@@ -338,15 +338,15 @@ additionalProperties:
         pt-br: 'Senha do e-mail'
       required: false
       type: password
-    - default: ""
+    - default: "TLS"
       edit: true
       envKey: MAIL_ENCRYPTION
-      labelEn: Mail Encryption
-      labelZh: 邮件加密方式
+      labelEn: Mail Encryption (legacy)
+      labelZh: 邮件加密方式（旧设置）
       label:
-        en: 'Mail Encryption'
-        zh: '邮件加密方式'
-        zh-Hant: '郵件加密方式'
+        en: 'Mail Encryption (legacy)'
+        zh: '邮件加密方式（旧设置）'
+        zh-Hant: '郵件加密方式（舊設定）'
         ja: 'メール暗号化方式'
         ko: '메일 암호화 방식'
         ru: 'Способ шифрования почты'
@@ -354,6 +354,66 @@ additionalProperties:
         pt-br: 'Método de criptografia do e-mail'
       required: false
       type: text
+    - default: ""
+      edit: true
+      envKey: MAIL_SCHEME
+      labelEn: Mail Scheme
+      labelZh: 邮件连接方式
+      label:
+        en: 'Mail Scheme'
+        zh: '邮件连接方式'
+        zh-hant: '郵件連線方式'
+        ja: 'メール接続方式'
+        ko: '메일 연결 방식'
+        ru: 'Схема подключения почты'
+        ms: 'Skema sambungan e-mel'
+        pt-br: 'Esquema de conexão do e-mail'
+        tr: 'Posta bağlantı şeması'
+        es-es: 'Esquema de conexión del correo'
+        fa: 'طرح اتصال ایمیل'
+        lo: 'ຮູບແບບການເຊື່ອມຕໍ່ອີເມວ'
+        zh-Hant: '郵件連線方式'
+        pt-BR: 'Esquema de conexão do e-mail'
+        es-ES: 'Esquema de conexión del correo'
+      required: false
+      type: select
+      values:
+        - label: 'Use legacy setting'
+          value: ""
+        - label: smtp
+          value: smtp
+        - label: smtps
+          value: smtps
+    - default: ""
+      edit: true
+      envKey: MAIL_REQUIRE_TLS
+      labelEn: Require STARTTLS
+      labelZh: 强制 STARTTLS
+      label:
+        en: 'Require STARTTLS'
+        zh: '强制 STARTTLS'
+        zh-hant: '強制 STARTTLS'
+        ja: 'STARTTLS を必須にする'
+        ko: 'STARTTLS 필수'
+        ru: 'Требовать STARTTLS'
+        ms: 'Wajibkan STARTTLS'
+        pt-br: 'Exigir STARTTLS'
+        tr: 'STARTTLS gerektir'
+        es-es: 'Exigir STARTTLS'
+        fa: 'الزام STARTTLS'
+        lo: 'ບັງຄັບໃຊ້ STARTTLS'
+        zh-Hant: '強制 STARTTLS'
+        pt-BR: 'Exigir STARTTLS'
+        es-ES: 'Exigir STARTTLS'
+      required: false
+      type: select
+      values:
+        - label: 'Use legacy setting'
+          value: ""
+        - label: "true"
+          value: "true"
+        - label: "false"
+          value: "false"
     - default: ""
       edit: true
       envKey: MAIL_FROM_NAME
@@ -386,6 +446,34 @@ additionalProperties:
         pt-br: 'Endereço do remetente'
       required: false
       type: text
+    - default: "true"
+      edit: true
+      envKey: ENFORCE_EMAIL_VERIFICATION
+      labelEn: Verify New Accounts' Emails
+      labelZh: 新用户需要验证邮箱
+      label:
+        en: 'Verify New Accounts'' Emails'
+        zh: '新用户需要验证邮箱'
+        zh-hant: '新使用者需要驗證電子郵件'
+        ja: '新規アカウントのメールを認証'
+        ko: '새 계정 이메일 확인'
+        ru: 'Проверять почту новых аккаунтов'
+        ms: 'Sahkan e-mel akaun baharu'
+        pt-br: 'Verificar e-mail de novas contas'
+        tr: 'Yeni hesapların e-postasını doğrula'
+        es-es: 'Verificar el correo de las cuentas nuevas'
+        fa: 'تأیید ایمیل حساب‌های جدید'
+        lo: 'ຢືນຢັນອີເມວບັນຊີໃໝ່'
+        zh-Hant: '新使用者需要驗證電子郵件'
+        pt-BR: 'Verificar e-mail de novas contas'
+        es-ES: 'Verificar el correo de las cuentas nuevas'
+      required: true
+      type: select
+      values:
+        - label: "true"
+          value: "true"
+        - label: "false"
+          value: "false"
     - default: "true"
       edit: true
       envKey: MAIL_VERIFY_SSL_PEER
@@ -556,6 +644,29 @@ additionalProperties:
         pt-br: 'Identificador do WebAuthn'
       required: false
       type: text
+    - default: ""
+      edit: true
+      envKey: WEBAUTHN_ORIGINS
+      labelEn: Additional WebAuthn Origins
+      labelZh: 额外 WebAuthn Origin
+      label:
+        en: 'Additional WebAuthn Origins'
+        zh: '额外 WebAuthn Origin'
+        zh-hant: '額外 WebAuthn Origin'
+        ja: '追加 WebAuthn オリジン'
+        ko: '추가 WebAuthn 출처'
+        ru: 'Дополнительные origin WebAuthn'
+        ms: 'Origin WebAuthn tambahan'
+        pt-br: 'Origens WebAuthn adicionais'
+        tr: 'Ek WebAuthn origin''leri'
+        es-es: 'Orígenes WebAuthn adicionales'
+        fa: 'مبدأهای اضافی WebAuthn'
+        lo: 'WebAuthn origin ເພີ່ມເຕີມ'
+        zh-Hant: '額外 WebAuthn Origin'
+        pt-BR: 'Origens WebAuthn adicionais'
+        es-ES: 'Orígenes WebAuthn adicionales'
+      required: false
+      type: text
     - default: "preferred"
       edit: true
       envKey: WEBAUTHN_USER_VERIFICATION
@@ -691,7 +802,6 @@ additionalProperties:
         ms: 'Port perkhidmatan Redis'
         pt-br: 'Porta do serviço Redis'
       required: true
-      rule: paramPort
       type: number
     - default: ""
       edit: true
