@@ -25,7 +25,14 @@
 | SITE_OWNER | 站点拥有者 | admin@localhost.com | 是 |
 | DB_DATABASE | 数据库路径 | /srv/database/database.sqlite | 是 |
 
-升级或迁移前，请在 1Panel 中备份上述数据目录。
+升级或迁移前，请备份应用目录中的 `.env` 和 `data` 目录，并保持 `APP_KEY` 不变。
+
+## 从 9.1.0 升级到 v10
+- 已有账号会保留已验证状态；新注册账号默认需要验证邮箱。默认邮件驱动 `log` 不会投递邮件。需要新用户注册时，请先配置 SMTP；如不启用邮件验证，可在表单中将 `ENFORCE_EMAIL_VERIFICATION` 设为 `false`。
+- `MAIL_ENCRYPTION` 仍兼容旧配置，但 `TLS` 现在会强制要求 STARTTLS。升级前确认 SMTP 服务器支持该连接方式；STARTTLS 使用 `MAIL_SCHEME=smtp`、`MAIL_REQUIRE_TLS=true`，隐式 TLS 使用 `MAIL_SCHEME=smtps`。
+- 使用 SSO 的实例请核对提供方返回的账号 ID 和邮箱。v10 对 SSO ID 区分大小写，并拒绝提供方明确标记为未验证的邮箱。可在容器终端运行 `php artisan 2fauth:list-sso-users` 和 `php artisan 2fauth:find-duplicate-emails` 检查账号。
+- 使用 Passkey 的用户应在升级后生成 WebAuthn recovery codes。若用户通过多个外部域名访问，请在 `WEBAUTHN_ORIGINS` 中填写逗号分隔的精确 origin。
+- 反向代理认证的远程用户 ID 现在必须少于 191 字节；升级前确认代理发送的标识符合限制。
 
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |
