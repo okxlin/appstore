@@ -1,6 +1,6 @@
 services:
   signal-kasm:
-    image: "kasmweb/signal:1.19.0-rolling-weekly@sha256:61cd30fd216ab1138599b84b932c9ca3c6bfe993589541b591abd45bb456e20f"
+    image: "kasmweb/signal:1.19.0-rolling-weekly@sha256:6c117e94529c1da228e218f01ee7ec99f438eea12ee8132c60d0b8eaf34538ce"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
