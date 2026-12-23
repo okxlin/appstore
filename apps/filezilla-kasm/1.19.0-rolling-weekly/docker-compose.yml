@@ -1,6 +1,6 @@
 services:
   filezilla-kasm:
-    image: "kasmweb/filezilla:1.19.0-rolling-weekly@sha256:1234719d0ac335479bd8a8fda5b9671cc020ed07c02cbfec0dd2279aa07e39c7"
+    image: "kasmweb/filezilla:1.19.0-rolling-weekly@sha256:96aa0bcaef1a83eeddf99f40970e0d92c789793702cca3bf9cbbf7d5bd5c627b"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
