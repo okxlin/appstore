@@ -1,6 +1,6 @@
 services:
   mdc-ng:
-    image: "mdcng/mdc:v1.44.4"
+    image: "mdcng/mdc:v1.44.5"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
