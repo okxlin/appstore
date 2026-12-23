@@ -1,0 +1,37 @@
+name: a05777MC
+tags:
+  - 休闲游戏
+title: Rust 多版本 Minecraft 起床战争服务端
+description: 基于 Rust 的开源多版本 Minecraft（1.8.9–26.4.1+）起床战争服务端，免 Java、低内存占用，内置主城大厅、18 张原创地图与预测反作弊 v2
+additionalProperties:
+  key: a05777mc
+  name: a05777MC
+  tags:
+    - Game
+  shortDescZh: 基于 Rust 的开源免 Java 多版本 Minecraft 起床战争服务端（1.8.9–26.4.1+）
+  shortDescEn: Open-source zero-Java multi-version (1.8.9–26.4.1+) Minecraft BedWars server written in Rust
+  description:
+    en: Open-source zero-Java multi-version (1.8.9–26.4.1+) Minecraft BedWars server written in Rust
+    zh: 基于 Rust 的开源免 Java 多版本 Minecraft 起床战争服务端（1.8.9–26.4.1+）
+    zh-hant: 基於 Rust 的開源免 Java 多版本 Minecraft 起床戰爭伺服器（1.8.9–26.4.1+）
+    zh-Hant: 基於 Rust 的開源免 Java 多版本 Minecraft 起床戰爭伺服器（1.8.9–26.4.1+）
+    ja: Java 不要の Rust 製マルチバージョン（1.8.9–26.4.1+）Minecraft BedWars サーバー
+    ko: Java가 필요 없는 Rust 기반 멀티 버전(1.8.9–26.4.1+) Minecraft 베드워즈 서버
+    ru: Сервер Minecraft BedWars на Rust с поддержкой версий 1.8.9–26.4.1+ без Java
+    ms: Pelayan Minecraft BedWars berbilang versi (1.8.9–26.4.1+) berasaskan Rust tanpa Java
+    pt-br: Servidor Minecraft BedWars multiversão (1.8.9–26.4.1+) em Rust sem necessidade de Java
+    pt-BR: Servidor Minecraft BedWars multiversão (1.8.9–26.4.1+) em Rust sem necessidade de Java
+    tr: Java gerektirmeyen, Rust ile yazılmış çok sürümlü (1.8.9–26.4.1+) Minecraft BedWars sunucusu
+    es-es: Servidor multiversión (1.8.9–26.4.1+) de Minecraft BedWars escrito en Rust sin Java
+    es-ES: Servidor multiversión (1.8.9–26.4.1+) de Minecraft BedWars escrito en Rust sin Java
+    fa: سرور چندنسخه‌ای (1.8.9–26.4.1+) ماینکرفت BedWars نوشته‌شده با Rust بدون نیاز به جاوا
+    lo: ເຊີບເວີ Minecraft BedWars ຫຼາຍເວີຊັນ (1.8.9–26.4.1+) ຂຽນດ້ວຍ Rust ໂດຍບໍ່ຕ້ອງໃຊ້ Java
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://www.rustmc.dev/
+  github: https://github.com/a0571145/a05777MC
+  document: https://github.com/a0571145/a05777MC#readme
+  architectures:
+    - amd64
