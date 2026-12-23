@@ -1,0 +1,100 @@
+additionalProperties:
+  formFields:
+    - default: 25565
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Server Port (TCP)
+      labelZh: 游戏端口 (TCP)
+      label:
+        en: Server Port (TCP)
+        zh: 游戏端口 (TCP)
+        zh-hant: 遊戲連接埠 (TCP)
+        zh-Hant: 遊戲連接埠 (TCP)
+        ja: サーバーポート (TCP)
+        ko: 서버 포트 (TCP)
+        ru: Порт сервера (TCP)
+        ms: Port Pelayan (TCP)
+        pt-br: Porta do Servidor (TCP)
+        pt-BR: Porta do Servidor (TCP)
+        tr: Sunucu Portu (TCP)
+        es-es: Puerto del servidor (TCP)
+        es-ES: Puerto del servidor (TCP)
+        fa: پورت سرور (TCP)
+        lo: ພອດເຊີບເວີ (TCP)
+      required: true
+      rule: paramPort
+      type: number
+    - default: zh
+      edit: true
+      envKey: A05777MC_LANG
+      labelEn: Server Language
+      labelZh: 服务端语言
+      label:
+        en: Server Language
+        zh: 服务端语言
+        zh-hant: 伺服器語言
+        zh-Hant: 伺服器語言
+        ja: サーバー言語
+        ko: 서버 언어
+        ru: Язык сервера
+        ms: Bahasa Pelayan
+        pt-br: Idioma do Servidor
+        pt-BR: Idioma do Servidor
+        tr: Sunucu Dili
+        es-es: Idioma del servidor
+        es-ES: Idioma del servidor
+        fa: زبان سرور
+        lo: ພາສາເຊີບເວີ
+      required: true
+      type: select
+      values:
+        - label: 简体中文 (zh)
+          value: zh
+        - label: English (en)
+          value: en
+    - default: ./data
+      edit: true
+      envKey: DATA_PATH
+      labelEn: Data Directory
+      labelZh: 数据目录路径
+      label:
+        en: Data Directory
+        zh: 数据目录路径
+        zh-hant: 資料目錄路徑
+        zh-Hant: 資料目錄路徑
+        ja: データディレクトリ
+        ko: 데이터 디렉터리
+        ru: Каталог данных
+        ms: Direktori Data
+        pt-br: Diretório de Dados
+        pt-BR: Diretório de Dados
+        tr: Veri Dizini
+        es-es: Directorio de datos
+        es-ES: Directorio de datos
+        fa: مسیر پوشه داده‌ها
+        lo: ໂຟນເດີຂໍ້ມູນ
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: A05777MC_EXTRA_ARGS
+      labelEn: Extra Startup Arguments
+      labelZh: 额外启动参数（可选）
+      label:
+        en: Extra Startup Arguments
+        zh: 额外启动参数（可选）
+        zh-hant: 額外啟動參數（可選）
+        zh-Hant: 額外啟動參數（可選）
+        ja: 追加起動引数（任意）
+        ko: 추가 시작 인수(선택)
+        ru: Дополнительные аргументы запуска
+        ms: Argumen Permulaan Tambahan
+        pt-br: Argumentos Extras de Inicialização
+        pt-BR: Argumentos Extras de Inicialização
+        tr: Ek Başlatma Argümanları
+        es-es: Argumentos adicionales de inicio
+        es-ES: Argumentos adicionales de inicio
+        fa: آرگومان‌های اضافی راه‌اندازی
+        lo: ພາລາມິເຕີເລີ່ມຕົ້ນເພີ່ມເຕີມ
+      required: false
+      type: text
