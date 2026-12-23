@@ -1,6 +1,6 @@
 services:
   brave-kasm:
-    image: "kasmweb/brave:1.19.0-rolling-weekly@sha256:b4e05873623fe266c114596e01374996cf20d907356ada5c9ff1332955773a9b"
+    image: "kasmweb/brave:1.19.0-rolling-weekly@sha256:e42b29977491a8def0749eb3a41253cfac59bc8a8043b7a014cf01b022c784e2"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
