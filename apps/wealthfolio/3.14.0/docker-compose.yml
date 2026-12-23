@@ -1,6 +1,6 @@
 services:
   wealthfolio:
-    image: "wealthfolio/wealthfolio:3.14.0@sha256:71874b5f061ef7ce3f99fb6140e47e689ff9097aed2cce5054e3f3134ece02a4"
+    image: "wealthfolio/wealthfolio:3.14.1@sha256:083fc9542e855fa9f9ef67e3c67ab330bdea4ef8ff17e59f43ec722bff9c2530"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "0:0"
