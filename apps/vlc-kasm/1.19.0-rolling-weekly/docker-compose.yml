@@ -1,6 +1,6 @@
 services:
   vlc-kasm:
-    image: "kasmweb/vlc:1.19.0-rolling-weekly@sha256:c484a5ad50ba4e91d397727c498e9fba6ffab48b87eeb46ec40012144090aec9"
+    image: "kasmweb/vlc:1.19.0-rolling-weekly@sha256:42e9d0946d58f421f17a6202fee244ecc52b575171b373ea11017009117328b6"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
