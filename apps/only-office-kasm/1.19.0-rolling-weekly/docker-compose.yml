@@ -1,6 +1,6 @@
 services:
   only-office-kasm:
-    image: "kasmweb/only-office:1.19.0-rolling-weekly@sha256:f3bf7c68cae11a04b587efb3d4150b1c97fb8359a37f36ebf5522e934f80f371"
+    image: "kasmweb/only-office:1.19.0-rolling-weekly@sha256:ebea4c79f7ddc6f7ea09a8d133045ee9b8e45c8baedd31f5d9c3bf1c80217049"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
