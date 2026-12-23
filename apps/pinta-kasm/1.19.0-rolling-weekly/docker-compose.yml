@@ -1,6 +1,6 @@
 services:
   pinta-kasm:
-    image: "kasmweb/pinta:1.19.0-rolling-weekly@sha256:4e4f1bcd79bfd5289ae52af84cf6bad2aaf8094b43e592a7c35464f39a4a2d4d"
+    image: "kasmweb/pinta:1.19.0-rolling-weekly@sha256:a934b113e2a55fc2c3376a215115448fdf39d5e26b611999e8c1056894c1b00d"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
