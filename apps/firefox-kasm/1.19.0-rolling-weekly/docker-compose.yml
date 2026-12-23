@@ -1,6 +1,6 @@
 services:
   firefox-kasm:
-    image: "kasmweb/firefox:1.19.0-rolling-weekly@sha256:2951f9c8b0dab55c0cadeb70e07ec8b6c7e3bc74d2db58a3717e8fdae5660abd"
+    image: "kasmweb/firefox:1.19.0-rolling-weekly@sha256:e7555ce92bd9977738cec92a29d17a4e7b1fb92aa57b1acd7a19ad1f335c2f34"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
