@@ -1,6 +1,6 @@
 services:
   blender-kasm:
-    image: "kasmweb/blender:1.19.0-rolling-weekly@sha256:bf2387a44fc37a9ba4e8214877eedd9c5bc4b6d86f1c33263f37a68ce59dd609"
+    image: "kasmweb/blender:1.19.0-rolling-weekly@sha256:e68bbaf9728a9f19bd9ff3c12b5baf6a8d4cde79011a556e01a8ac6817403484"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
