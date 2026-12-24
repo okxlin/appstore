@@ -7,7 +7,7 @@
 - **Zero Java & Low Memory Footprint**: Native Rust binary with no JVM overhead, well-suited for budget 1C1G / 2C2G hosts.
 - **Native Cross-Version Play (`1.8.9–26.4.1+`)**: Built-in edge protocol translation lets Minecraft Java clients from 1.8.9 through 26.4.1+ join the same match without ViaVersion, automatically adapting modern clients to 1.8.9 combat feel.
 - **Ready Out of the Box**: Ships with a hub lobby, 18 original procedural BedWars maps (36 mode configs), full shop/upgrade/trap mechanics, offline auth, skin restore, and predictive anti-cheat v2.
-- **Bilingual & Persistent Data**: Switch between Simplified Chinese (`zh`) and English (`en`) via `A05777MC_LANG`; configs and worlds persist in `/data`.
+- **Bilingual & Persistent Data**: Switch between Simplified Chinese (`zh`) and English (`en`) via `A05777MC_LANG`. 1Panel mounts the app's `data/` directory at `/data` for persistent configuration and world data.
 
 ## Usage & Limitations
 

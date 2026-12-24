@@ -52,29 +52,6 @@ additionalProperties:
           value: zh
         - label: English (en)
           value: en
-    - default: ./data
-      edit: true
-      envKey: DATA_PATH
-      labelEn: Data Directory
-      labelZh: 数据目录路径
-      label:
-        en: Data Directory
-        zh: 数据目录路径
-        zh-hant: 資料目錄路徑
-        zh-Hant: 資料目錄路徑
-        ja: データディレクトリ
-        ko: 데이터 디렉터리
-        ru: Каталог данных
-        ms: Direktori Data
-        pt-br: Diretório de Dados
-        pt-BR: Diretório de Dados
-        tr: Veri Dizini
-        es-es: Directorio de datos
-        es-ES: Directorio de datos
-        fa: مسیر پوشه داده‌ها
-        lo: ໂຟນເດີຂໍ້ມູນ
-      required: true
-      type: text
     - default: ""
       edit: true
       envKey: A05777MC_EXTRA_ARGS

@@ -10,7 +10,7 @@ services:
     ports:
       - "${PANEL_APP_PORT_HTTP}:25565/tcp"
     volumes:
-      - "${DATA_PATH}:/data"
+      - ./data:/data
     environment:
       - A05777MC_LANG=${A05777MC_LANG}
       - A05777MC_BIND=0.0.0.0:25565
