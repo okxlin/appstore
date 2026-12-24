@@ -1,6 +1,6 @@
 services:
   nps:
-    image: yisier1/nps:v0.26.42
+    image: yisier1/nps:v0.26.43
     container_name: ${CONTAINER_NAME}
     restart: always
     volumes:
