@@ -1,0 +1,33 @@
+name: Nano Node
+tags:
+- Tool
+title: Nano (XNO) 全节点
+description: Nano (XNO) 全节点
+additionalProperties:
+  key: nano-node
+  name: Nano Node
+  tags:
+  - Tool
+  shortDescZh: Nano (XNO) 全节点
+  shortDescEn: Nano (XNO) full node with local RPC and WebSocket
+  description:
+    en: Official Nano (XNO) full node with local RPC and WebSocket
+    zh: 官方 Nano (XNO) 全节点，提供本地 RPC 和 WebSocket
+    zh-Hant: 官方 Nano (XNO) 全節點，提供本機 RPC 和 WebSocket
+    ja: ローカル RPC と WebSocket を備えた公式 Nano (XNO) フルノード
+    ko: 로컬 RPC와 WebSocket을 제공하는 공식 Nano (XNO) 풀 노드
+    ru: Официальный полный узел Nano (XNO) с локальными RPC и WebSocket
+    ms: Nod penuh rasmi Nano (XNO) dengan RPC dan WebSocket tempatan
+    pt-br: No completo oficial Nano (XNO) com RPC e WebSocket locais
+    tr: Yerel RPC ve WebSocket ile resmi Nano (XNO) tam düğümü
+    es-es: Nodo completo oficial de Nano (XNO) con RPC y WebSocket locales
+    fa: گره کامل رسمی Nano (XNO) با RPC و WebSocket محلی
+    lo: ໂນດເຕັມທາງການຂອງ Nano (XNO) ພ້ອມ RPC ແລະ WebSocket ພາຍໃນ
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  website: https://nano.org/
+  github: https://github.com/nanocurrency/nano-node
+  document: https://docs.nano.org/running-a-node/docker-management/
+  architectures:
+  - amd64

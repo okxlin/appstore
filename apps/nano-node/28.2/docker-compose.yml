@@ -1,0 +1,20 @@
+services:
+  nano-node:
+    image: "nanocurrency/nano:V28.2@sha256:ae5d9421f87c4620c2285479d95e5e79a2084878058934f7ed6a6b96b6add09e"
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    stop_grace_period: 1m
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_PEERING}:7075"
+      - "127.0.0.1:${PANEL_APP_PORT_RPC}:7076"
+      - "127.0.0.1:${PANEL_APP_PORT_WS}:7078"
+    volumes:
+      - "${APP_DATA_DIR}:/root"
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
