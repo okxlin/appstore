@@ -20,6 +20,7 @@
 
 1. 本应用包已内置独立 MySQL 26.10 容器并自动完成首次建表初始化，无需手动导入 SQL，也不与 1Panel 其他 MySQL 实例冲突。
 2. 从旧安装升级时，MySQL 26.10 会继续使用现有数据目录并执行升级。升级前请完整备份应用和数据库数据；MySQL 官方不支持从 26.10 直接降级至 9.7，回滚须恢复升级前备份。详见 [MySQL 26.10 升级前说明](https://dev.mysql.com/doc/refman/26.10/en/upgrade-before-you-begin.html)。
-3. 首次启动时 MySQL 初始化与 Spring Boot 启动大约需要 30–60 秒，请待容器健康状态就绪后再访问。
-4. 如国内服务器拉取 `ghcr.io` 镜像较慢，可在 1Panel 容器编排中将镜像前缀替换为国内镜像源（例如 `ghcr.nju.edu.cn/hermannmayer/xuri-classroom:2.12.8`）。
-5. 项目开源协议为 AGPL-3.0，完整文档见 [https://hermannmayer.github.io/xuri-classroom/](https://hermannmayer.github.io/xuri-classroom/)。
+3. `JWT_SECRET` 至少需要 32 字节（256 位）。旧安装若使用了较短密钥，启动前请在应用参数中设置新的足够长密钥；更换密钥会使已有登录会话失效。
+4. 首次启动时 MySQL 初始化与 Spring Boot 启动大约需要 30–60 秒，请待容器健康状态就绪后再访问。
+5. 如国内服务器拉取 `ghcr.io` 镜像较慢，可在 1Panel 容器编排中将镜像前缀替换为国内镜像源（例如 `ghcr.nju.edu.cn/hermannmayer/xuri-classroom:2.12.11`）。
+6. 项目开源协议为 AGPL-3.0，完整文档见 [https://hermannmayer.github.io/xuri-classroom/](https://hermannmayer.github.io/xuri-classroom/)。

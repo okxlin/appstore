@@ -58,7 +58,11 @@ additionalProperties:
         en: JWT Secret
         zh: JWT 签名密钥
         zh-hant: JWT 簽章密鑰
-      random: true
+      description:
+        en: "Must be at least 32 bytes (256 bits). Existing installs with a shorter value must replace it before starting; changing the secret invalidates current sessions."
+        zh: "至少 32 字节（256 位）。已有密钥不足时，启动前必须更换；更换后当前登录会话失效。"
+        zh-hant: "至少 32 位元組（256 位元）。現有安裝若使用較短的密鑰，啟動前必須更換；更換後目前的登入工作階段會失效。"
+      rule: paramComplexity
       required: true
       type: password
     - default: "-Xmx768m"
