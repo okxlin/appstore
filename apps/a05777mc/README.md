@@ -14,3 +14,28 @@
 - 安装完成后，请在云服务器安全组/防火墙中放行对应 TCP 端口（默认 `25565`），客户端使用任意 Java `1.8.9–26.4.1+` 版本直连 `<服务器 IP>:<端口>` 即可进入大厅游玩。
 - 首次启动会在数据目录生成全中文注释的 `server.toml`（默认离线模式 `online_mode = false` 方便局域网/好友开黑，公网部署如需正版验证可改为 `true` 并重启容器）。
 - **注意**：本服务端为 Rust 原生自研小游戏核心，**不是**传统 Java / Paper / Spigot 服务端，**不支持加载传统的 `.jar` 插件或 Mod**，也不适用于原版生存服。
+
+<details>
+<summary>默认图标许可 / Fallback icon license (MIT)</summary>
+
+Copyright (c) 2026 okxlin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+</details>
