@@ -29,7 +29,7 @@
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
 | HTTP_USER | 访问用户 | user | 是 |
-| HTTP_PWD | 访问密码 | Password | 是 |
+| HTTP_PWD | 访问密码 | 首次安装时随机生成 | 是 |
 | MEM_USE | 共享内存占用(1gb) | 512m | 是 |
 | FIREFOX_CLI | 启动 URL 或 CLI 参数 | https://www.linuxserver.io/ | 否 |
 | TITLE | 浏览器页面标题 | Firefox | 否 |

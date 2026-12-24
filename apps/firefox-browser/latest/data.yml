@@ -50,7 +50,7 @@ additionalProperties:
         pt-br: 'Usuário de acesso'
       required: true
       type: text
-    - default: Password
+    - default: ''
       edit: true
       envKey: HTTP_PWD
       labelEn: Access Password
@@ -64,7 +64,7 @@ additionalProperties:
         ru: 'Пароль доступа'
         ms: 'Kata laluan akses'
         pt-br: 'Senha de acesso'
-      random: false
+      random: true
       required: true
       rule: paramComplexity
       type: password
