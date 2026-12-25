@@ -8,7 +8,7 @@
 - **Player Display**: `http://<IP>:<PORT>/player` (password-free, auto-resumes last opened screen, PWA fullscreen & Wake Lock supported)
 - **Change Password**: `http://<IP>:<PORT>/admin/password`
 
-## Key Features
+## Features
 
 - **Zero External Database**: Single container (`amd64` / `arm64`) storing config atomically in `data/db.json` and local `uploads/`.
 - **Real-Time SSE Push**: Instant screen updates in milliseconds with 30s polling fallback and `localStorage` offline cache.

@@ -13,10 +13,11 @@ additionalProperties:
             es-es: Puerto
             fa: پورت
             ja: ポート
+            lo: ພອດ
             ms: Port
             pt-br: Porta
             ru: Порт
             ko: 포트
             zh-Hant: 埠
             zh: 端口
-            tr: Port
+            tr: Bağlantı noktası
