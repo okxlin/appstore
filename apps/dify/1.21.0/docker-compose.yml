@@ -218,7 +218,7 @@ services:
       - 1panel-network
 
   web:
-    image: "langgenius/dify-web:1.21.0"
+    image: "langgenius/dify-web:1.21.1"
     container_name: ${CONTAINER_NAME}-web
     labels:
       createdBy: "Apps"
@@ -266,7 +266,7 @@ services:
       - ssrf_proxy_network
 
   local_sandbox:
-    image: "langgenius/dify-agent-local-sandbox:1.21.0"
+    image: "langgenius/dify-agent-local-sandbox:1.21.1"
     command: ["shellctl", "serve", "--listen", "0.0.0.0:5004", "--require-auth-token"]
     container_name: ${CONTAINER_NAME}-local-sandbox
     labels:
@@ -301,7 +301,7 @@ services:
         condition: service_started
 
   agent_backend:
-    image: "langgenius/dify-agent-backend:1.21.0"
+    image: "langgenius/dify-agent-backend:1.21.1"
     container_name: ${CONTAINER_NAME}-agent-backend
     labels:
       createdBy: "Apps"
