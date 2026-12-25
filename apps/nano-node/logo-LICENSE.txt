@@ -1,0 +1,11 @@
+Nano icon
+
+Source: https://github.com/nanocurrency/nano-node/blob/6b6128735b4e736116af0afe4cf3bb2bef0058b7/icon.png
+Source commit: 6b6128735b4e736116af0afe4cf3bb2bef0058b7
+Source SHA-256: d94234b36bc74f876fb8188a092115dc86b5e421609204995e58082383428f03
+License: BSD-3-Clause
+License text: https://github.com/nanocurrency/nano-node/blob/6b6128735b4e736116af0afe4cf3bb2bef0058b7/LICENSE
+
+Resized to 180x180 for this package. Nano and its icon are trademarks of their
+respective owners. This package is not sponsored, endorsed by, or affiliated
+with the Nano Foundation.

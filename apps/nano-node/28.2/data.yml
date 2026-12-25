@@ -1,0 +1,85 @@
+additionalProperties:
+  formFields:
+  - default: 7075
+    edit: true
+    envKey: PANEL_APP_PORT_PEERING
+    labelEn: Peering Port
+    labelZh: 节点通信端口
+    label:
+      en: Peering Port
+      zh: 节点通信端口
+      zh-Hant: 節點通訊連接埠
+      ja: ピアリングポート
+      ko: 피어링 포트
+      ru: Порт пиринга
+      ms: Port Peering
+      pt-br: Porta de Peering
+      tr: Eş Bağlantı Portu
+      es-es: Puerto de peering
+      fa: درگاه ارتباط همتا
+      lo: ພອດເຊື່ອມຕໍ່ໂນດ
+    required: true
+    rule: paramPort
+    type: number
+  - default: 7076
+    edit: true
+    envKey: PANEL_APP_PORT_RPC
+    labelEn: Local RPC Port
+    labelZh: 本地 RPC 端口
+    label:
+      en: Local RPC Port
+      zh: 本地 RPC 端口
+      zh-Hant: 本機 RPC 連接埠
+      ja: ローカル RPC ポート
+      ko: 로컬 RPC 포트
+      ru: Локальный порт RPC
+      ms: Port RPC Tempatan
+      pt-br: Porta RPC Local
+      tr: Yerel RPC Portu
+      es-es: Puerto RPC local
+      fa: درگاه RPC محلی
+      lo: ພອດ RPC ພາຍໃນ
+    required: true
+    rule: paramPort
+    type: number
+  - default: 7078
+    edit: true
+    envKey: PANEL_APP_PORT_WS
+    labelEn: Local WebSocket Port
+    labelZh: 本地 WebSocket 端口
+    label:
+      en: Local WebSocket Port
+      zh: 本地 WebSocket 端口
+      zh-Hant: 本機 WebSocket 連接埠
+      ja: ローカル WebSocket ポート
+      ko: 로컬 WebSocket 포트
+      ru: Локальный порт WebSocket
+      ms: Port WebSocket Tempatan
+      pt-br: Porta WebSocket Local
+      tr: Yerel WebSocket Portu
+      es-es: Puerto WebSocket local
+      fa: درگاه WebSocket محلی
+      lo: ພອດ WebSocket ພາຍໃນ
+    required: true
+    rule: paramPort
+    type: number
+  - default: ./data
+    edit: true
+    envKey: APP_DATA_DIR
+    labelEn: Data Directory
+    labelZh: 数据目录
+    label:
+      en: Data Directory
+      zh: 数据目录
+      zh-Hant: 資料目錄
+      ja: データディレクトリ
+      ko: 데이터 디렉터리
+      ru: Каталог данных
+      ms: Direktori Data
+      pt-br: Diretorio de Dados
+      tr: Veri Dizini
+      es-es: Directorio de datos
+      fa: شاخه داده‌ها
+      lo: ໄດເຣັກທໍຣີຂໍ້ມູນ
+    required: true
+    type: text
