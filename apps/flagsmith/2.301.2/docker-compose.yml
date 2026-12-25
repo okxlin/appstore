@@ -1,6 +1,6 @@
 services:
   flagsmith-migrate:
-    image: "flagsmith/flagsmith:2.301.0@sha256:fd2cc65acbd1ed9a35fb727550e79d05fa522008a74e9aaa1c4d3318a5522169"
+    image: "flagsmith/flagsmith:2.301.2@sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660"
     container_name: ${CONTAINER_NAME}-migrate
     restart: unless-stopped
     entrypoint: ["/bin/sh", "-c"]
@@ -34,7 +34,7 @@ services:
       createdBy: "Apps"
 
   flagsmith:
-    image: "flagsmith/flagsmith:2.301.0@sha256:fd2cc65acbd1ed9a35fb727550e79d05fa522008a74e9aaa1c4d3318a5522169"
+    image: "flagsmith/flagsmith:2.301.2@sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     command: ["serve"]
@@ -71,7 +71,7 @@ services:
       createdBy: "Apps"
 
   flagsmith-task-processor:
-    image: "flagsmith/flagsmith:2.301.0@sha256:fd2cc65acbd1ed9a35fb727550e79d05fa522008a74e9aaa1c4d3318a5522169"
+    image: "flagsmith/flagsmith:2.301.2@sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660"
     container_name: ${CONTAINER_NAME}-task-processor
     restart: unless-stopped
     command: ["run-task-processor"]
