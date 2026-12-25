@@ -1,0 +1,19 @@
+services:
+  screencast:
+    image: ghcr.io/hopekayo/screencast:1.1.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:3700"
+    volumes:
+      - ./data/data:/app/data
+      - ./data/uploads:/app/uploads
+    environment:
+      - PORT=3700
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true

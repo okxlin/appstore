@@ -1,0 +1,35 @@
+name: ScreenCast
+tags:
+    - 实用工具
+title: 轻量级、零数据库的开源远程大屏与数字标牌播控系统
+description: 轻量级、零数据库的开源远程大屏与数字标牌播控系统，支持 SSE 实时推送、多屏批量编排、临时插播与 PWA 全屏展示
+additionalProperties:
+    key: screencast
+    name: ScreenCast
+    tags:
+        - Tool
+    shortDescZh: 轻量级、零数据库的开源远程大屏与数字标牌播控系统
+    shortDescEn: Lightweight, zero-DB remote digital signage & screen broadcast system
+    description:
+        en: Lightweight, zero-DB remote digital signage & screen broadcast system with real-time SSE push, batch playlists, temporary overrides, and PWA fullscreen support.
+        es-es: Sistema ligero de señalización digital remota sin base de datos con envío en tiempo real SSE, listas por lotes y modo pantalla completa PWA.
+        fa: سیستم سبک و بدون پایگاه داده برای مدیریت و پخش از راه دور نمایشگرها با ارسال لحظه‌ای SSE و حالت تمام‌صفحه PWA.
+        ja: データベース不要の軽量リモートデジタルサイネージ＆画面配信システム。SSE リアルタイム配信・一括プレイリスト・PWA フルスクリーンに対応。
+        ms: Sistem papan tanda digital jarak jauh yang ringan tanpa pangkalan data dengan tolak masa nyata SSE dan mod skrin penuh PWA.
+        pt-br: Sistema leve de sinalização digital remota sem banco de dados, com envio em tempo real via SSE, listas em lote e modo tela cheia PWA.
+        ru: Лёгкая система удалённого цифрового вещания без внешней БД с мгновенной доставкой по SSE, пакетными плейлистами и полноэкранным режимом PWA.
+        ko: 데이터베이스가 필요 없는 경량 원격 디지털 사이니지 및 화면 송출 시스템(SSE 실시간 푸시, 일괄 재생목록, PWA 전체화면 지원).
+        zh-Hant: 輕量級、零資料庫的開源遠端大屏與數位看板播控系統，支援 SSE 即時推播、多屏批次編排、臨時插播與 PWA 全螢幕展示。
+        zh: 轻量级、零数据库的开源远程大屏与数字标牌播控系统，支持 SSE 实时推送、多屏批量编排、临时插播与 PWA 全屏展示。
+        tr: Harici veritabanı gerektirmeyen, SSE anlık gönderim, toplu oynatma listesi ve PWA tam ekran destekli hafif dijital tabela sistemi.
+    type: website
+    crossVersionUpdate: true
+    limit: 0
+    recommend: 0
+    batchInstallSupport: true
+    website: https://github.com/hopekayo/ScreenCast
+    github: https://github.com/hopekayo/ScreenCast
+    document: https://github.com/hopekayo/ScreenCast#readme
+    architectures:
+      - amd64
+      - arm64
