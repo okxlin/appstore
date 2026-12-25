@@ -44,7 +44,7 @@ services:
     restart: always
 
   api:
-    image: "langgenius/dify-api:1.21.0"
+    image: "langgenius/dify-api:1.21.1"
     container_name: ${CONTAINER_NAME}-api
     labels:
       createdBy: "Apps"
@@ -102,7 +102,7 @@ services:
       - 1panel-network
 
   api_websocket:
-    image: "langgenius/dify-api:1.21.0"
+    image: "langgenius/dify-api:1.21.1"
     container_name: ${CONTAINER_NAME}-websocket
     labels:
       createdBy: "Apps"
@@ -133,7 +133,7 @@ services:
       - 1panel-network
 
   worker:
-    image: "langgenius/dify-api:1.21.0"
+    image: "langgenius/dify-api:1.21.1"
     container_name: ${CONTAINER_NAME}-worker
     labels:
       createdBy: "Apps"
@@ -187,7 +187,7 @@ services:
       - 1panel-network
 
   worker_beat:
-    image: "langgenius/dify-api:1.21.0"
+    image: "langgenius/dify-api:1.21.1"
     container_name: ${CONTAINER_NAME}-worker-beat
     labels:
       createdBy: "Apps"
