@@ -1,6 +1,6 @@
 services:
   deepseek-harness-workstation:
-    image: "ghcr.io/okxlin/deepseek-harness:0.3.0-rc.5-workstation"
+    image: "ghcr.io/okxlin/deepseek-harness:0.4.0-alpha.1-workstation"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     labels:
