@@ -1,0 +1,25 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  meta-gateway:
+    container_name: ${CONTAINER_NAME}
+    environment:
+    - HTTP_ADDR=:4100
+    - DATA_DIR=/data
+    - BACKUP_DIR=/data/backups
+    - ADMIN_TOKEN=${ADMIN_TOKEN}
+    - MASTER_KEY=${MASTER_KEY}
+    - METRICS_TOKEN=${METRICS_TOKEN}
+    - SELFUPDATE_TRACK_TAG=4.8.4
+    image: "zichuanlan/meta-gateway:4.8.4@sha256:905795a1d78ff092b26fd3f77a79b204468e9aff16628b7987556a0e928245f5"
+    init: true
+    labels:
+      createdBy: Apps
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:4100
+    restart: unless-stopped
+    volumes:
+    - ./data:/data

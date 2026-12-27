@@ -1,0 +1,33 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  reader-pro:
+    container_name: ${CONTAINER_NAME}
+    environment:
+    - LOG_LEVEL=info
+    healthcheck:
+      interval: 30s
+      retries: 3
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:5888/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      timeout: 5s
+    image: "hectorqin/reader-pro:latest@sha256:d5d94cc8f62b7cab354288406077ae286884483f1b3a4616ffa0aa3bd5daa3d3"
+    labels:
+      createdBy: Apps
+    logging:
+      driver: json-file
+      options:
+        max-file: '3'
+        max-size: 10m
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:5888
+    restart: unless-stopped
+    volumes:
+    - ${BOOKS_PATH}:/books:ro
+    - ./data:/data

@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: Self-hosted book and media library
+    es-ES: Biblioteca de libros y medios autoalojada
+    es-es: Biblioteca de libros y medios autoalojada
+    fa: کتابخانه خودمیزبان کتاب و رسانه
+    ja: セルフホスト型書籍・メディアライブラリ
+    ko: 자체 호스팅 도서 및 미디어 라이브러리
+    lo: ຫໍສະໝຸດປຶ້ມແລະສື່ໃນເຊີບເວີສ່ວນຕົວ
+    ms: Pustaka buku dan media kendiri
+    pt-BR: Biblioteca de livros e mídia auto-hospedada
+    pt-br: Biblioteca de livros e mídia auto-hospedada
+    ru: Собственная библиотека книг и медиа
+    tr: Kendi sunucunuzda kitap ve medya kitaplığı
+    zh: 自托管图书与媒体库
+    zh-Hant: 自架圖書與媒體庫
+    zh-hant: 自架圖書與媒體庫
+  document: https://github.com/hectorqin/reader/blob/152bb768539599694f18cc21073e9de8aa615146/docker-compose.yml
+  github: https://github.com/hectorqin/reader
+  key: reader-pro
+  limit: 0
+  name: Reader Pro
+  shortDescEn: Self-hosted book and media library
+  shortDescZh: 自托管图书与媒体库
+  tags:
+  - Media
+  type: tool
+  website: https://github.com/hectorqin/reader
+description: 自托管图书与媒体库
+name: reader-pro
+tags:
+- Media
+title: Reader Pro

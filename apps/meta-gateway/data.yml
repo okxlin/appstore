@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: Unified AI API gateway
+    es-ES: Pasarela unificada de API de IA
+    es-es: Pasarela unificada de API de IA
+    fa: درگاه یکپارچه API هوش مصنوعی
+    ja: 統合 AI API ゲートウェイ
+    ko: 통합 AI API 게이트웨이
+    lo: ປະຕູ API AI ແບບລວມ
+    ms: Gerbang API AI bersepadu
+    pt-BR: Gateway unificado de APIs de IA
+    pt-br: Gateway unificado de APIs de IA
+    ru: Единый шлюз API ИИ
+    tr: Birleşik yapay zekâ API ağ geçidi
+    zh: 统一 AI API 网关
+    zh-Hant: 統一 AI API 閘道
+    zh-hant: 統一 AI API 閘道
+  document: https://github.com/ZiChuanLan/meta-gateway/blob/31f5ddf5657af65a1f7ae599923238e315be6e9f/docs/guide/quickstart-docker.md
+  github: https://github.com/ZiChuanLan/meta-gateway
+  key: meta-gateway
+  limit: 0
+  name: Meta Gateway
+  shortDescEn: Unified AI API gateway
+  shortDescZh: 统一 AI API 网关
+  tags:
+  - AI
+  type: tool
+  website: https://github.com/ZiChuanLan/meta-gateway
+description: 统一 AI API 网关
+name: meta-gateway
+tags:
+- AI
+title: Meta Gateway

@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: Bilibili video synchronization
+    es-ES: Sincronización de vídeos de Bilibili
+    es-es: Sincronización de vídeos de Bilibili
+    fa: همگام‌سازی ویدیوهای بیلی‌بیلی
+    ja: Bilibili 動画同期ツール
+    ko: Bilibili 동영상 동기화 도구
+    lo: ເຄື່ອງມືຊິງວິດີໂອ Bilibili
+    ms: Penyegerakan video Bilibili
+    pt-BR: Sincronização de vídeos do Bilibili
+    pt-br: Sincronização de vídeos do Bilibili
+    ru: Синхронизация видео Bilibili
+    tr: Bilibili video eşitleme aracı
+    zh: 哔哩哔哩视频同步工具
+    zh-Hant: 嗶哩嗶哩影片同步工具
+    zh-hant: 嗶哩嗶哩影片同步工具
+  document: https://github.com/amtoaer/bili-sync/blob/c7540b725bdf87d0a728068c1d491c2710f2d9d8/docs/quick-start.md
+  github: https://github.com/amtoaer/bili-sync
+  key: bili-sync-rs
+  limit: 0
+  name: bili-sync
+  shortDescEn: Bilibili video synchronization
+  shortDescZh: 哔哩哔哩视频同步工具
+  tags:
+  - Media
+  type: tool
+  website: https://github.com/amtoaer/bili-sync
+description: 哔哩哔哩视频同步工具
+name: bili-sync-rs
+tags:
+- Media
+title: bili-sync
