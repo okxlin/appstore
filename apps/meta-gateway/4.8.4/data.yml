@@ -1,0 +1,97 @@
+additionalProperties:
+  formFields:
+  - default: ''
+    edit: false
+    envKey: ADMIN_TOKEN
+    label:
+      en: Login password
+      es-ES: Contraseña de acceso
+      es-es: Contraseña de acceso
+      fa: گذرواژه ورود
+      ja: ログインパスワード
+      ko: 로그인 비밀번호
+      lo: ລະຫັດຜ່ານເຂົ້າລະບົບ
+      ms: Kata laluan log masuk
+      pt-BR: Senha de acesso
+      pt-br: Senha de acesso
+      ru: Пароль входа
+      tr: Giriş parolası
+      zh: 登录密码
+      zh-Hant: 登入密碼
+      zh-hant: 登入密碼
+    labelEn: Login password
+    labelZh: 登录密码
+    random: true
+    required: true
+    type: password
+  - default: ''
+    edit: false
+    envKey: MASTER_KEY
+    label:
+      en: Encryption master key
+      es-ES: Clave maestra de cifrado
+      es-es: Clave maestra de cifrado
+      fa: کلید اصلی رمزگذاری
+      ja: 暗号化マスターキー
+      ko: 암호화 마스터 키
+      lo: ກະແຈຫຼັກການເຂົ້າລະຫັດ
+      ms: Kunci induk penyulitan
+      pt-BR: Chave mestra de criptografia
+      pt-br: Chave mestra de criptografia
+      ru: Главный ключ шифрования
+      tr: Şifreleme ana anahtarı
+      zh: 加密主密钥
+      zh-Hant: 加密主金鑰
+      zh-hant: 加密主金鑰
+    labelEn: Encryption master key
+    labelZh: 加密主密钥
+    required: true
+    type: password
+  - default: ''
+    edit: false
+    envKey: METRICS_TOKEN
+    label:
+      en: Metrics access token
+      es-ES: Token de acceso a métricas
+      es-es: Token de acceso a métricas
+      fa: توکن دسترسی به معیارها
+      ja: メトリクスアクセストークン
+      ko: 메트릭 접근 토큰
+      lo: ໂທເຄັນເຂົ້າເຖິງຕົວຊີ້ວັດ
+      ms: Token akses metrik
+      pt-BR: Token de acesso às métricas
+      pt-br: Token de acesso às métricas
+      ru: Токен доступа к метрикам
+      tr: Metrik erişim belirteci
+      zh: 指标访问令牌
+      zh-Hant: 指標存取權杖
+      zh-hant: 指標存取權杖
+    labelEn: Metrics access token
+    labelZh: 指标访问令牌
+    random: true
+    required: true
+    type: password
+  - default: 4100
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    label:
+      en: HTTP port
+      es-ES: Puerto HTTP
+      es-es: Puerto HTTP
+      fa: درگاه HTTP
+      ja: HTTP ポート
+      ko: HTTP 포트
+      lo: ພອດ HTTP
+      ms: Port HTTP
+      pt-BR: Porta HTTP
+      pt-br: Porta HTTP
+      ru: Порт HTTP
+      tr: HTTP bağlantı noktası
+      zh: HTTP 端口
+      zh-Hant: HTTP 連接埠
+      zh-hant: HTTP 連接埠
+    labelEn: HTTP port
+    labelZh: HTTP 端口
+    required: true
+    rule: paramPort
+    type: number
