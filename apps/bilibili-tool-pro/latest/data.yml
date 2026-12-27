@@ -1,0 +1,49 @@
+additionalProperties:
+  formFields:
+  - default: 0 0 15 * * ?
+    edit: true
+    envKey: DAILY_TASK_CRON
+    label:
+      en: Daily task schedule
+      es-ES: Programación de tareas diarias
+      es-es: Programación de tareas diarias
+      fa: زمان‌بندی کار روزانه
+      ja: 毎日のタスクスケジュール
+      ko: 일일 작업 일정
+      lo: ຕາຕະລາງວຽກປະຈຳວັນ
+      ms: Jadual tugas harian
+      pt-BR: Agenda de tarefas diárias
+      pt-br: Agenda de tarefas diárias
+      ru: Расписание ежедневных задач
+      tr: Günlük görev zamanlaması
+      zh: 每日任务计划
+      zh-Hant: 每日工作排程
+      zh-hant: 每日工作排程
+    labelEn: Daily task schedule
+    labelZh: 每日任务计划
+    required: true
+    type: text
+  - default: 22330
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    label:
+      en: HTTP port
+      es-ES: Puerto HTTP
+      es-es: Puerto HTTP
+      fa: درگاه HTTP
+      ja: HTTP ポート
+      ko: HTTP 포트
+      lo: ພອດ HTTP
+      ms: Port HTTP
+      pt-BR: Porta HTTP
+      pt-br: Porta HTTP
+      ru: Порт HTTP
+      tr: HTTP bağlantı noktası
+      zh: HTTP 端口
+      zh-Hant: HTTP 連接埠
+      zh-hant: HTTP 連接埠
+    labelEn: HTTP port
+    labelZh: HTTP 端口
+    required: true
+    rule: paramPort
+    type: number

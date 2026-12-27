@@ -1,0 +1,21 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  bilibili-tool-pro:
+    container_name: ${CONTAINER_NAME}
+    environment:
+    - TZ=Asia/Shanghai
+    - DailyTaskConfig__Cron=${DAILY_TASK_CRON}
+    image: "zai7lou/bili_tool_web:latest@sha256:c66b550ceaca6723b5c51a03c42eeeb848b24375275d34a18c23e451a1cd208b"
+    labels:
+      createdBy: Apps
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:8080
+    restart: unless-stopped
+    tty: true
+    volumes:
+    - ./Logs:/app/Logs
+    - ./config:/app/config

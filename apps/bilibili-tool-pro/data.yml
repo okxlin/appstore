@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: Bilibili task automation
+    es-ES: Automatización de tareas de Bilibili
+    es-es: Automatización de tareas de Bilibili
+    fa: خودکارسازی کارهای بیلی‌بیلی
+    ja: Bilibili タスク自動化
+    ko: Bilibili 작업 자동화
+    lo: ວຽກອັດຕະໂນມັດ Bilibili
+    ms: Automasi tugas Bilibili
+    pt-BR: Automação de tarefas do Bilibili
+    pt-br: Automação de tarefas do Bilibili
+    ru: Автоматизация задач Bilibili
+    tr: Bilibili görev otomasyonu
+    zh: 哔哩哔哩自动化任务
+    zh-Hant: 嗶哩嗶哩自動化工作
+    zh-hant: 嗶哩嗶哩自動化工作
+  document: https://github.com/RayWangQvQ/BiliBiliToolPro/blob/610243ae8658d5c6bf28b80ec052091a01120bec/platforms/docker/sample/docker-compose.yml
+  github: https://github.com/RayWangQvQ/BiliBiliToolPro
+  key: bilibili-tool-pro
+  limit: 0
+  name: BiliBiliToolPro
+  shortDescEn: Bilibili task automation
+  shortDescZh: 哔哩哔哩自动化任务
+  tags:
+  - Tool
+  type: tool
+  website: https://github.com/RayWangQvQ/BiliBiliToolPro
+description: 哔哩哔哩自动化任务
+name: bilibili-tool-pro
+tags:
+- Tool
+title: BiliBiliToolPro
