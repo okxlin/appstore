@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: AI character chat interface
+    es-ES: Interfaz de chat con personajes de IA
+    es-es: Interfaz de chat con personajes de IA
+    fa: رابط گفتگو با شخصیت‌های هوش مصنوعی
+    ja: AI キャラクターチャット
+    ko: AI 캐릭터 채팅 인터페이스
+    lo: ສ່ວນຕິດຕໍ່ສົນທະນາກັບຕົວລະຄອນ AI
+    ms: Antara muka sembang watak AI
+    pt-BR: Interface de conversa com personagens de IA
+    pt-br: Interface de conversa com personagens de IA
+    ru: Интерфейс общения с персонажами ИИ
+    tr: Yapay zekâ karakter sohbet arayüzü
+    zh: AI 角色聊天界面
+    zh-Hant: AI 角色聊天介面
+    zh-hant: AI 角色聊天介面
+  document: https://github.com/SillyTavern/SillyTavern/blob/591f1ebe607ef8939317be695b4c6235b98ae4fc/docker/docker-compose.yml
+  github: https://github.com/SillyTavern/SillyTavern
+  key: sillytavern
+  limit: 0
+  name: SillyTavern
+  shortDescEn: AI character chat interface
+  shortDescZh: AI 角色聊天界面
+  tags:
+  - AI
+  type: tool
+  website: https://github.com/SillyTavern/SillyTavern
+description: AI 角色聊天界面
+name: sillytavern
+tags:
+- AI
+title: SillyTavern

@@ -1,0 +1,37 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  sillytavern:
+    container_name: ${CONTAINER_NAME}
+    environment:
+    - NODE_ENV=production
+    - FORCE_COLOR=1
+    - SILLYTAVERN_HEARTBEATINTERVAL=30
+    - SILLYTAVERN_WHITELISTMODE=false
+    - SILLYTAVERN_BASICAUTHMODE=true
+    - SILLYTAVERN_BASICAUTHUSER_USERNAME=${BASIC_AUTH_USERNAME}
+    - SILLYTAVERN_BASICAUTHUSER_PASSWORD=${BASIC_AUTH_PASSWORD}
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_period: 20s
+      test:
+      - CMD
+      - node
+      - src/healthcheck.js
+      timeout: 10s
+    hostname: sillytavern
+    image: "ghcr.io/sillytavern/sillytavern:latest@sha256:fc2541b2407b435ba8d6cdb0a547fe99872ccd7a0adb3d66a5f2a6fc75dd6bfb"
+    labels:
+      createdBy: Apps
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:8000
+    restart: unless-stopped
+    volumes:
+    - ./config:/home/node/app/config
+    - ./data:/home/node/app/data
+    - ./plugins:/home/node/app/plugins
+    - ./extensions:/home/node/app/public/scripts/extensions/third-party
