@@ -1,0 +1,21 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  outlook-mail-reader:
+    container_name: ${CONTAINER_NAME}
+    environment:
+    - LOGIN_PASSWORD=${LOGIN_PASSWORD}
+    - SECRET_KEY=${SECRET_KEY}
+    - FLASK_ENV=production
+    - DOCKER_UPDATE_ENABLED=false
+    image: "ghcr.io/assast/outlookemail:latest@sha256:e42e5f6f750349050da93d55b1ca19a513d1106c783eabdcb31cb82419bffb69"
+    labels:
+      createdBy: Apps
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:5000
+    restart: unless-stopped
+    volumes:
+    - ./data:/app/data
