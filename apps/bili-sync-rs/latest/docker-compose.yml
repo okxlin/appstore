@@ -1,0 +1,22 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  bili-sync-rs:
+    container_name: ${CONTAINER_NAME}
+    hostname: bili-sync-rs
+    image: "amtoaer/bili-sync-rs:latest@sha256:5e67e4f1752b3ce3c65e6023caa93bbe41c81a6c0b6196100b02d67f36f67353"
+    labels:
+      createdBy: Apps
+    logging:
+      driver: local
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:12345
+    restart: unless-stopped
+    tty: true
+    volumes:
+    - ./data:/app/.config/bili-sync
+    - ${MEDIA_PATH}:/media
+    - ${PEOPLE_PATH:-./data/upper_face}:/app/.config/bili-sync/upper_face
