@@ -9,7 +9,7 @@ services:
     - CONFIG=/config
     - TZ=Asia/Shanghai
     - JAVA_OPTS=-Xms64m -Xmx512m -Xss256k -XX:+UseG1GC
-    image: "wushuo894/ani-rss:latest@sha256:47ad52e6c7802492741112fd9754ab098e470a8e700fce5da80b01f2d7a09955"
+    image: "wushuo894/ani-rss:latest@sha256:df3067e7126888cb759ed111da9961bd6d22498370cba95339e4e65e36e75292"
     labels:
       createdBy: Apps
     network_mode: host
