@@ -1,0 +1,26 @@
+additionalProperties:
+  formFields:
+  - default: 8080
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    label:
+      en: HTTP port
+      es-ES: Puerto HTTP
+      es-es: Puerto HTTP
+      fa: درگاه HTTP
+      ja: HTTP ポート
+      ko: HTTP 포트
+      lo: ພອດ HTTP
+      ms: Port HTTP
+      pt-BR: Porta HTTP
+      pt-br: Porta HTTP
+      ru: Порт HTTP
+      tr: HTTP bağlantı noktası
+      zh: HTTP 端口
+      zh-Hant: HTTP 連接埠
+      zh-hant: HTTP 連接埠
+    labelEn: HTTP port
+    labelZh: HTTP 端口
+    required: true
+    rule: paramPort
+    type: number

@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: AI image generation frontend
+    es-ES: Interfaz de generación de imágenes con IA
+    es-es: Interfaz de generación de imágenes con IA
+    fa: رابط تولید تصویر هوش مصنوعی
+    ja: AI 画像生成フロントエンド
+    ko: AI 이미지 생성 프런트엔드
+    lo: ສ່ວນຕິດຕໍ່ສ້າງຮູບພາບ AI
+    ms: Antara muka penjanaan imej AI
+    pt-BR: Interface de geração de imagens com IA
+    pt-br: Interface de geração de imagens com IA
+    ru: Веб-интерфейс генерации изображений ИИ
+    tr: Yapay zekâ görüntü oluşturma arayüzü
+    zh: AI 图像生成前端
+    zh-Hant: AI 圖像生成前端
+    zh-hant: AI 圖像生成前端
+  document: https://github.com/CookSleep/gpt_image_playground/blob/26c4193430188d2b01869b92f861aafc2d24fbb3/README.md
+  github: https://github.com/CookSleep/gpt_image_playground
+  key: gpt-image-playground
+  limit: 0
+  name: GPT Image Playground
+  shortDescEn: AI image generation frontend
+  shortDescZh: AI 图像生成前端
+  tags:
+  - AI
+  type: tool
+  website: https://github.com/CookSleep/gpt_image_playground
+description: AI 图像生成前端
+name: gpt-image-playground
+tags:
+- AI
+title: GPT Image Playground
