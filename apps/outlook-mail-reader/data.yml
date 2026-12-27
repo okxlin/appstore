@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: Mailbox management and email reader
+    es-ES: Gestión de buzones y lectura de correo
+    es-es: Gestión de buzones y lectura de correo
+    fa: مدیریت صندوق پستی و خواندن ایمیل
+    ja: メールボックス管理・メール閲覧ツール
+    ko: 메일함 관리 및 이메일 읽기 도구
+    lo: ເຄື່ອງມືຈັດການກ່ອງຈົດໝາຍແລະອ່ານອີເມວ
+    ms: Pengurusan peti mel dan pembaca e-mel
+    pt-BR: Gerenciamento de caixas e leitura de e-mails
+    pt-br: Gerenciamento de caixas e leitura de e-mails
+    ru: Управление почтовыми ящиками и чтение писем
+    tr: Posta kutusu yönetimi ve e-posta okuyucu
+    zh: 邮箱管理与邮件阅读工具
+    zh-Hant: 信箱管理與郵件閱讀工具
+    zh-hant: 信箱管理與郵件閱讀工具
+  document: https://github.com/assast/outlookEmail/blob/a1dddc722e8f7c967846984fa680b69f3e19e09e/docs/deployment.md
+  github: https://github.com/assast/outlookEmail
+  key: outlook-mail-reader
+  limit: 0
+  name: Outlook Mail Reader
+  shortDescEn: Mailbox management and email reader
+  shortDescZh: 邮箱管理与邮件阅读工具
+  tags:
+  - Email
+  type: tool
+  website: https://github.com/assast/outlookEmail
+description: 邮箱管理与邮件阅读工具
+name: outlook-mail-reader
+tags:
+- Email
+title: Outlook Mail Reader

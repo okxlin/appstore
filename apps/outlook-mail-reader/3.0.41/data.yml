@@ -1,0 +1,74 @@
+additionalProperties:
+  formFields:
+  - default: ''
+    edit: false
+    envKey: LOGIN_PASSWORD
+    label:
+      en: Login password
+      es-ES: Contraseña de acceso
+      es-es: Contraseña de acceso
+      fa: گذرواژه ورود
+      ja: ログインパスワード
+      ko: 로그인 비밀번호
+      lo: ລະຫັດຜ່ານເຂົ້າລະບົບ
+      ms: Kata laluan log masuk
+      pt-BR: Senha de acesso
+      pt-br: Senha de acesso
+      ru: Пароль входа
+      tr: Giriş parolası
+      zh: 登录密码
+      zh-Hant: 登入密碼
+      zh-hant: 登入密碼
+    labelEn: Login password
+    labelZh: 登录密码
+    random: true
+    required: true
+    type: password
+  - default: ''
+    edit: false
+    envKey: SECRET_KEY
+    label:
+      en: Persistent encryption key
+      es-ES: Clave de cifrado permanente
+      es-es: Clave de cifrado permanente
+      fa: کلید رمزگذاری پایدار
+      ja: 永続暗号化キー
+      ko: 영구 암호화 키
+      lo: ກະແຈເຂົ້າລະຫັດຖາວອນ
+      ms: Kunci penyulitan kekal
+      pt-BR: Chave de criptografia permanente
+      pt-br: Chave de criptografia permanente
+      ru: Постоянный ключ шифрования
+      tr: Kalıcı şifreleme anahtarı
+      zh: 持久加密密钥
+      zh-Hant: 持久加密金鑰
+      zh-hant: 持久加密金鑰
+    labelEn: Persistent encryption key
+    labelZh: 持久加密密钥
+    random: true
+    required: true
+    type: password
+  - default: 5000
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    label:
+      en: HTTP port
+      es-ES: Puerto HTTP
+      es-es: Puerto HTTP
+      fa: درگاه HTTP
+      ja: HTTP ポート
+      ko: HTTP 포트
+      lo: ພອດ HTTP
+      ms: Port HTTP
+      pt-BR: Porta HTTP
+      pt-br: Porta HTTP
+      ru: Порт HTTP
+      tr: HTTP bağlantı noktası
+      zh: HTTP 端口
+      zh-Hant: HTTP 連接埠
+      zh-hant: HTTP 連接埠
+    labelEn: HTTP port
+    labelZh: HTTP 端口
+    required: true
+    rule: paramPort
+    type: number
