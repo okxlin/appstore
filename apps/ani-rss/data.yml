@@ -1,0 +1,37 @@
+additionalProperties:
+  architectures:
+  - amd64
+  - arm64
+  crossVersionUpdate: false
+  description:
+    en: Anime RSS subscription automation
+    es-ES: Automatización de suscripciones RSS de anime
+    es-es: Automatización de suscripciones RSS de anime
+    fa: خودکارسازی اشتراک RSS انیمه
+    ja: アニメ RSS 購読の自動化
+    ko: 애니메이션 RSS 구독 자동화
+    lo: ການຕິດຕາມ RSS ອານິເມະອັດຕະໂນມັດ
+    ms: Automasi langganan RSS anime
+    pt-BR: Automação de assinaturas RSS de anime
+    pt-br: Automação de assinaturas RSS de anime
+    ru: Автоматизация RSS-подписок на аниме
+    tr: Anime RSS aboneliği otomasyonu
+    zh: 动漫 RSS 订阅与自动下载
+    zh-Hant: 動漫 RSS 訂閱與自動下載
+    zh-hant: 動漫 RSS 訂閱與自動下載
+  document: https://docs.wushuo.top/deploy/docker
+  github: https://github.com/wushuo894/ani-rss
+  key: ani-rss
+  limit: 0
+  name: ANI-RSS
+  shortDescEn: Anime RSS subscription automation
+  shortDescZh: 动漫 RSS 订阅与自动下载
+  tags:
+  - Media
+  type: tool
+  website: https://github.com/wushuo894/ani-rss
+description: 动漫 RSS 订阅与自动下载
+name: ani-rss
+tags:
+- Media
+title: ANI-RSS
