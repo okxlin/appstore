@@ -4,7 +4,7 @@ networks:
 services:
   gpt-image-playground:
     container_name: ${CONTAINER_NAME}
-    image: "ghcr.io/cooksleep/gpt_image_playground:0.10.8@sha256:197212de91e5c334741eee32ce502eecc33a47a825527440b75c9ef5672b2af9"
+    image: "ghcr.io/cooksleep/gpt_image_playground:0.10.9@sha256:600b13f658362d9ba5349355655b0ce5bd9d6a1af0b9fc17f96effccef784477"
     labels:
       createdBy: Apps
     networks:
