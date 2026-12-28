@@ -1,0 +1,165 @@
+additionalProperties:
+  formFields:
+  - default: 3000
+    envKey: PANEL_APP_PORT_HTTP
+    labelZh: HTTP 端口
+    labelEn: HTTP Port
+    label:
+      zh: HTTP 端口
+      zh-Hant: HTTP 連接埠
+      en: HTTP Port
+      es-es: Puerto HTTP
+      fa: پورت HTTP
+      ja: HTTP ポート
+      ko: HTTP 포트
+      ms: Port HTTP
+      pt-br: Porta HTTP
+      ru: HTTP Порт
+      tr: HTTP Portu
+      lo: ພອດ HTTP
+      zh-hant: HTTP 連接埠
+      pt-BR: Porta HTTP
+      es-ES: Puerto HTTP
+    required: true
+    type: number
+    edit: true
+    rule: paramPort
+  - default: ''
+    envKey: PANEL_DB_HOST
+    labelZh: 数据库
+    labelEn: Database
+    label:
+      en: Database
+      es-es: Base de datos
+      fa: پایگاه داده
+      ja: データベース
+      ko: 데이터베이스
+      ms: Pangkalan Data
+      pt-br: Banco de Dados
+      ru: База данных
+      tr: Veritabanı
+      zh: 数据库
+      zh-Hant: 資料庫
+      lo: ຖານຂໍ້ມູນ
+      zh-hant: 資料庫
+      pt-BR: Banco de Dados
+      es-ES: Base de datos
+    required: true
+    type: service
+    key: postgresql
+  - default: dory
+    envKey: PANEL_DB_USER
+    labelZh: 数据库用户名
+    labelEn: Database Username
+    label:
+      en: Database Username
+      es-es: Nombre de usuario de la base de datos
+      fa: نام کاربری پایگاه داده
+      ja: データベースユーザー名
+      ko: 데이터베이스 사용자 이름
+      ms: Nama Pengguna Pangkalan Data
+      pt-br: Nome de Usuário do Banco de Dados
+      ru: Имя пользователя базы данных
+      tr: Veritabanı Kullanıcı Adı
+      zh: 数据库用户名
+      zh-Hant: 資料庫使用者名稱
+      lo: ຊື່ຜູ້ໃຊ້ຖານຂໍ້ມູນ
+      zh-hant: 資料庫使用者名稱
+      pt-BR: Nome de Usuário do Banco de Dados
+      es-ES: Nombre de usuario de la base de datos
+    required: true
+    type: text
+    rule: paramCommon
+    random: true
+    edit: false
+  - default: dory
+    envKey: PANEL_DB_USER_PASSWORD
+    labelZh: 数据库密码
+    labelEn: Database Password
+    label:
+      en: Database Password
+      es-es: Contraseña de la base de datos
+      fa: رمز عبور پایگاه داده
+      ja: データベースパスワード
+      ko: 데이터베이스 비밀번호
+      ms: Kata Laluan Pangkalan Data
+      pt-br: Senha do Banco de Dados
+      ru: Пароль базы данных
+      tr: Veritabanı Parolası
+      zh: 数据库密码
+      zh-Hant: 資料庫密碼
+      lo: ລະຫັດຜ່ານຖານຂໍ້ມູນ
+      zh-hant: 資料庫密碼
+      pt-BR: Senha do Banco de Dados
+      es-ES: Contraseña de la base de datos
+    required: true
+    type: password
+    rule: paramComplexity
+    random: true
+    edit: false
+  - default: dory
+    envKey: PANEL_DB_NAME
+    labelZh: 数据库名
+    labelEn: Database Name
+    label:
+      en: Database Name
+      es-es: Nombre de la base de datos
+      fa: نام پایگاه داده
+      ja: データベース名
+      ko: 데이터베이스 이름
+      ms: Nama Pangkalan Data
+      pt-br: Nome do Banco de Dados
+      ru: Имя базы данных
+      tr: Veritabanı Adı
+      zh: 数据库名
+      zh-Hant: 資料庫名稱
+      lo: ຊື່ຖານຂໍ້ມູນ
+      zh-hant: 資料庫名稱
+      pt-BR: Nome do Banco de Dados
+      es-ES: Nombre de la base de datos
+    required: true
+    type: text
+    rule: paramCommon
+    random: true
+    edit: false
+  - default: ''
+    envKey: DORY_URL
+    type: text
+    required: true
+    edit: true
+    labelZh: 对外访问地址
+    labelEn: Public URL
+    label:
+      zh: 对外访问地址
+      zh-Hant: 對外存取位址
+      en: Public URL
+      es-es: URL pública
+      ja: 公開 URL
+      ko: 공개 URL
+      ms: URL Awam
+      pt-br: URL Pública
+      ru: Публичный URL
+      tr: Genel URL
+      fa: نشانی عمومی
+      lo: ທີ່ຢູ່ URL ສາທາລະນະ
+      zh-hant: 對外存取位址
+      pt-BR: URL Pública
+      es-ES: URL pública
+    description:
+      zh: 填写浏览器访问地址，包含协议和非默认端口，例如 https://dory.example.com。更换域名或端口时请同步更新。
+      zh-Hant: 輸入瀏覽器存取網址，包含通訊協定和非預設連接埠。變更網域或連接埠時請同步更新。
+      en: Enter the public origin with scheme and nonstandard port, e.g. https://dory.example.com. Update it when the domain or
+        port changes.
+      es-es: Incluye el protocolo y el puerto si no es el predeterminado. Actualiza la URL si cambia el dominio o el puerto.
+      ja: スキームと標準以外のポートを含めてください。ドメインやポートを変更したら更新してください。
+      ko: 프로토콜과 기본값이 아닌 포트를 포함하세요. 도메인 또는 포트가 변경되면 주소를 수정하세요.
+      ms: Sertakan protokol dan port bukan lalai. Kemas kini alamat jika domain atau port berubah.
+      pt-br: Inclua o protocolo e a porta não padrão. Atualize o endereço ao mudar de domínio ou porta.
+      ru: Укажите протокол и нестандартный порт. Обновите адрес при смене домена или порта.
+      tr: Protokolü ve standart dışı bağlantı noktasını ekleyin. Alan adı veya port değişirse adresi güncelleyin.
+      fa: پروتکل و درگاه غیراستاندارد را وارد کنید. در صورت تغییر دامنه یا درگاه، نشانی را به‌روز کنید.
+      lo: ລະບຸໂປຣໂຕຄອນ ແລະ ພອດທີ່ບໍ່ແມ່ນຄ່າເລີ່ມຕົ້ນ. ອັບເດດເມື່ອປ່ຽນໂດເມນ ຫຼື ພອດ.
+      zh-hant: 輸入瀏覽器存取網址，包含通訊協定和非預設連接埠。變更網域或連接埠時請同步更新。
+      pt-BR: Inclua o protocolo e a porta não padrão. Atualize o endereço ao mudar de domínio ou porta.
+      es-ES: Incluye el protocolo y el puerto si no es el predeterminado. Actualiza la URL si cambia el dominio o el puerto.
+    rule: paramExtUrl
