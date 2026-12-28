@@ -15,7 +15,7 @@ services:
       - -e
       - fetch('http://127.0.0.1:5888/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
       timeout: 5s
-    image: "hectorqin/reader-pro:latest@sha256:d5d94cc8f62b7cab354288406077ae286884483f1b3a4616ffa0aa3bd5daa3d3"
+    image: "hectorqin/reader-pro:latest@sha256:d1e0a7574be0a63f2fa1e9a1b6497c51e3755c376ff0f93ba624da14caff19c0"
     labels:
       createdBy: Apps
     logging:
