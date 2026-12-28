@@ -1,0 +1,14 @@
+networks:
+  1panel-network:
+    external: true
+services:
+  gpt-image-playground:
+    container_name: ${CONTAINER_NAME}
+    image: "ghcr.io/cooksleep/gpt_image_playground:0.10.9@sha256:600b13f658362d9ba5349355655b0ce5bd9d6a1af0b9fc17f96effccef784477"
+    labels:
+      createdBy: Apps
+    networks:
+    - 1panel-network
+    ports:
+    - ${PANEL_APP_PORT_HTTP}:80
+    restart: unless-stopped
