@@ -1,0 +1,38 @@
+name: Dory
+tags:
+- 开发工具
+title: SQL 客户端与数据分析工作空间
+description: SQL 客户端与数据分析工作空间
+additionalProperties:
+  key: dory
+  name: Dory
+  tags:
+  - DevTool
+  shortDescZh: SQL 客户端与数据分析工作空间
+  shortDescEn: SQL client and data analysis workspace
+  description:
+    en: SQL client and data analysis workspace
+    es-es: Cliente SQL y espacio de análisis de datos
+    ja: SQL クライアントとデータ分析ワークスペース
+    ms: Klien SQL dan ruang kerja analisis data
+    pt-br: Cliente SQL e espaço de análise de dados
+    ru: SQL-клиент и рабочее пространство для анализа данных
+    ko: SQL 클라이언트 및 데이터 분석 작업 공간
+    zh-Hant: SQL 用戶端與資料分析工作區
+    zh: SQL 客户端与数据分析工作空间
+    tr: SQL istemcisi ve veri analizi çalışma alanı
+    fa: کلاینت SQL و محیط تحلیل داده
+    lo: ເຄື່ອງມື SQL ແລະ ພື້ນທີ່ວິເຄາະຂໍ້ມູນ
+    zh-hant: SQL 用戶端與資料分析工作區
+    pt-BR: Cliente SQL e espaço de análise de dados
+    es-ES: Cliente SQL y espacio de análisis de datos
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+  - amd64
+  - arm64
+  website: https://getdory.dev
+  github: https://github.com/dorylab/dory
+  document: https://www.getdory.dev/docs/deploy/self-hosting
+  recommend: 0
