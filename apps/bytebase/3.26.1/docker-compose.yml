@@ -20,7 +20,7 @@ services:
       - "/var/opt/bytebase"
       - "--port"
       - "8080"
-    image: bytebase/bytebase:3.26.0
+    image: bytebase/bytebase:3.26.1
     labels:
       createdBy: "Apps"
 
