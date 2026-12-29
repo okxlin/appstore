@@ -1,0 +1,38 @@
+name: MijaScope
+tags:
+  - BI
+title: 轻量级开源数据看板，Metabase 的轻量替代
+description: 轻量级开源数据看板，Metabase 的轻量替代，支持 MySQL、MariaDB、PostgreSQL 和 SQLite
+additionalProperties:
+  key: mijascope
+  name: MijaScope
+  tags:
+    - BI
+  shortDescZh: 轻量级开源数据看板，Metabase 的轻量替代
+  shortDescEn: Light, open-source dashboards, an alternative to Metabase
+  description:
+    en: Light, open-source dashboards for MySQL, MariaDB, PostgreSQL and SQLite, an alternative to Metabase
+    zh: 轻量级开源数据看板，Metabase 的轻量替代，支持 MySQL、MariaDB、PostgreSQL 和 SQLite
+    zh-Hant: 輕量級開源資料儀表板，Metabase 的輕量替代，支援 MySQL、MariaDB、PostgreSQL 和 SQLite
+    zh-hant: 輕量級開源資料儀表板，Metabase 的輕量替代，支援 MySQL、MariaDB、PostgreSQL 和 SQLite
+    ja: MySQL、MariaDB、PostgreSQL、SQLite に対応した軽量なオープンソースのダッシュボード。Metabase の代替
+    ko: MySQL, MariaDB, PostgreSQL, SQLite를 지원하는 가벼운 오픈 소스 대시보드, Metabase의 대안
+    ru: Лёгкие дашборды с открытым кодом для MySQL, MariaDB, PostgreSQL и SQLite, альтернатива Metabase
+    ms: Papan pemuka sumber terbuka yang ringan untuk MySQL, MariaDB, PostgreSQL dan SQLite, alternatif kepada Metabase
+    pt-br: Painéis leves e de código aberto para MySQL, MariaDB, PostgreSQL e SQLite, uma alternativa ao Metabase
+    pt-BR: Painéis leves e de código aberto para MySQL, MariaDB, PostgreSQL e SQLite, uma alternativa ao Metabase
+    tr: MySQL, MariaDB, PostgreSQL ve SQLite için hafif, açık kaynaklı panolar, Metabase'e bir alternatif
+    es-es: Paneles ligeros y de código abierto para MySQL, MariaDB, PostgreSQL y SQLite, una alternativa a Metabase
+    es-ES: Paneles ligeros y de código abierto para MySQL, MariaDB, PostgreSQL y SQLite, una alternativa a Metabase
+    fa: داشبوردهای سبک و متن‌باز برای MySQL، MariaDB، PostgreSQL و SQLite، جایگزینی برای Metabase
+    lo: ແດຊບອດໂອເພນຊອດຂະໜາດເບົາສຳລັບ MySQL, MariaDB, PostgreSQL ແລະ SQLite, ທາງເລືອກແທນ Metabase
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://mijascope.pages.dev/
+  github: https://github.com/XJOC/mijhar
+  document: https://github.com/XJOC/mijhar/blob/main/docs/deploy/install.md
+  architectures:
+    - amd64
+    - arm64
