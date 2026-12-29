@@ -1,0 +1,105 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      label:
+        en: Port
+        zh: 端口
+        zh-Hant: 連接埠
+        zh-hant: 連接埠
+        ja: ポート
+        ko: 포트
+        ru: Порт
+        ms: Port
+        pt-br: Porta
+        pt-BR: Porta
+        tr: Bağlantı noktası
+        es-es: Puerto
+        es-ES: Puerto
+        fa: پورت
+        lo: ພອດ
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: PUBLIC_URL
+      labelEn: Address people open
+      labelZh: 浏览器访问地址
+      label:
+        en: Address people open
+        zh: 浏览器访问地址
+        zh-Hant: 瀏覽器存取位址
+        zh-hant: 瀏覽器存取位址
+        ja: ブラウザーで開くアドレス
+        ko: 브라우저에서 여는 주소
+        ru: Адрес, который открывают в браузере
+        ms: Alamat yang dibuka dalam pelayar
+        pt-br: Endereço aberto no navegador
+        pt-BR: Endereço aberto no navegador
+        tr: Tarayıcıda açılan adres
+        es-es: Dirección que se abre en el navegador
+        es-ES: Dirección que se abre en el navegador
+        fa: نشانی‌ای که در مرورگر باز می‌شود
+        lo: ທີ່ຢູ່ທີ່ເປີດໃນບຣາວເຊີ
+      description:
+        en: With http:// or https:// and the port, for example http://203.0.113.10:8080 or https://bi.example.com. Sign-in works at this address only, so change it here when the domain or port changes.
+        zh: 包含 http:// 或 https:// 以及端口，例如 http://203.0.113.10:8080 或 https://bi.example.com。只有通过该地址才能登录，更换域名或端口后请在此同步修改。
+        zh-Hant: 包含 http:// 或 https:// 以及連接埠，例如 http://203.0.113.10:8080 或 https://bi.example.com。只有透過此位址才能登入，更換網域或連接埠後請在此同步修改。
+        zh-hant: 包含 http:// 或 https:// 以及連接埠，例如 http://203.0.113.10:8080 或 https://bi.example.com。只有透過此位址才能登入，更換網域或連接埠後請在此同步修改。
+        ja: http:// または https:// とポートを含めます（例：http://203.0.113.10:8080、https://bi.example.com）。このアドレスでのみサインインできます。ドメインやポートを変えたらここも変更してください。
+        ko: http:// 또는 https://와 포트를 포함합니다(예 http://203.0.113.10:8080, https://bi.example.com). 이 주소에서만 로그인할 수 있으므로 도메인이나 포트를 바꾸면 여기도 바꾸세요.
+        ru: С http:// или https:// и портом, например http://203.0.113.10:8080 или https://bi.example.com. Войти можно только по этому адресу. При смене домена или порта измените его здесь.
+        ms: Sertakan http:// atau https:// dan port, contohnya http://203.0.113.10:8080 atau https://bi.example.com. Log masuk hanya berfungsi di alamat ini. Ubah di sini apabila domain atau port berubah.
+        pt-br: Com http:// ou https:// e a porta, por exemplo http://203.0.113.10:8080 ou https://bi.example.com. O login só funciona neste endereço. Altere-o aqui quando o domínio ou a porta mudar.
+        pt-BR: Com http:// ou https:// e a porta, por exemplo http://203.0.113.10:8080 ou https://bi.example.com. O login só funciona neste endereço. Altere-o aqui quando o domínio ou a porta mudar.
+        tr: http:// veya https:// ve bağlantı noktasıyla yazın, örneğin http://203.0.113.10:8080 veya https://bi.example.com. Oturum yalnızca bu adreste açılır. Alan adı veya bağlantı noktası değişince burayı da değiştirin.
+        es-es: Con http:// o https:// y el puerto, por ejemplo http://203.0.113.10:8080 o https://bi.example.com. Solo se puede iniciar sesión en esta dirección. Cámbiala aquí si cambia el dominio o el puerto.
+        es-ES: Con http:// o https:// y el puerto, por ejemplo http://203.0.113.10:8080 o https://bi.example.com. Solo se puede iniciar sesión en esta dirección. Cámbiala aquí si cambia el dominio o el puerto.
+        fa: با http:// یا https:// و پورت، برای نمونه http://203.0.113.10:8080 یا https://bi.example.com. ورود فقط از همین نشانی ممکن است. اگر دامنه یا پورت تغییر کرد، اینجا را هم تغییر دهید.
+        lo: ໃສ່ http:// ຫຼື https:// ແລະ ພອດ ເຊັ່ນ http://203.0.113.10:8080 ຫຼື https://bi.example.com. ເຂົ້າສູ່ລະບົບໄດ້ສະເພາະທີ່ຢູ່ນີ້. ເມື່ອປ່ຽນໂດເມນ ຫຼື ພອດ ໃຫ້ປ່ຽນບ່ອນນີ້ນຳ.
+      required: true
+      rule: paramHttp
+      type: text
+    - default: ""
+      edit: true
+      envKey: POSTGRES_DB_URL
+      labelEn: PostgreSQL connection URL (optional)
+      labelZh: PostgreSQL 连接 URL（可选）
+      label:
+        en: PostgreSQL connection URL (optional)
+        zh: PostgreSQL 连接 URL（可选）
+        zh-Hant: PostgreSQL 連線 URL（選填）
+        zh-hant: PostgreSQL 連線 URL（選填）
+        ja: PostgreSQL の接続 URL（任意）
+        ko: PostgreSQL 연결 URL(선택)
+        ru: URL подключения к PostgreSQL (необязательно)
+        ms: URL sambungan PostgreSQL (pilihan)
+        pt-br: URL de conexão do PostgreSQL (opcional)
+        pt-BR: URL de conexão do PostgreSQL (opcional)
+        tr: PostgreSQL bağlantı URL'si (isteğe bağlı)
+        es-es: URL de conexión de PostgreSQL (opcional)
+        es-ES: URL de conexión de PostgreSQL (opcional)
+        fa: نشانی اتصال PostgreSQL (اختیاری)
+        lo: URL ເຊື່ອມຕໍ່ PostgreSQL (ບໍ່ບັງຄັບ)
+      description:
+        en: Only to read a PostgreSQL database, for example postgres://reader:password@host:5432/sales. In the app, choose PostgreSQL and enter POSTGRES_DB_URL as the variable name. MySQL and MariaDB are added in the app itself.
+        zh: 仅在读取 PostgreSQL 数据库时填写，例如 postgres://reader:password@host:5432/sales。在应用中选择 PostgreSQL，并填写环境变量名称 POSTGRES_DB_URL。MySQL 和 MariaDB 直接在应用内添加。
+        zh-Hant: 僅在讀取 PostgreSQL 資料庫時填寫，例如 postgres://reader:password@host:5432/sales。在應用中選擇 PostgreSQL，並填寫環境變數名稱 POSTGRES_DB_URL。MySQL 和 MariaDB 直接在應用內新增。
+        zh-hant: 僅在讀取 PostgreSQL 資料庫時填寫，例如 postgres://reader:password@host:5432/sales。在應用中選擇 PostgreSQL，並填寫環境變數名稱 POSTGRES_DB_URL。MySQL 和 MariaDB 直接在應用內新增。
+        ja: PostgreSQL を読み取る場合のみ入力します（例：postgres://reader:password@host:5432/sales）。アプリで PostgreSQL を選び、環境変数名に POSTGRES_DB_URL と入力します。MySQL と MariaDB はアプリ内で追加します。
+        ko: PostgreSQL을 읽을 때만 입력합니다(예 postgres://reader:password@host:5432/sales). 앱에서 PostgreSQL을 선택하고 환경 변수 이름에 POSTGRES_DB_URL을 입력하세요. MySQL과 MariaDB는 앱에서 바로 추가합니다.
+        ru: Только для чтения базы PostgreSQL, например postgres://reader:password@host:5432/sales. В приложении выберите PostgreSQL и укажите имя переменной POSTGRES_DB_URL. MySQL и MariaDB добавляются в самом приложении.
+        ms: Hanya untuk membaca pangkalan data PostgreSQL, contohnya postgres://reader:password@host:5432/sales. Dalam aplikasi, pilih PostgreSQL dan masukkan POSTGRES_DB_URL sebagai nama pemboleh ubah. MySQL dan MariaDB ditambah dalam aplikasi.
+        pt-br: Apenas para ler um banco PostgreSQL, por exemplo postgres://reader:password@host:5432/sales. No aplicativo, escolha PostgreSQL e informe POSTGRES_DB_URL como nome da variável. MySQL e MariaDB são adicionados no próprio aplicativo.
+        pt-BR: Apenas para ler um banco PostgreSQL, por exemplo postgres://reader:password@host:5432/sales. No aplicativo, escolha PostgreSQL e informe POSTGRES_DB_URL como nome da variável. MySQL e MariaDB são adicionados no próprio aplicativo.
+        tr: Yalnızca bir PostgreSQL veritabanını okumak için, örneğin postgres://reader:password@host:5432/sales. Uygulamada PostgreSQL'i seçip değişken adı olarak POSTGRES_DB_URL yazın. MySQL ve MariaDB uygulamanın içinden eklenir.
+        es-es: Solo para leer una base de datos PostgreSQL, por ejemplo postgres://reader:password@host:5432/sales. En la aplicación, elige PostgreSQL y escribe POSTGRES_DB_URL como nombre de la variable. MySQL y MariaDB se añaden en la propia aplicación.
+        es-ES: Solo para leer una base de datos PostgreSQL, por ejemplo postgres://reader:password@host:5432/sales. En la aplicación, elige PostgreSQL y escribe POSTGRES_DB_URL como nombre de la variable. MySQL y MariaDB se añaden en la propia aplicación.
+        fa: فقط برای خواندن پایگاه دادهٔ PostgreSQL، برای نمونه postgres://reader:password@host:5432/sales. در برنامه PostgreSQL را انتخاب کنید و نام متغیر را POSTGRES_DB_URL بنویسید. MySQL و MariaDB در خود برنامه اضافه می‌شوند.
+        lo: ໃຊ້ສະເພາະເມື່ອອ່ານຖານຂໍ້ມູນ PostgreSQL ເຊັ່ນ postgres://reader:password@host:5432/sales. ໃນແອັບ ໃຫ້ເລືອກ PostgreSQL ແລ້ວໃສ່ POSTGRES_DB_URL ເປັນຊື່ຕົວແປ. MySQL ແລະ MariaDB ເພີ່ມໃນແອັບໄດ້ເລີຍ.
+      required: false
+      type: password
