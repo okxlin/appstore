@@ -1,0 +1,39 @@
+name: wgrest
+tags:
+- Security
+title: wgrest
+description: 通过网页和 REST API 管理 WireGuard VPN
+additionalProperties:
+  key: wgrest
+  name: wgrest
+  tags:
+  - Security
+  shortDescZh: 通过网页和 REST API 管理 WireGuard VPN
+  shortDescEn: A web interface and REST API for managing WireGuard VPNs
+  description:
+    en: A web interface and REST API for managing WireGuard VPNs
+    zh: 通过网页和 REST API 管理 WireGuard VPN
+    zh-hant: 透過網頁和 REST API 管理 WireGuard VPN
+    ja: ウェブ画面と REST API で WireGuard VPN を管理
+    ko: 웹 화면과 REST API로 WireGuard VPN 관리
+    ru: Управление VPN WireGuard через веб-интерфейс и REST API
+    ms: Urus VPN WireGuard melalui antara muka web dan REST API
+    pt-br: Gerencie VPNs WireGuard pela interface web e API REST
+    tr: WireGuard VPN bağlantılarını web arayüzü ve REST API ile yönetin
+    es-es: Administra VPN WireGuard con una interfaz web y una API REST
+    fa: مدیریت VPN وایرگارد با رابط وب و REST API
+    lo: ຈັດການ WireGuard VPN ຜ່ານໜ້າເວັບ ແລະ REST API
+    zh-Hant: 透過網頁和 REST API 管理 WireGuard VPN
+    pt-BR: Gerencie VPNs WireGuard pela interface web e API REST
+    es-ES: Administra VPN WireGuard con una interfaz web y una API REST
+  type: tool
+  crossVersionUpdate: true
+  limit: 1
+  website: https://github.com/suquant/wgrest
+  github: https://github.com/suquant/wgrest
+  document: https://github.com/suquant/wgrest/blob/39073326c5c8af1c2840a03b3154243c5a2acbe9/docs/install.md#container
+  architectures:
+  - amd64
+  - arm64
+  - armv7
+  recommend: 0
