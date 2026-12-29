@@ -41,6 +41,40 @@ set_env_value() {
   mv -f -- "$temp_file" "$ENV_FILE"
 }
 
+resolve_app_path() {
+  local key="$1"
+  local raw="$2"
+  local clean candidate resolved current part
+  local -a parts=()
+  case "$raw" in
+    ""|/*|.|..|../*|*/../*|*/..) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  if [[ "$raw" =~ [[:cntrl:]] ]]; then
+    echo "unsafe ${key} path" >&2
+    return 1
+  fi
+  clean="${raw#./}"
+  [[ -n "$clean" ]] || { echo "unsafe ${key} path" >&2; return 1; }
+  command -v realpath >/dev/null 2>&1 || { echo "realpath is required" >&2; return 1; }
+  candidate="$ROOT_DIR/$clean"
+  resolved="$(realpath -m -- "$candidate")" || { echo "unsafe ${key} path" >&2; return 1; }
+  case "$resolved" in
+    "$ROOT_DIR"/*) ;;
+    *) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  current="$ROOT_DIR"
+  IFS='/' read -r -a parts <<< "$clean"
+  for part in "${parts[@]}"; do
+    [[ -z "$part" || "$part" == "." ]] && continue
+    current="$current/$part"
+    if [[ -L "$current" ]]; then
+      echo "unsafe ${key} path" >&2
+      return 1
+    fi
+  done
+  printf '%s\n' "$resolved"
+}
+
 validate_ipv4() {
   local value="$1"
   local octet
@@ -91,12 +125,6 @@ validate_positive_integer MICROBIN_MAX_FILE_SIZE_UNENCRYPTED_MB "$(read_env_valu
 
 data_raw="$(read_env_value APP_DATA_DIR)"
 [[ -n "$data_raw" && "$data_raw" != /* ]] || fail "APP_DATA_DIR must be a non-empty relative path"
-case "$data_raw" in
-  *$'\n'* | *$'\r'* | *\\* | *:* | *'$'* | *'#'* | *'"'* | *"'"*)
-    fail "APP_DATA_DIR contains unsupported characters"
-    ;;
-esac
-
 relative_data="${data_raw#./}"
 [[ -n "$relative_data" ]] || fail "APP_DATA_DIR must not resolve to the version root"
 current="$ROOT_DIR"
@@ -107,7 +135,12 @@ for component in "${components[@]}"; do
   [[ ! -L "$current" ]] || fail "APP_DATA_DIR must not contain symbolic-link components"
 done
 
-data_dir="$(realpath -m -- "$ROOT_DIR/$relative_data")"
+data_dir="$(resolve_app_path "$data_raw")"
+case "$data_dir" in
+  *$'\n'* | *$'\r'* | *\\* | *:* | *'$'* | *'#'* | *'"'* | *"'"*)
+    fail "APP_DATA_DIR contains unsupported characters"
+    ;;
+esac
 case "$data_dir" in
   "$ROOT_DIR"/*) ;;
   *) fail "APP_DATA_DIR must stay inside the application version directory" ;;
