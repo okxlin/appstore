@@ -9,7 +9,7 @@ services:
     - SECRET_KEY=${SECRET_KEY}
     - FLASK_ENV=production
     - DOCKER_UPDATE_ENABLED=false
-    image: "ghcr.io/assast/outlookemail:latest@sha256:22718236756a8ceb0d02fef5caafd8b764d258d4c37348bd80c58de4d2a0ee5e"
+    image: "ghcr.io/assast/outlookemail:latest@sha256:02607db43b25b7c7ef66d1db695a53aa7e5d44f46d18ad948a618d6a27b998fd"
     labels:
       createdBy: Apps
     networks:
