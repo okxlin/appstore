@@ -1,7 +1,7 @@
 services:
   openclaw:
     container_name: ${CONTAINER_NAME}
-    image: "ghcr.io/okxlin/openclaw-sandbox:v2026.12.22-sandbox@sha256:2eedc40a78839c30e734a62cc48a8373f3e13ba457c3574d519c5349143048d5"
+    image: "ghcr.io/okxlin/openclaw-sandbox:v2026.12.23-sandbox@sha256:153c3fb685ffe8dae7fd20c807f6afa9e060445c2bf2005e653dfa8eee3f6129"
     restart: unless-stopped
     networks:
       - 1panel-network
