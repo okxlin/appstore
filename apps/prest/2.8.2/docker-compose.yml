@@ -1,6 +1,6 @@
 services:
   prest:
-    image: "prest/prest:v2.8.1@sha256:3aea86b1c38d5cb0eaa8b605e7504817082c52263773b684f1f45275126acf80"
+    image: "prest/prest:v2.8.2@sha256:b77aa2b86ddbdb283963b26c0bfdcc1326beec51dae3b829317d5e3345b084ae"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     user: "65532:65532"

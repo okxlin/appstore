@@ -22,7 +22,7 @@ services:
       - src/healthcheck.js
       timeout: 10s
     hostname: sillytavern
-    image: "ghcr.io/sillytavern/sillytavern:1.20.1@sha256:80f7e48a34c6f7189cef14181ab1064ab790ab7b76c0d4d18da3077a24acda57"
+    image: "ghcr.io/sillytavern/sillytavern:1.20.2@sha256:8fc9a039c77afeb9fa78beb0483428ba45ba7381f31561d17fcc2f80e77d18e7"
     labels:
       createdBy: Apps
     networks:

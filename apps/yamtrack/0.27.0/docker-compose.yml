@@ -1,6 +1,6 @@
 services:
   yamtrack:
-    image: "ghcr.io/fuzzygrim/yamtrack:0.26.3@sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75"
+    image: "ghcr.io/fuzzygrim/yamtrack:0.27.0@sha256:c45b8057eee7f924871edb67463ceab012707a666516be32c5f5ec043ccf19f6"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     depends_on:
