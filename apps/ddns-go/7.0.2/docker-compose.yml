@@ -5,6 +5,10 @@ services:
     network_mode: "host"
     volumes:
       - "${DATA_PATH}:/root"
+<<<<<<<< HEAD:apps/ddns-go/7.0.2/docker-compose.yml
     image: jeessy/ddns-go:v7.0.2
+========
+    image: jeessy/ddns-go:v6.18.6
+>>>>>>>> origin/localApps:apps/ddns-go/6.18.6/docker-compose.yml
     labels:
       createdBy: "Apps"
