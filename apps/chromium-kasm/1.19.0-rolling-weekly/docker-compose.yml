@@ -1,6 +1,6 @@
 services:
   chromium-kasm:
-    image: "kasmweb/chromium:1.19.0-rolling-weekly@sha256:2e876100575970f3368fe1e6df8eced15638316264d27daf7f7251ed1c085b2d"
+    image: "kasmweb/chromium:1.19.0-rolling-weekly@sha256:9ba9bc4b8826633f69979b9c3a359a78ffe0a049a852149d318cc7298d465b83"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
