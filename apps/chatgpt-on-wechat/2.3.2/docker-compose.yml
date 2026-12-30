@@ -5,8 +5,6 @@ services:
     restart: always
     networks:
       - 1panel-network
-    security_opt:
-      - seccomp:unconfined
     environment:
       - OPEN_AI_API_KEY=${OPEN_AI_API_KEY}
       - OPEN_AI_API_BASE=${OPEN_AI_API_BASE}
