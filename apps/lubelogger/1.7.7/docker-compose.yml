@@ -1,6 +1,6 @@
 services:
   lubelogger:
-    image: "ghcr.io/hargata/lubelogger:v1.7.6@sha256:3cae94c009e150f2d9a60d1c9b9a7ef6eaf6bac50c73a8fd598d55d6b9210c78"
+    image: "ghcr.io/hargata/lubelogger:v1.7.7@sha256:a1404f04f00cb1fe9deafeb3129b021c5131b1c8ea5cb989b978a015f11f3998"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     init: true
