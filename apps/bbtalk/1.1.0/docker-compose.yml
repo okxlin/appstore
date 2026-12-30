@@ -1,0 +1,32 @@
+services:
+  bbtalk:
+    image: ghcr.io/cone387/bbtalk:1.1.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:4010"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATA_DIR=/app/data
+      - MEDIA_ROOT=/app/data/media
+      - DATABASE_URL=sqlite:////app/data/db/db.sqlite3
+      - DEBUG=false
+      - ALLOWED_HOSTS=*
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - REGISTRATION_ENABLED=${REGISTRATION_ENABLED:-false}
+      - CREATE_DEMO_USER=${CREATE_DEMO_USER:-false}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:4010/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
