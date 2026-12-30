@@ -1,6 +1,6 @@
 services:
   wakapi:
-    image: "n1try/wakapi:2.20.1"
+    image: "n1try/wakapi:2.20.2"
     container_name: ${CONTAINER_NAME}
     init: true
     restart: unless-stopped
