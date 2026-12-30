@@ -1,6 +1,6 @@
 services:
   dory:
-    image: dorylab/dory:v0.45.1
+    image: dorylab/dory:v0.46.0
     container_name: ${CONTAINER_NAME}
     restart: always
     init: true
