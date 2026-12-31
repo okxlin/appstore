@@ -1,6 +1,6 @@
 services:
   a05777mc:
-    image: ghcr.io/a0571145/a05777mc:v0.0.75
+    image: ghcr.io/a0571145/a05777mc:v0.0.77
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     stdin_open: true
