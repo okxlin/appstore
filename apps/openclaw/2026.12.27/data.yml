@@ -17,9 +17,13 @@ additionalProperties:
         ko: 웹 UI 포트
         zh-Hant: Web UI 埠
         zh: Web UI 端口
+        tr: Web arayüzü bağlantı noktası
+        es-es: Puerto de la interfaz web
+        fa: درگاه رابط وب
+        lo: ພອດ Web UI
     - default: 18790
       edit: true
-      envKey: OPENCLAW_BRIDGE_PORT
+      envKey: PANEL_APP_PORT_BRIDGE
       labelEn: Bridge Port
       labelZh: Bridge 端口
       required: true
@@ -34,7 +38,12 @@ additionalProperties:
         ko: 브리지 포트
         zh-Hant: Bridge 埠
         zh: Bridge 端口
+        tr: Köprü bağlantı noktası
+        es-es: Puerto del puente
+        fa: درگاه پل
+        lo: ພອດ Bridge
     - default: "./data/conf"
+      edit: false
       disabled: true
       envKey: OPENCLAW_CONFIG_DIR
       labelEn: OpenClaw Config Path
@@ -50,7 +59,12 @@ additionalProperties:
         ko: OpenClaw 구성 경로
         zh-Hant: OpenClaw 設定檔路徑
         zh: OpenClaw 配置文件路径
+        tr: OpenClaw yapılandırma yolu
+        es-es: Ruta de configuración de OpenClaw
+        fa: مسیر پیکربندی OpenClaw
+        lo: ເສັ້ນທາງການຕັ້ງຄ່າ OpenClaw
     - default: "./data/workspace"
+      edit: false
       disabled: true
       envKey: OPENCLAW_WORKSPACE_DIR
       labelEn: OpenClaw Workspace Path
@@ -66,6 +80,10 @@ additionalProperties:
         ko: OpenClaw 워크스페이스 경로
         zh-Hant: OpenClaw 工作區路徑
         zh: OpenClaw 工作区路径
+        tr: OpenClaw çalışma alanı yolu
+        es-es: Ruta del espacio de trabajo de OpenClaw
+        fa: مسیر فضای کاری OpenClaw
+        lo: ເສັ້ນທາງ workspace ຂອງ OpenClaw
     - default: "lan"
       edit: true
       envKey: OPENCLAW_GATEWAY_BIND
@@ -80,6 +98,10 @@ additionalProperties:
         ru: 'Привязка шлюза OpenClaw'
         ms: 'Pengikatan gerbang OpenClaw'
         pt-br: 'Vinculação do gateway do OpenClaw'
+        tr: 'OpenClaw ağ geçidi bağlantısı'
+        es-es: 'Vinculación de la puerta de enlace de OpenClaw'
+        fa: 'اتصال درگاه OpenClaw'
+        lo: 'ການເຊື່ອມຕໍ່ gateway ຂອງ OpenClaw'
       required: true
       type: select
       values:
@@ -94,6 +116,7 @@ additionalProperties:
         - label: "auto"
           value: "auto"
     - default: "local"
+      edit: false
       disabled: true
       envKey: OPENCLAW_MODE
       labelEn: OpenClaw Mode
@@ -109,6 +132,10 @@ additionalProperties:
         ko: OpenClaw 모드
         zh-Hant: OpenClaw 模式
         zh: OpenClaw 模式
+        tr: OpenClaw modu
+        es-es: Modo de OpenClaw
+        fa: حالت OpenClaw
+        lo: ໂໝດ OpenClaw
     - default: ""
       edit: true
       envKey: OPENCLAW_GATEWAY_TOKEN
@@ -125,3 +152,7 @@ additionalProperties:
         ko: "게이트웨이 토큰 (복잡할수록 좋으며, `openssl rand -hex 32`를 사용하여 생성할 수 있습니다)"
         zh-Hant: "網關權杖 (建議越複雜越好，可使用 `openssl rand -hex 32` 生成)"
         zh: "网关令牌 (建议越复杂越好，可使用 `openssl rand -hex 32` 生成)"
+        tr: "Ağ geçidi belirteci (Ne kadar karmaşık olursa o kadar iyi; `openssl rand -hex 32` ile oluşturabilirsiniz)"
+        es-es: "Token de la puerta de enlace (Cuanto más complejo, mejor; puede generarlo con `openssl rand -hex 32`)"
+        fa: "توکن درگاه (هرچه پیچیده‌تر بهتر؛ می‌توانید با `openssl rand -hex 32` بسازید)"
+        lo: "ໂທເຄັນ gateway (ຍິ່ງຊັບຊ້ອນຍິ່ງດີ; ສາມາດສ້າງດ້ວຍ `openssl rand -hex 32`)"

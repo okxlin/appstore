@@ -1,7 +1,7 @@
 services:
   openclaw:
     container_name: ${CONTAINER_NAME}
-    image: "ghcr.io/openclaw/openclaw:2026.12.26"
+    image: "ghcr.io/openclaw/openclaw:2026.12.27"
     restart: unless-stopped
     networks:
       - 1panel-network
@@ -16,7 +16,7 @@ services:
       - ${OPENCLAW_WORKSPACE_DIR}:/home/node/.openclaw/workspace
     ports:
       - ${PANEL_APP_PORT_HTTP}:${PANEL_APP_PORT_HTTP}
-      - ${OPENCLAW_BRIDGE_PORT}:18790
+      - ${PANEL_APP_PORT_BRIDGE}:18790
     init: true
     command: [ "node", "dist/index.js", "gateway", "--bind", "${OPENCLAW_GATEWAY_BIND}", "--port", "${PANEL_APP_PORT_HTTP}" ]
     healthcheck:
