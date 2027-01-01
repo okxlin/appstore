@@ -24,6 +24,22 @@ additionalProperties:
     type: number
     edit: true
     rule: paramPort
+    description:
+      en: Keep external access off. The admin interface allows passwordless access.
+      es-es: Mantenga desactivado el acceso externo. La administración no requiere contraseña.
+      fa: دسترسی خارجی را غیرفعال نگه دارید. پنل مدیریت بدون رمز عبور در دسترس است.
+      ja: 管理画面にはパスワードなしでアクセスできるため、外部アクセスは無効のままにしてください。
+      ms: Biarkan akses luaran dimatikan. Antara muka pentadbiran boleh diakses tanpa kata laluan.
+      pt-br: Mantenha o acesso externo desativado. O painel de administração permite acesso sem senha.
+      ru: Оставьте внешний доступ отключённым. Панель управления доступна без пароля.
+      ko: 관리 화면에 비밀번호 없이 접근할 수 있으므로 외부 접근을 꺼 두세요.
+      zh-Hant: 管理介面可免密碼存取，請關閉連接埠的外部存取。
+      zh: 管理界面可免密访问，请关闭「端口外部访问」。
+      tr: Yönetim paneline parolasız erişilebildiği için dış erişimi kapalı tutun.
+      lo: ປິດການເຂົ້າເຖິງຈາກພາຍນອກໄວ້ ເພາະສາມາດເຂົ້າໜ້າຈັດການໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ລະຫັດຜ່ານ.
+      zh-hant: 管理介面可免密碼存取，請關閉連接埠的外部存取。
+      pt-BR: Mantenha o acesso externo desativado. O painel de administração permite acesso sem senha.
+      es-ES: Mantenga desactivado el acceso externo. La administración no requiere contraseña.
   - default: ''
     envKey: PANEL_DB_HOST
     key: postgresql

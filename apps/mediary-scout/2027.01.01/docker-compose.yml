@@ -6,6 +6,7 @@ services:
     networks:
       - 1panel-network
     ports:
+      # Standalone Compose uses loopback. In 1Panel, keep External access off.
       - "127.0.0.1:${PANEL_APP_PORT_HTTP}:3000"
     environment:
       MEDIA_TRACK_POSTGRES_URL: "postgres://${PANEL_DB_HOST}:${PANEL_DB_PORT}"
