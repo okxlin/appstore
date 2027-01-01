@@ -1,0 +1,38 @@
+name: 巡影 Mediary
+tags:
+- 多媒体
+title: 自托管的网盘影音管理与剧集追踪工具
+description: 自托管的网盘影音管理与剧集追踪工具
+additionalProperties:
+  key: mediary-scout
+  name: 巡影 Mediary
+  tags:
+  - Media
+  shortDescZh: 自托管的网盘影音管理与剧集追踪工具
+  shortDescEn: Self-hosted media library and episode tracker for cloud drives
+  description:
+    en: Self-hosted media library and episode tracker for cloud drives
+    es-es: Biblioteca multimedia autoalojada con seguimiento de episodios para archivos en la nube
+    fa: کتابخانهٔ رسانه‌ای خودمیزبان برای مدیریت ویدیوهای فضای ابری و پیگیری قسمت‌های جدید
+    ja: クラウドストレージの動画を整理し、ドラマの新着エピソードを追跡できるセルフホスト型ツール
+    ms: Pustaka media hos kendiri untuk menyusun fail dalam storan awan dan menjejaki episod baharu
+    pt-br: Biblioteca de mídia auto-hospedada para organizar arquivos na nuvem e acompanhar episódios
+    ru: Медиатека на собственном сервере для организации видео в облачных хранилищах и отслеживания новых серий
+    ko: 클라우드 드라이브의 영상을 정리하고 새 에피소드를 추적하는 셀프 호스팅 도구
+    zh-Hant: 自架的雲端硬碟影音管理與影集追蹤工具
+    zh: 自托管的网盘影音管理与剧集追踪工具
+    tr: Bulut depolamadaki videoları düzenlemek ve yeni bölümleri takip etmek için kendi sunucunuzda çalışan medya kitaplığı
+    lo: ຈັດການຄັງຮູບເງົາຈາກຄລາວ ແລະ ຕິດຕາມຕອນໃໝ່ໃນເຊີບເວີຂອງທ່ານເອງ
+    zh-hant: 自架的雲端硬碟影音管理與影集追蹤工具
+    pt-BR: Biblioteca de mídia auto-hospedada para organizar arquivos na nuvem e acompanhar episódios
+    es-ES: Biblioteca multimedia autoalojada con seguimiento de episodios para archivos en la nube
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+  - amd64
+  - arm64
+  website: https://mediaryscout.app
+  github: https://github.com/fancydirty/mediary-scout
+  document: https://github.com/fancydirty/mediary-scout/blob/main/docs/deploy.md
+  recommend: 0

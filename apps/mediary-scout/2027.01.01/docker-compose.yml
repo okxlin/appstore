@@ -1,0 +1,40 @@
+services:
+  mediary-scout:
+    image: ghcr.io/fancydirty/mediary-scout:v2027.01.01
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "127.0.0.1:${PANEL_APP_PORT_HTTP}:3000"
+    environment:
+      MEDIA_TRACK_POSTGRES_URL: "postgres://${PANEL_DB_HOST}:${PANEL_DB_PORT}"
+      # node-postgres reads these separately, so credentials need no URL encoding.
+      PGDATABASE: "${PANEL_DB_NAME}"
+      PGUSER: "${PANEL_DB_USER}"
+      PGPASSWORD: "${PANEL_DB_USER_PASSWORD}"
+      MEDIA_TRACK_WORKER_SECRET: "${MEDIA_TRACK_WORKER_SECRET:?Set a separate workflow secret}"
+      MEDIA_TRACK_SEARCH_PROVIDER: tmdb
+      MEDIA_TRACK_WORKFLOW_ADAPTER: connector
+      MEDIA_TRACK_EXA_MCP: "1"
+      MEDIA_TRACK_STORAGE_ADAPTER: "115"
+      MEDIA_TRACK_AGENT_ADAPTER: vercel-ai
+      MEDIA_TRACK_DEMO_SEED: "0"
+      MEDIA_TRACK_DATA_DIR: /app/data
+      MEDIA_TRACK_REMOTE_ACCESS: "1"
+      MEDIA_TRACK_TAILNET: "1"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
