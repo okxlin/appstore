@@ -19,6 +19,10 @@ additionalProperties:
     ru: Самостоятельно размещаемый API WHOIS и RDAP для доменов, IP-адресов и автономных систем
     ms: API carian WHOIS dan RDAP hos kendiri untuk domain, alamat IP dan sistem autonomi
     pt-br: API auto-hospedada de consulta WHOIS e RDAP para dominios, enderecos IP e sistemas autonomos
+    tr: Alan adları, IP adresleri ve otonom sistemler için kendi barındırdığınız WHOIS ve RDAP sorgu API'si
+    es-es: API autoalojada de consultas WHOIS y RDAP para dominios, direcciones IP y sistemas autónomos
+    fa: رابط میزبانی‌شده WHOIS و RDAP برای دامنه‌ها، نشانی‌های IP و سامانه‌های خودمختار
+    lo: API WHOIS ແລະ RDAP ທີ່ໂຮສເອງສຳລັບໂດເມນ, ທີ່ຢູ່ IP ແລະລະບົບອັດຕະໂນມັດ
   type: tool
   crossVersionUpdate: true
   limit: 0
