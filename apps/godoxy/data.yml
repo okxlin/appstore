@@ -19,6 +19,10 @@ additionalProperties:
     ru: Легковесный обратный прокси с веб-интерфейсом
     ms: Proksi songsang ringan dengan WebUI
     pt-br: Proxy reverso leve com WebUI
+    tr: WebUI içeren hafif ters proxy
+    es-es: Proxy inverso ligero con WebUI
+    fa: پروکسی معکوس سبک با رابط وب
+    lo: ຣີເວີສໂພຣກຊີນ້ຳໜັກເບົາພ້ອມ WebUI
   type: tool
   crossVersionUpdate: true
   limit: 0
