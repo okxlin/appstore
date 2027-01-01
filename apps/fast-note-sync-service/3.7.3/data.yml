@@ -14,6 +14,10 @@ additionalProperties:
         ru: Порт
         ms: Port
         pt-br: Porta
+        tr: Bağlantı noktası
+        es-es: Puerto
+        fa: درگاه
+        lo: ພອດ
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Каталог данных хранилища
         ms: Direktori data storan
         pt-br: Diretório de dados de armazenamento
+        tr: Depolama verileri dizini
+        es-es: Directorio de datos de almacenamiento
+        fa: مسیر داده‌های ذخیره‌سازی
+        lo: ໂຟນເດີຂໍ້ມູນຈັດເກັບ
       required: true
       type: text
     - default: ./data/config
@@ -47,6 +55,10 @@ additionalProperties:
         ru: Каталог конфигурации
         ms: Direktori konfigurasi
         pt-br: Diretório de configuração
+        tr: Yapılandırma dizini
+        es-es: Directorio de configuración
+        fa: مسیر پیکربندی
+        lo: ໂຟນເດີການຕັ້ງຄ່າ
       required: true
       type: text
     - default: Asia/Shanghai
@@ -63,5 +75,9 @@ additionalProperties:
         ru: Часовой пояс
         ms: Zon waktu
         pt-br: Fuso horário
+        tr: Saat dilimi
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        lo: ເຂດເວລາ
       required: true
       type: text
