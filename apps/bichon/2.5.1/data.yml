@@ -14,6 +14,10 @@ additionalProperties:
         ru: HTTP-порт
         ms: Port HTTP
         pt-br: Porta HTTP
+        tr: HTTP bağlantı noktası
+        es-es: Puerto HTTP
+        fa: درگاه HTTP
+        lo: ພອດ HTTP
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Каталог данных
         ms: Direktori data
         pt-br: Diretorio de dados
+        tr: Veri dizini
+        es-es: Directorio de datos
+        fa: پوشه داده‌ها
+        lo: ໂຟນເດີຂໍ້ມູນ
       required: true
       type: text
     - edit: true
@@ -46,6 +54,10 @@ additionalProperties:
         ru: Пароль шифрования
         ms: Kata laluan penyulitan
         pt-br: Senha de criptografia
+        tr: Şifreleme parolası
+        es-es: Contraseña de cifrado
+        fa: گذرواژه رمزگذاری
+        lo: ລະຫັດຜ່ານການເຂົ້າລະຫັດ
       random: true
       required: true
       rule: paramComplexity
@@ -64,6 +76,10 @@ additionalProperties:
         ru: Публичный URL
         ms: URL awam
         pt-br: URL publico
+        tr: Herkese açık URL
+        es-es: URL pública
+        fa: نشانی عمومی URL
+        lo: URL ສາທາລະນະ
       required: false
       type: text
     - default: info
@@ -80,6 +96,10 @@ additionalProperties:
         ru: Уровень журнала
         ms: Tahap log
         pt-br: Nivel de log
+        tr: Günlük düzeyi
+        es-es: Nivel de registro
+        fa: سطح گزارش
+        lo: ລະດັບບັນທຶກ
       required: true
       type: select
       values:
