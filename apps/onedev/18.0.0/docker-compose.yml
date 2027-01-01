@@ -6,11 +6,12 @@ services:
       - 1panel-network
     ports:
       - "${PANEL_APP_PORT_HTTP}:6610"
-      - "${SSH_PORT}:6611"
+      # Existing 17.2.13 installs keep their custom SSH port in SSH_PORT.
+      - "${PANEL_APP_PORT_SSH:-${SSH_PORT:-40086}}:6611"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - "${DATA_PATH}:/opt/onedev"
-    image: 1dev/server:17.2.13
+    image: 1dev/server:18.0.0
     labels:
       createdBy: "Apps"
 
