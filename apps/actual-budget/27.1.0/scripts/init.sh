@@ -63,21 +63,33 @@ resolve_app_path() {
   printf '%s\n' "$resolved"
 }
 
-ensure_dir() {
-  local key="$1"
-  local raw
-  local path
-  raw="$(configured_value "$key" "$2")"
-  path="$(resolve_app_path "$key" "$raw")"
-  mkdir -p -- "$path"
-  [[ "$(resolve_app_path "$key" "$raw")" == "$path" ]] || { echo "unsafe ${key} path" >&2; return 1; }
-}
-
-ensure_dir "APP_DATA_DIR" "./data"
-
-ensure_dir "APP_DATA_DIR" "./data"
-
 APP_DATA_DIR_VALUE="$(configured_value "APP_DATA_DIR" "./data")"
-DATA_DIR="$(resolve_app_path "APP_DATA_DIR" "$APP_DATA_DIR_VALUE")"
+[[ -n "$APP_DATA_DIR_VALUE" &&
+  "$APP_DATA_DIR_VALUE" != /* &&
+  "$APP_DATA_DIR_VALUE" != . &&
+  "$APP_DATA_DIR_VALUE" != .. &&
+  "$APP_DATA_DIR_VALUE" != ../* &&
+  "$APP_DATA_DIR_VALUE" != */../* &&
+  "$APP_DATA_DIR_VALUE" != */.. &&
+  ! "$APP_DATA_DIR_VALUE" =~ [[:cntrl:]] ]] || {
+  echo "unsafe APP_DATA_DIR path" >&2
+  exit 1
+}
+command -v realpath >/dev/null 2>&1 || { echo "realpath is required" >&2; exit 1; }
+APP_DATA_DIR_CANONICAL="$(realpath -m -- "$ROOT_DIR/${APP_DATA_DIR_VALUE#./}")" || {
+  echo "unsafe APP_DATA_DIR path" >&2
+  exit 1
+}
+[[ "$APP_DATA_DIR_CANONICAL" == "$ROOT_DIR/"* ]] || {
+  echo "unsafe APP_DATA_DIR path" >&2
+  exit 1
+}
+APP_DATA_DIR_RELATIVE="${APP_DATA_DIR_CANONICAL#"$ROOT_DIR"/}"
+DATA_DIR="$(resolve_app_path "APP_DATA_DIR" "$APP_DATA_DIR_RELATIVE")"
+mkdir -p -- "$DATA_DIR"
+[[ "$(resolve_app_path "APP_DATA_DIR" "$APP_DATA_DIR_RELATIVE")" == "$DATA_DIR" ]] || {
+  echo "unsafe APP_DATA_DIR path" >&2
+  exit 1
+}
 chmod 0700 -- "$DATA_DIR"
 chown -R --no-dereference 1001:1001 -- "$DATA_DIR"
