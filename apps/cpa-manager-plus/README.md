@@ -20,13 +20,15 @@ http://服务器IP:端口/management.html
 
 可以在安装表单中设置稳定的 `CPA_MANAGER_ADMIN_KEY`。留空时，上游会在首次启动时生成符合格式的高强度密钥，并仅在容器日志中输出一次；请先保存该密钥，再登录并填写 CPA URL 和 CPA Management Key。
 
-使用前需已有可访问的 CPA / Cli-Proxy-API 实例，并启用远程管理接口、设置 Management Key 和开启用量统计。上游推荐 CPA `v7.1.39+`，HTTP 用量队列最低要求为 `v6.10.8+`。
+使用前需已有可访问的 CPA / Cli-Proxy-API 实例，并启用远程管理接口、设置 Management Key 和开启用量统计。CPA Manager Plus `v2.0.4` 要求 CPA `v8.1.29+`，上游建议先升级 CPA Manager Plus，再升级 CPA 至 `v8.2.0`。
 
 如需从其他设备访问，请在安装时开启端口外部访问，或在 1Panel 中配置反向代理。
 
 ## 数据持久化
 - `APP_DATA_DIR`：持久化 `/data`，保存 `usage.sqlite`、`data.key` 和其他本地运行数据
 - 备份必须同时包含 SQLite 文件及其 `-wal`、`-shm` 文件和 `data.key`；丢失 `data.key` 后，已保存的 CPA Management Key 无法恢复
+
+从 CPA Manager Plus `v2.0.3` 升至 `v2.0.4` 无需数据迁移。升级会沿用原有 `APP_DATA_DIR` 到 `/data` 的挂载，继续使用原有 SQLite 数据和 `data.key`；升级前仍应完整备份。
 
 ## 从 CPA Manager 迁移
 CPA Manager Plus 不是 CPA Manager 的普通版本升级。迁移前停止旧应用并完整备份 `/data`，再按照上游迁移指南复用数据目录；不要让两个应用同时消费同一个用量队列。
@@ -35,6 +37,10 @@ CPA Manager Plus 不是 CPA Manager 的普通版本升级。迁移前停止旧�
 CPA Manager Plus is an enhanced management and observability panel for Cli-Proxy-API. It provides the management UI, request monitoring, compatibility endpoints, and local encrypted data storage.
 
 CPA Manager Plus is recommended for new installations. It uses a separate app key and a different administrator authentication contract from the maintenance-mode CPA Manager.
+
+## Data and upgrades
+
+Version `2.0.4` requires CPA `v8.1.29+`; upstream recommends upgrading CPA Manager Plus before upgrading CPA to `v8.2.0`. Upgrading CPA Manager Plus from `v2.0.3` to `v2.0.4` requires no data migration. The existing `APP_DATA_DIR` to `/data` bind and its SQLite files and `data.key` remain in use. Back up the full data directory, including SQLite `-wal` and `-shm` files, before upgrading. CPA Manager 1.x is a separate application; do not mount its data directory into this v2 app.
 
 ## Features
 - Standalone management and observability panel
