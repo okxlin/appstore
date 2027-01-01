@@ -19,6 +19,10 @@ additionalProperties:
     ru: Лёгкая и быстрая самохостинговая стартовая страница и менеджер закладок
     ms: Halaman mula peribadi dan pengurus penanda buku yang ringan, pantas dan dihos sendiri
     pt-br: Página inicial pessoal e gerenciador de favoritos leve, rápido e auto-hospedado
+    tr: Hafif, hızlı ve kendi sunucunuzda barındırabileceğiniz kişisel başlangıç sayfası ve yer imi yöneticisi
+    es-es: Página de inicio personal y gestor de marcadores ligero, rápido y autoalojado
+    fa: صفحهٔ شروع و نشانک‌گذاری شخصی، سبک، سریع و خودمیزبان
+    lo: ໜ້າເລີ່ມຕົ້ນສ່ວນຕົວແລະຕົວຈັດການບຸກມາກທີ່ເບົາ, ໄວ ແລະໂຮສເອງ
   type: tool
   crossVersionUpdate: true
   limit: 0

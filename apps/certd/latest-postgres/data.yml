@@ -14,6 +14,10 @@ additionalProperties:
         ru: 'Порт'
         ms: 'Port'
         pt-br: 'Porta'
+        tr: Bağlantı noktası
+        es-es: Puerto
+        fa: درگاه
+        lo: ພອດ
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: 'Путь к данным'
         ms: 'Laluan data'
         pt-br: 'Caminho de dados'
+        tr: Veri yolu
+        es-es: Ruta de datos
+        fa: مسیر داده
+        lo: ເສັ້ນທາງຂໍ້ມູນ
       required: true
       type: text
     - default: "223.5.5.5"
@@ -47,6 +55,10 @@ additionalProperties:
         ru: 'Основной DNS'
         ms: 'DNS utama'
         pt-br: 'DNS primário'
+        tr: Birincil DNS
+        es-es: DNS primario
+        fa: DNS اصلی
+        lo: DNS ຫຼັກ
       required: true
       type: text
     - default: "119.29.29.29"
@@ -63,6 +75,10 @@ additionalProperties:
         ru: 'Резервный DNS'
         ms: 'DNS sekunder'
         pt-br: 'DNS secundário'
+        tr: İkincil DNS
+        es-es: DNS secundario
+        fa: DNS ثانویه
+        lo: DNS ສຳຮອງ
       required: true
       type: text
     - default: "Asia/Shanghai"
@@ -79,6 +95,10 @@ additionalProperties:
         ru: 'Часовой пояс'
         ms: 'Zon masa'
         pt-br: 'Fuso horário'
+        tr: Saat dilimi
+        es-es: Zona horaria
+        fa: منطقهٔ زمانی
+        lo: ເຂດເວລາ
       required: true
       type: text
     - default: ""
@@ -95,6 +115,10 @@ additionalProperties:
         ru: 'HTTPS-прокси'
         ms: 'Proksi HTTPS'
         pt-br: 'Proxy HTTPS'
+        tr: HTTPS vekil sunucusu
+        es-es: Proxy HTTPS
+        fa: پراکسی HTTPS
+        lo: ພຣັອກຊີ HTTPS
       required: false
       type: text
     - default: ""
@@ -111,6 +135,10 @@ additionalProperties:
         ru: 'HTTP-прокси'
         ms: 'Proksi HTTP'
         pt-br: 'Proxy HTTP'
+        tr: HTTP vekil sunucusu
+        es-es: Proxy HTTP
+        fa: پراکسی HTTP
+        lo: ພຣັອກຊີ HTTP
       required: false
       type: text
     - default: "false"
@@ -127,6 +155,10 @@ additionalProperties:
         ru: 'Сброс пароля администратора'
         ms: 'Tetapkan semula kata laluan pentadbir'
         pt-br: 'Redefinir senha do administrador'
+        tr: Yönetici parolasını sıfırla
+        es-es: Restablecer contraseña de administrador
+        fa: بازنشانی گذرواژهٔ مدیر
+        lo: ຕັ້ງລະຫັດຜ່ານຜູ້ດູແລໃໝ່
       required: true
       type: select
       values:
@@ -148,6 +180,10 @@ additionalProperties:
         ru: 'Немедленный запуск cron'
         ms: 'Picu cron serta-merta'
         pt-br: 'Acionar o cron imediatamente'
+        tr: Cron görevini hemen çalıştır
+        es-es: Ejecutar cron de inmediato
+        fa: اجرای فوری cron
+        lo: ເອີ້ນ cron ທັນທີ
       required: true
       type: select
       values:
@@ -170,6 +206,10 @@ additionalProperties:
         ru: 'Сервис базы данных'
         ms: 'Perkhidmatan Pangkalan Data'
         pt-br: 'Serviço de Banco de Dados'
+        tr: Veritabanı hizmeti
+        es-es: Servicio de base de datos
+        fa: سرویس پایگاه داده
+        lo: ບໍລິການຖານຂໍ້ມູນ
       required: true
       type: service
     - default: "5432"
@@ -186,10 +226,14 @@ additionalProperties:
         ru: 'Номер порта базы данных'
         ms: 'Nombor port pangkalan data'
         pt-br: 'Número da porta do banco de dados'
+        tr: Veritabanı bağlantı noktası
+        es-es: Puerto de base de datos
+        fa: درگاه پایگاه داده
+        lo: ພອດຖານຂໍ້ມູນ
       required: true
-      rule: paramPort
       type: number
     - default: "certd"
+      edit: false
       envKey: PANEL_DB_NAME
       labelEn: Database
       labelZh: 数据库名
@@ -202,11 +246,16 @@ additionalProperties:
         ru: 'База данных'
         ms: 'Pangkalan Data'
         pt-br: 'Banco de Dados'
+        tr: Veritabanı
+        es-es: Base de datos
+        fa: پایگاه داده
+        lo: ຖານຂໍ້ມູນ
       random: true
       required: true
       rule: paramCommon
       type: text
     - default: "certd"
+      edit: false
       envKey: PANEL_DB_USER
       labelEn: User
       labelZh: 数据库用户
@@ -219,11 +268,16 @@ additionalProperties:
         ru: 'Пользователь'
         ms: 'Pengguna'
         pt-br: 'Usuário'
+        tr: Kullanıcı
+        es-es: Usuario
+        fa: کاربر
+        lo: ຜູ້ໃຊ້
       random: true
       required: true
       rule: paramCommon
       type: text
     - default: "certd"
+      edit: false
       envKey: PANEL_DB_USER_PASSWORD
       labelEn: Password
       labelZh: 数据库用户密码
@@ -236,6 +290,10 @@ additionalProperties:
         ru: 'Пароль'
         ms: 'Kata laluan'
         pt-br: 'Senha'
+        tr: Parola
+        es-es: Contraseña
+        fa: گذرواژه
+        lo: ລະຫັດຜ່ານ
       random: true
       required: true
       rule: paramComplexity

@@ -19,6 +19,10 @@ additionalProperties:
     ru: Инструмент управления SSL-сертификатами с открытым исходным кодом
     ms: Alat pengurusan sijil SSL sumber terbuka
     pt-br: Ferramenta open source de gerenciamento de certificados SSL
+    tr: Açık kaynaklı SSL sertifika yönetim aracı
+    es-es: Herramienta de código abierto para gestionar certificados SSL
+    fa: ابزار متن‌باز مدیریت گواهی‌نامه‌های SSL
+    lo: ເຄື່ອງມືຈັດການໃບຢັ້ງຢືນ SSL ແບບໂອເພັນຊອດ
   type: tool
   crossVersionUpdate: true
   limit: 0

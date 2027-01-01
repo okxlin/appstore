@@ -19,6 +19,10 @@ additionalProperties:
     ko: 나만의 개인 AI 비서
     zh-Hant: 開源、自托管的個人 AI 助手
     zh: 开源、自托管的个人 AI 助手
+    tr: Kendi kişisel yapay zekâ asistanınız
+    es-es: Tu propio asistente personal de IA
+    fa: دستیار هوش مصنوعی شخصی خودتان
+    lo: ຜູ້ຊ່ວຍ AI ສ່ວນຕົວຂອງທ່ານ
   type: website
   crossVersionUpdate: true
   limit: 0

@@ -53,7 +53,7 @@ Docker Hub 镜像由上游 GitHub Actions 发布，当前有较高社区使用�
 
 当前提供 SQLite 和外部数据库两个安装版本。外部数据库版本内部再选择具体引擎：
 
-- `3.6.0`：SQLite，适合单机和个人使用，不需要安装数据库 runtime。
+- `3.7.3`：SQLite，适合单机和个人使用，不需要安装数据库 runtime。
 - `3.6.0&database`：通过同一个 1Panel 数据库服务选择器选择 MySQL 或 PostgreSQL runtime，并由面板创建应用数据库和用户。
 
 SQLite、MySQL 和 PostgreSQL 不能通过升级脚本静默互换。需要切换数据库引擎时，请按上游迁移文档执行备份、导入和客户端验证，再新建对应版本的应用；外部数据库变体检测到已有 SQLite `config.yaml` 时会拒绝启动，不会覆盖它。
@@ -65,7 +65,8 @@ PostgreSQL 选择器使用 1Panel 的 linked database 创建流程。当前 1Pan
 ## 升级说明
 
 - 版本升级前请备份 `APP_DATA_DIR` 和 `APP_CONFIG_DIR`，并阅读上游 release notes。
-- `3.6.0` SQLite 用户升级到后续 SQLite 版本时，安装脚本会保留已有 `config.yaml`、SQLite 数据库和数据目录；当前数据库变体是独立安装版本，不是 SQLite 到外部数据库的自动迁移器。
+- 从 `3.7.2` 升级到 `3.7.3` 时，保留原来的 `APP_DATA_DIR` 和 `APP_CONFIG_DIR` 表单值。两个版本使用相同容器挂载路径，1Panel Compose 会创建缺失的 bind 目录；升级不会搬移或清空已有 `config.yaml`、SQLite 数据库和笔记数据。升级前仍应备份这两个宿主目录。
+- 先前 SQLite 固定版本的用户也应在原 SQLite 安装上升级，不要改选外部数据库变体。SQLite、MySQL 和 PostgreSQL 之间没有自动迁移。
 - 外部数据库版本升级前请同时确认所选 runtime 仍为 `Running`，并备份外部数据库；1Panel 删除本应用时可能删除该应用关联的 linked schema/user，但不会删除共享 runtime 容器或其他应用的数据库资源。
 - 不要在应用运行时直接复制 SQLite 数据库目录；如需迁移，请先停止应用并同时保留 SQLite 的 `-wal`、`-shm` 文件。
 - 上游客户端插件和服务端版本应保持兼容，升级后请重新检查客户端同步和 WebSocket 连接。
@@ -83,6 +84,10 @@ The package uses the upstream-maintained Docker Hub application image `haierkeys
 - SQLite-based default deployment with no external database or cache dependency
 - One external-database variant with MySQL and PostgreSQL 1Panel runtime selectors
 - Persistent storage and configuration directories exposed through the 1Panel form
+
+## Upgrade notes
+
+When upgrading from `3.7.2` to `3.7.3`, keep the existing `APP_DATA_DIR` and `APP_CONFIG_DIR` form values. Both versions use the same container mount paths, and 1Panel Compose creates missing bind-source directories. The upgrade does not move or clear `config.yaml`, the SQLite database, or note data. Back up both host directories first. SQLite, MySQL, and PostgreSQL are separate install variants; this package does not migrate between them automatically.
 
 ## Security and permissions
 

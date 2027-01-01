@@ -41,6 +41,7 @@ Sandbox 容器内能访问 Docker Socket 的进程可以调用宿主机 Docker A
 - 从 `2026.12.24-sandbox` 升级到 `2026.12.26-sandbox` 时，保留现有配置目录、工作区和 Bridge 端口。旧 `.env` 中的 `OPENCLAW_BRIDGE_PORT` 会作为兼容回退值；新表单使用 `PANEL_APP_PORT_BRIDGE`。
 - Sandbox 升级会调用初始化脚本；只有 `openclaw.json` 缺失或为空时才执行首次 onboard。非空配置文件和工作区内容不会被重建或搬移。
 - 升级时保持 `OPENCLAW_CONFIG_DIR` 和 `OPENCLAW_WORKSPACE_DIR` 原值。默认相对路径继续指向同一 1Panel 应用数据目录；已有绝对路径必须存在，脚本不会更改该路径下的属主或文件内容。
+- 普通版本升级只迁移旧 Bridge 端口字段，不重新执行首次初始化，也不搬移已有配置或工作区数据。
 - 升级前请在 1Panel 中备份 `data/conf` 和 `data/workspace`。
 
 ## 配置项

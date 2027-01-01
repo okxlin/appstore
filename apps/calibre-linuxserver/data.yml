@@ -19,6 +19,10 @@ additionalProperties:
     ru: Настольный сервис электронных книг, поддерживаемый LinuxServer.io
     ms: Perkhidmatan desktop ebook yang diselenggara oleh LinuxServer.io
     pt-br: Servico desktop de ebooks mantido pela LinuxServer.io
+    tr: LinuxServer.io tarafından sürdürülen e-kitap masaüstü hizmeti
+    es-es: Servicio de escritorio de libros electrónicos mantenido por LinuxServer.io
+    fa: سرویس دسکتاپ کتاب الکترونیکی که توسط LinuxServer.io نگهداری می‌شود
+    lo: ບໍລິການ desktop ສຳລັບອີບຸກທີ່ດູແລໂດຍ LinuxServer.io
   type: tool
   crossVersionUpdate: true
   limit: 0

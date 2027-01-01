@@ -14,6 +14,10 @@ additionalProperties:
         ru: Веб-порт
         ms: Port Web
         pt-br: Porta Web
+        tr: Web bağlantı noktası
+        es-es: Puerto web
+        fa: درگاه وب
+        lo: ພອດເວັບ
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Каталог данных
         ms: Direktori Data
         pt-br: Diretório de Dados
+        tr: Veri dizini
+        es-es: Directorio de datos
+        fa: مسیر داده‌ها
+        lo: ໂຟນເດີຂໍ້ມູນ
       required: true
       type: text
     - default: ''
@@ -47,6 +55,10 @@ additionalProperties:
         ru: Ключ администратора
         ms: Kunci Pentadbir
         pt-br: Chave de Admin
+        tr: Yönetici anahtarı
+        es-es: Clave de administrador
+        fa: کلید مدیر
+        lo: ຄີຜູ້ດູແລ
       required: false
       type: password
     - default: auto
@@ -63,6 +75,10 @@ additionalProperties:
         ru: Режим сбора
         ms: Mod Pengumpulan
         pt-br: Modo de Coleta
+        tr: Toplayıcı modu
+        es-es: Modo del recopilador
+        fa: حالت جمع‌آوری
+        lo: ໂໝດການເກັບຂໍ້ມູນ
       required: true
       type: select
       values:
@@ -88,5 +104,9 @@ additionalProperties:
         ru: Источники CORS
         ms: Origin CORS
         pt-br: Origens CORS
+        tr: CORS kaynakları
+        es-es: Orígenes CORS
+        fa: مبدأهای CORS
+        lo: ແຫຼ່ງ CORS
       required: false
       type: text

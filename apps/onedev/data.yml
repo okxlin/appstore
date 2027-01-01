@@ -19,6 +19,10 @@ additionalProperties:
     ru: Самостоятельно размещаемый Git-сервер с CI/CD и Канбаном
     ms: Pelayan Git dihoskan sendiri dengan CI/CD dan Kanban
     pt-br: Servidor Git auto-hospedado com CI/CD e Kanban
+    tr: CI/CD ve Kanban özellikli, kendi barındırdığınız Git sunucusu
+    es-es: Servidor Git autohospedado con CI/CD y Kanban
+    fa: سرور Git خودمیزبان با CI/CD و کانبان
+    lo: ເຊີບເວີ Git ທີ່ໂຮສເອງ ພ້ອມ CI/CD ແລະ Kanban
   type: tool
   crossVersionUpdate: true
   limit: 0

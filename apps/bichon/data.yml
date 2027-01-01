@@ -19,6 +19,10 @@ additionalProperties:
     ru: Самостоятельно размещаемый сервис архивации и полнотекстового поиска почты
     ms: Perkhidmatan arkib dan carian teks penuh e-mel hos sendiri
     pt-br: Servico auto-hospedado de arquivamento e busca textual de emails
+    tr: Kendi sunucunuzda barındırılan e-posta arşivleme ve tam metin arama hizmeti
+    es-es: Servicio autoalojado de archivado de correo electrónico y búsqueda de texto completo
+    fa: سرویس خودمیزبان بایگانی ایمیل و جستجوی متن کامل
+    lo: ບໍລິການເກັບອີເມວແລະຄົ້ນຫາຂໍ້ຄວາມແບບເຕັມຮູບແບບ
   type: tool
   crossVersionUpdate: true
   limit: 0

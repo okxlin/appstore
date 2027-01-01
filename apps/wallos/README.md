@@ -1,38 +1,45 @@
 # Wallos
 
-## 应用简介
-开源个人订阅跟踪器。
+## 产品介绍
 
-英文说明：Open-Source Personal Subscription Tracker.
+Wallos 是开源的个人订阅管理应用，可记录定期付款并查看支出信息。
+
+## 主要功能
+
+- 管理订阅、付款周期、分类和付款方式。
+- 支持多币种和汇率换算。
+- 通过 Web 界面管理账单和提醒设置。
+- 6.4.0 支持按账户保存仪表板组件的顺序与显示状态，并修复 API 认证处理和到期日期相关问题。
 
 ## 部署说明
-- 本应用使用 Docker Compose 在 1Panel 中部署。
-- 应用分类：工具。
-- 支持架构：amd64。
-- 可选版本：`latest`；固定版本以应用商店当前版本目录和安装表单为准。
-- 安装后按应用表单中的端口访问 Web UI、SSH 或对应服务。
+
+- 固定版本为 `6.4.0`，另提供 `latest`。
+- Web 服务容器端口为 `80`，宿主机端口由 `PANEL_APP_PORT_HTTP` 设置。
+- `TIME_ZONE` 设置容器时区。
 
 ## 端口
+
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
-| PANEL_APP_PORT_HTTP | 端口 | 40212 | 是 |
+| PANEL_APP_PORT_HTTP | Web 管理界面端口 | 40212 | 是 |
 
 ## 数据持久化
-- `./data/db:/var/www/html/db`
-- `./data/logos:/var/www/html/images/uploads/logos`
 
-升级或迁移前，请在 1Panel 中备份上述数据目录。
+| 宿主机路径 | 容器路径 | 数据 |
+| --- | --- | --- |
+| `./data/db` | `/var/www/html/db` | Wallos 数据库和设置 |
+| `./data/logos` | `/var/www/html/images/uploads/logos` | 上传的图片 |
 
-## 配置项
-| 变量 | 说明 | 默认值 | 必填 |
-| --- | --- | --- | --- |
-| TIME_ZONE | 时区 | Asia/Shanghai | 是 |
+## 老用户升级
+
+- 从 `6.3.4` 升级时，保留现有 `PANEL_APP_PORT_HTTP` 和 `TIME_ZONE`。数据库和上传图片继续使用相同挂载点：`./data/db` 和 `./data/logos`。
+- `6.4.0` 启动时会运行上游数据库迁移，为每个账户增加默认为空的仪表板布局字段；旧账户继续使用默认布局，原订阅数据与其他设置保留。升级前请在 1Panel 备份数据库和图片目录。
 
 ## 使用说明
-- 安装完成后，在 1Panel 应用页面查看运行状态、端口和日志。
-- 首次启用前，请按安装表单填写域名、账号、密码、Token、数据目录等参数。
-- 如需对外开放访问，请同步检查防火墙、安全组和反向代理配置。
+
+安装后在 1Panel 应用页面查看运行状态、端口和日志。首次访问时创建 Wallos 账户，并在 Web 界面配置订阅和提醒。
 
 ## 参考资料
-- 官网: <https://github.com/ellite/Wallos>
-- 文档: <https://github.com/ellite/Wallos/blob/main/README.md>
+
+- [Wallos 官方项目](https://github.com/ellite/Wallos)
+- [Wallos 6.4.0 发布说明](https://github.com/ellite/Wallos/releases/tag/v6.4.0)
