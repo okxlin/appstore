@@ -1,7 +1,7 @@
 services:
   openclaw:
     container_name: ${CONTAINER_NAME}
-    image: "ghcr.io/okxlin/openclaw-sandbox:v2026.12.24-sandbox@sha256:5a0888a5b5fd520ff72d9bd41188eb8f1a9cea8059fd496b4f30a55bdb288aab"
+    image: "ghcr.io/okxlin/openclaw-sandbox:v2026.12.26-sandbox@sha256:4f91fa6a09b280ec31a5dbbc854d7a5e2ab09923484ca4cdfecf35ed3b88209b"
     restart: unless-stopped
     networks:
       - 1panel-network
@@ -19,7 +19,7 @@ services:
       - "${DOCKER_GID:-999}"
     ports:
       - ${PANEL_APP_PORT_HTTP}:${PANEL_APP_PORT_HTTP}
-      - ${OPENCLAW_BRIDGE_PORT}:18790
+      - "${PANEL_APP_PORT_BRIDGE:-${OPENCLAW_BRIDGE_PORT:-18790}}:18790"
     init: true
     command: [ "node", "dist/index.js", "gateway", "--bind", "${OPENCLAW_GATEWAY_BIND}", "--port", "${PANEL_APP_PORT_HTTP}" ]
     healthcheck:
