@@ -15,6 +15,10 @@ additionalProperties:
     ru: Приложение для редактирования названия, альбома, исполнителя, текста, обложки и др.
     ms: Aplikasi untuk mengedit tajuk, album, artis, lirik, kulit album dan lain-lain.
     pt-br: Aplicativo para editar título, álbum, artista, letras, capa e mais das músicas.
+    tr: Şarkı başlığını, albümü, sanatçıyı, şarkı sözlerini ve kapak görselini düzenleme uygulaması.
+    es-es: Aplicación para editar el título, el álbum, el artista, las letras, la portada y otros metadatos de canciones.
+    fa: برنامه‌ای برای ویرایش عنوان آهنگ، آلبوم، هنرمند، متن ترانه، تصویر جلد و موارد دیگر.
+    lo: ແອັບສຳລັບແກ້ໄຂຊື່ເພງ, ອາລະບ້ຳ, ສິລະປິນ, ເນື້ອເພງ, ຮູບປົກ ແລະຂໍ້ມູນອື່ນໆ.
   tags:
     - Media
   shortDescZh: 一款可以编辑歌曲的标题，专辑，艺术家，歌词，封面等信息的应用程序
