@@ -5,7 +5,7 @@ It answers you on the channels you already use (WhatsApp, Telegram, Slack, Disco
 
 If you want a personal, single-user assistant that feels local, fast, and always-on, this is it.
 
-## Highlights
+## Features
 
 - **Local-first Gateway** — single control plane for sessions, channels, tools, and events.
 - **Multi-channel inbox** — WhatsApp, Telegram, Slack, Discord, Google Chat, Signal, iMessage, BlueBubbles, Microsoft Teams, Matrix, Zalo, Zalo Personal, WebChat, macOS, iOS/Android.
@@ -18,9 +18,9 @@ If you want a personal, single-user assistant that feels local, fast, and always
 
 ## High-Risk Permission
 
-> **High risk: this app mounts the host Docker socket.**
+> **High risk: only the `*-sandbox` version mounts the host Docker socket; the ordinary fixed versions and `latest` do not.**
 
-A process inside the container with access to the socket can control the host Docker daemon and may obtain root-equivalent control of the host. Deploy only in a trusted environment and restrict who can access or change this app's configuration.
+A process inside a sandbox container with access to the socket can control the host Docker daemon and may obtain root-equivalent control of the host. Deploy that version only in a trusted environment and restrict who can access or change its configuration.
 
 ## Post-Deployment Guide
 
@@ -47,5 +47,6 @@ After deployment, to ensure OpenClaw operates correctly and can be accessed exte
 
 ## Upgrade Notice
 
-- On an upgrade, first-run setup runs only when `OPENCLAW_CONFIG_DIR/openclaw.json` is missing or empty. Existing configuration and workspace contents are preserved.
+- A normal upgrade only runs the legacy Bridge port migration in `scripts/upgrade.sh`; it does not rerun initialization or move existing configuration and workspace data.
+- Keep the existing `OPENCLAW_CONFIG_DIR` and `OPENCLAW_WORKSPACE_DIR` values during upgrades. The default relative paths continue to use the same 1Panel app data directory, so existing data is not moved. A custom absolute path must already exist; the initialization script does not change its ownership.
 - Back up `data/conf` and `data/workspace` in 1Panel before upgrading.
