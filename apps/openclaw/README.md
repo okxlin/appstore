@@ -1,7 +1,11 @@
 # OpenClaw
 
-## 应用简介
+## 产品介绍
 开源、自托管的个人 AI 助手。
+
+## 主要功能
+- 通过多个消息渠道使用个人 AI 助手。
+- 管理持久化配置和工作区。
 
 英文说明：Your own personal AI assistant.
 
@@ -10,20 +14,20 @@
 - 应用分类：AI。
 - 支持架构：amd64、arm64。
 - 当前固定版本 `*-sandbox` 镜像仅提供 `linux/amd64`；arm64 主机请选择其他支持该架构的版本。
-- 可选版本：`latest`；固定版本以应用商店当前版本目录和安装表单为准。
+- 可选版本：`2026.12.26-sandbox`、`2026.12.27` 和 `latest`。Sandbox 镜像只支持 amd64。
 - 安装后按应用表单中的端口访问 Web UI、SSH 或对应服务。
 
 ## 高风险权限
 
-> **高风险：本应用挂载宿主机 Docker Socket。**
+> **高风险：仅 `*-sandbox` 版本挂载宿主机 Docker Socket；普通固定版本与 `latest` 不挂载。**
 
-容器内能访问 Docker Socket 的进程可以调用宿主机 Docker API 管理容器和镜像，通常可借此获得等同宿主机 root 的控制能力。请只在可信环境部署，并限制可访问和修改本应用配置的用户。
+Sandbox 容器内能访问 Docker Socket 的进程可以调用宿主机 Docker API 管理容器和镜像，通常可借此获得等同宿主机 root 的控制能力。请只在可信环境部署该版本，并限制可访问和修改本应用配置的用户。
 
 ## 端口
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
 | PANEL_APP_PORT_HTTP | Web UI 端口 | 18789 | 是 |
-| OPENCLAW_BRIDGE_PORT | Bridge 端口 | 18790 | 是 |
+| PANEL_APP_PORT_BRIDGE（旧版 `OPENCLAW_BRIDGE_PORT`） | Bridge 端口 | 18790 | 是 |
 
 ## 数据持久化
 | 变量 | 说明 | 默认值 | 必填 |
@@ -34,7 +38,9 @@
 升级或迁移前，请在 1Panel 中备份上述数据目录。
 
 ## 升级提醒
-- 从旧版本升级时，仅当 `OPENCLAW_CONFIG_DIR/openclaw.json` 缺失或为空，才会执行首次初始化；已有配置和工作区内容会保留。
+- 从 `2026.12.24-sandbox` 升级到 `2026.12.26-sandbox` 时，保留现有配置目录、工作区和 Bridge 端口。旧 `.env` 中的 `OPENCLAW_BRIDGE_PORT` 会作为兼容回退值；新表单使用 `PANEL_APP_PORT_BRIDGE`。
+- Sandbox 升级会调用初始化脚本；只有 `openclaw.json` 缺失或为空时才执行首次 onboard。非空配置文件和工作区内容不会被重建或搬移。
+- 升级时保持 `OPENCLAW_CONFIG_DIR` 和 `OPENCLAW_WORKSPACE_DIR` 原值。默认相对路径继续指向同一 1Panel 应用数据目录；已有绝对路径必须存在，脚本不会更改该路径下的属主或文件内容。
 - 升级前请在 1Panel 中备份 `data/conf` 和 `data/workspace`。
 
 ## 配置项

@@ -5,7 +5,7 @@ It answers you on the channels you already use (WhatsApp, Telegram, Slack, Disco
 
 If you want a personal, single-user assistant that feels local, fast, and always-on, this is it.
 
-## Highlights
+## Features
 
 - **Local-first Gateway** — single control plane for sessions, channels, tools, and events.
 - **Multi-channel inbox** — WhatsApp, Telegram, Slack, Discord, Google Chat, Signal, iMessage, BlueBubbles, Microsoft Teams, Matrix, Zalo, Zalo Personal, WebChat, macOS, iOS/Android.
@@ -16,11 +16,17 @@ If you want a personal, single-user assistant that feels local, fast, and always
 - **Companion apps** — macOS menu bar app + iOS/Android nodes.
 - **Onboarding + skills** — wizard-driven setup with bundled/managed/workspace skills.
 
+## Available versions
+
+- `2026.12.26-sandbox` — sandbox image with host Docker socket access; amd64 only.
+- `2026.12.27` — regular fixed image.
+- `latest` — rolling image.
+
 ## High-Risk Permission
 
-> **High risk: this app mounts the host Docker socket.**
+> **High risk: only the `*-sandbox` version mounts the host Docker socket; the ordinary fixed versions and `latest` do not.**
 
-A process inside the container with access to the socket can control the host Docker daemon and may obtain root-equivalent control of the host. Deploy only in a trusted environment and restrict who can access or change this app's configuration.
+A process inside a sandbox container with access to the socket can control the host Docker daemon and may obtain root-equivalent control of the host. Deploy that version only in a trusted environment and restrict who can access or change its configuration.
 
 ## Post-Deployment Guide
 
@@ -47,5 +53,7 @@ After deployment, to ensure OpenClaw operates correctly and can be accessed exte
 
 ## Upgrade Notice
 
-- On an upgrade, first-run setup runs only when `OPENCLAW_CONFIG_DIR/openclaw.json` is missing or empty. Existing configuration and workspace contents are preserved.
+- When upgrading the sandbox version from `2026.12.24-sandbox` to `2026.12.26-sandbox`, the existing configuration directory, workspace, and Bridge port are retained. The old `.env` key `OPENCLAW_BRIDGE_PORT` remains a Compose fallback; new forms use `PANEL_APP_PORT_BRIDGE`.
+- The sandbox upgrade calls the initialization script. Onboarding runs only when `openclaw.json` is missing or empty; a non-empty configuration and workspace are not recreated or moved.
+- Keep the existing `OPENCLAW_CONFIG_DIR` and `OPENCLAW_WORKSPACE_DIR` values. Default relative paths continue to point to the same 1Panel app data directory. Existing absolute paths must already exist; the script does not change their ownership or contents.
 - Back up `data/conf` and `data/workspace` in 1Panel before upgrading.
