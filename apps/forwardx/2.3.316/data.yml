@@ -14,6 +14,10 @@ additionalProperties:
         ru: Веб-порт
         ms: Port Web
         pt-br: Porta Web
+        tr: Web bağlantı noktası
+        es-es: Puerto web
+        fa: درگاه وب
+        lo: ພອດເວັບ
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Секрет JWT
         ms: Rahsia JWT
         pt-br: Segredo JWT
+        tr: JWT gizli anahtarı
+        es-es: Secreto JWT
+        fa: رمز JWT
+        lo: ຄີລັບ JWT
       random: true
       required: true
       rule: paramComplexity
@@ -49,6 +57,10 @@ additionalProperties:
         ru: Каталог данных
         ms: Direktori Data
         pt-br: Diretório de Dados
+        tr: Veri dizini
+        es-es: Directorio de datos
+        fa: مسیر داده‌ها
+        lo: ໂຟນເດີຂໍ້ມູນ
       required: true
       type: text
     - default: ""
@@ -65,6 +77,10 @@ additionalProperties:
         ru: Токен Telegram-бота
         ms: Token Bot Telegram
         pt-br: Token do Bot do Telegram
+        tr: Telegram Botu Jetonu
+        es-es: Token del bot de Telegram
+        fa: توکن ربات تلگرام
+        lo: ໂທເຄັນບອດ Telegram
       required: false
       type: password
     - default: "true"
@@ -81,6 +97,10 @@ additionalProperties:
         ru: Длительный опрос Telegram
         ms: Undian Panjang Telegram
         pt-br: Long Polling do Telegram
+        tr: Telegram uzun yoklaması
+        es-es: Sondeo largo de Telegram
+        fa: دریافت طولانی تلگرام
+        lo: ການສອບຖາມແບບຍາວຂອງ Telegram
       required: true
       type: select
       values:
@@ -102,5 +122,9 @@ additionalProperties:
         ru: Часовой пояс
         ms: Zon Waktu
         pt-br: Fuso Horário
+        tr: Saat dilimi
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        lo: ເຂດເວລາ
       required: true
       type: text
