@@ -19,6 +19,10 @@ additionalProperties:
     ru: Прокси индексаторов трекеров, поддерживаемый LinuxServer.io
     ms: Proksi pengindeks penjejak yang diselenggara oleh LinuxServer.io
     pt-br: Proxy de indexadores de rastreadores mantido pela LinuxServer.io
+    tr: LinuxServer.io tarafından sürdürülen izleyici dizinleyici proxy'si
+    es-es: Proxy de índices de rastreadores mantenido por LinuxServer.io
+    fa: پروکسی فهرست‌ساز ردیاب که توسط LinuxServer.io نگهداری می‌شود
+    lo: ພຣັອກຊີດັດຊະນີ tracker ທີ່ດູແລໂດຍ LinuxServer.io
   type: tool
   crossVersionUpdate: true
   limit: 0
