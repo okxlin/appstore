@@ -58,61 +58,83 @@ set_env_value() {
   mv -f -- "$temp_file" "$ENV_FILE"
 }
 
-path_is_dotenv_safe() {
-  local value="$1"
-
-  case "$value" in
-    *$'\n'* | *$'\r'* | *\\* | *'$'* | *'#'* | *'"'* | *"'"*) return 1 ;;
-    *) return 0 ;;
+resolve_app_path() {
+  local key="$1"
+  local raw="$2"
+  local clean candidate resolved current part
+  local -a parts=()
+  case "$raw" in
+    ""|/*|.|..|../*|*/../*|*/..) echo "unsafe ${key} path" >&2; return 1 ;;
   esac
+  if [[ "$raw" =~ [[:cntrl:]] ]]; then
+    echo "unsafe ${key} path" >&2
+    return 1
+  fi
+  clean="${raw#./}"
+  [[ -n "$clean" ]] || { echo "unsafe ${key} path" >&2; return 1; }
+  command -v realpath >/dev/null 2>&1 || { echo "realpath is required" >&2; return 1; }
+  candidate="$ROOT_DIR/$clean"
+  resolved="$(realpath -m -- "$candidate")" || { echo "unsafe ${key} path" >&2; return 1; }
+  case "$resolved" in
+    "$ROOT_DIR"/*) ;;
+    *) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  current="$ROOT_DIR"
+  IFS='/' read -r -a parts <<< "$clean"
+  for part in "${parts[@]}"; do
+    [[ -z "$part" || "$part" == "." ]] && continue
+    current="$current/$part"
+    if [[ -L "$current" ]]; then
+      echo "unsafe ${key} path" >&2
+      return 1
+    fi
+  done
+  printf '%s\n' "$resolved"
 }
 
 [[ -f "$ENV_FILE" ]] || fail "Environment file not found: ${ENV_FILE}"
 [[ ! -L "$ENV_FILE" ]] || fail "Environment file must not be a symbolic link"
 [[ "$(id -u)" -eq 0 ]] || fail "Snipo init must run as root"
 
-if [[ ${APP_DATA_DIR+x} ]]; then
-  DATA_DIR_RAW="$APP_DATA_DIR"
-else
-  DATA_DIR_RAW="$(read_env_value APP_DATA_DIR)"
+DATA_DIR_RAW="${APP_DATA_DIR:-$(read_env_value APP_DATA_DIR)}"
+DATA_DIR_RAW="${DATA_DIR_RAW:-./data}"
+
+if printf '%s' "$DATA_DIR_RAW" | LC_ALL=C grep -Eq '[$#\\"]|[[:cntrl:]]'; then
+  fail "APP_DATA_DIR contains unsupported dotenv characters"
 fi
-DATA_DIR_RAW="$(strip_matching_quotes "${DATA_DIR_RAW:-./data}")"
 
-[[ -n "$DATA_DIR_RAW" ]] || fail "APP_DATA_DIR must not be empty"
-path_is_dotenv_safe "$DATA_DIR_RAW" || fail "APP_DATA_DIR contains unsupported dotenv characters"
+RETAINED_ROOT="${APP_ROOT_DIR}/retained-data"
 
-if [[ "$DATA_DIR_RAW" = /* ]]; then
-  [[ ! -L "$DATA_DIR_RAW" ]] || fail "APP_DATA_DIR must not be a symbolic link"
-  DATA_DIR_ABS="$(realpath -m -- "$DATA_DIR_RAW")"
-  [[ "$DATA_DIR_ABS" != "/" ]] || fail "APP_DATA_DIR must not be the filesystem root"
+if printf '%s' "$DATA_DIR_RAW" | grep -q '^/'; then
+  DATA_DIR_RAW="$(realpath -m -- "$DATA_DIR_RAW")"
+  ROOT_DIR=""
+  DATA_DIR_ABS="$(resolve_app_path APP_DATA_DIR "${DATA_DIR_RAW#/}")"
+  [[ -d "$DATA_DIR_ABS" ]] || fail "An absolute APP_DATA_DIR must already exist as a directory"
 else
+  [[ ! -L "$RETAINED_ROOT" ]] || fail "The retained data root must not be a symbolic link"
   CONTAINER_NAME_VALUE="$(read_env_value CONTAINER_NAME)"
   [[ "$CONTAINER_NAME_VALUE" =~ ^[A-Za-z0-9._-]+$ ]] || \
     fail "CONTAINER_NAME contains unsupported characters"
 
-  RETAINED_ROOT="${APP_ROOT_DIR}/retained-data"
-  [[ ! -L "$RETAINED_ROOT" ]] || fail "The retained data root must not be a symbolic link"
   RETAINED_INSTANCE_ROOT="${RETAINED_ROOT}/${CONTAINER_NAME_VALUE}"
   [[ ! -L "$RETAINED_INSTANCE_ROOT" ]] || fail "The retained instance root must not be a symbolic link"
-  DATA_DIR_PATH="${RETAINED_INSTANCE_ROOT}/${DATA_DIR_RAW#./}"
-  [[ ! -L "$DATA_DIR_PATH" ]] || fail "APP_DATA_DIR must not be a symbolic link"
-  RETAINED_INSTANCE_ABS="$(realpath -m -- "$RETAINED_INSTANCE_ROOT")"
-  DATA_DIR_ABS="$(realpath -m -- "$DATA_DIR_PATH")"
-  case "$DATA_DIR_ABS" in
-    "${RETAINED_INSTANCE_ABS}"/*) ;;
-    *) fail "Relative APP_DATA_DIR must remain inside the isolated retained-data directory" ;;
-  esac
+  ROOT_DIR="$RETAINED_INSTANCE_ROOT"
+  DATA_DIR_ABS="$(resolve_app_path APP_DATA_DIR "$DATA_DIR_RAW")"
+  if [[ -e "$DATA_DIR_ABS" && ! -d "$DATA_DIR_ABS" ]]; then
+    fail "APP_DATA_DIR must be a directory"
+  fi
+  if [[ ! -e "$DATA_DIR_ABS" ]]; then
+    install -d -m 0750 -- "$DATA_DIR_ABS"
+    [[ "$(resolve_app_path APP_DATA_DIR "$DATA_DIR_RAW")" == "$DATA_DIR_ABS" ]] || \
+      fail "APP_DATA_DIR changed during initialization"
+    chown 1000:1000 -- "$DATA_DIR_ABS"
+  fi
 
-  set_env_value APP_DATA_DIR "\"${DATA_DIR_ABS}\""
 fi
 
-if [[ -e "$DATA_DIR_ABS" && ! -d "$DATA_DIR_ABS" ]]; then
-  fail "APP_DATA_DIR must be a directory"
+if printf '%s' "$DATA_DIR_ABS" | LC_ALL=C grep -Eq '[$#\\"]|[[:cntrl:]]'; then
+  fail "APP_DATA_DIR resolves to a path with unsupported dotenv characters"
 fi
-if [[ ! -e "$DATA_DIR_ABS" ]]; then
-  install -d -m 0750 -- "$DATA_DIR_ABS"
-  chown 1000:1000 -- "$DATA_DIR_ABS"
-fi
-
 [[ "$(stat -c '%u:%g' "$DATA_DIR_ABS")" == "1000:1000" ]] || \
   fail "APP_DATA_DIR must be owned by UID/GID 1000:1000"
+set_env_value APP_DATA_DIR "\"${DATA_DIR_ABS}\""
