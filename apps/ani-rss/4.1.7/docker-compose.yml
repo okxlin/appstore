@@ -1,0 +1,19 @@
+services:
+  ani-rss:
+    container_name: ${CONTAINER_NAME}
+    environment:
+    - PUID=0
+    - PGID=0
+    - UMASK=022
+    - SERVER_PORT=${PANEL_APP_PORT_HTTP}
+    - CONFIG=/config
+    - TZ=Asia/Shanghai
+    - JAVA_OPTS=-Xms64m -Xmx512m -Xss256k -XX:+UseG1GC
+    image: "wushuo894/ani-rss:v4.1.7@sha256:df3067e7126888cb759ed111da9961bd6d22498370cba95339e4e65e36e75292"
+    labels:
+      createdBy: Apps
+    network_mode: host
+    restart: always
+    volumes:
+    - ./config:/config
+    - ${MEDIA_PATH}:/Media

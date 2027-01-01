@@ -1,0 +1,49 @@
+additionalProperties:
+  formFields:
+  - default: ''
+    edit: true
+    envKey: MEDIA_PATH
+    label:
+      en: Media directory
+      es-ES: Directorio multimedia
+      es-es: Directorio multimedia
+      fa: پوشه رسانه
+      ja: メディアディレクトリ
+      ko: 미디어 디렉터리
+      lo: ໂຟນເດີສື່
+      ms: Direktori media
+      pt-BR: Diretório de mídia
+      pt-br: Diretório de mídia
+      ru: Каталог медиа
+      tr: Medya dizini
+      zh: 媒体目录
+      zh-Hant: 媒體目錄
+      zh-hant: 媒體目錄
+    labelEn: Media directory
+    labelZh: 媒体目录
+    required: true
+    type: text
+  - default: 7789
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    label:
+      en: HTTP port
+      es-ES: Puerto HTTP
+      es-es: Puerto HTTP
+      fa: درگاه HTTP
+      ja: HTTP ポート
+      ko: HTTP 포트
+      lo: ພອດ HTTP
+      ms: Port HTTP
+      pt-BR: Porta HTTP
+      pt-br: Porta HTTP
+      ru: Порт HTTP
+      tr: HTTP bağlantı noktası
+      zh: HTTP 端口
+      zh-Hant: HTTP 連接埠
+      zh-hant: HTTP 連接埠
+    labelEn: HTTP port
+    labelZh: HTTP 端口
+    required: true
+    rule: paramPort
+    type: number
