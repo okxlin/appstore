@@ -1,22 +1,24 @@
 # OneDev
 
-## 应用简介
+## 产品介绍
 具有 CI/CD 和 Kanban 的自托管 Git 服务器。
 
-英文说明：Self-hosted Git Server with CI/CD and Kanban.
+## 主要功能
+- 自托管 Git 仓库管理。
+- 集成 CI/CD 构建和 Kanban 项目管理。
 
 ## 部署说明
 - 本应用使用 Docker Compose 在 1Panel 中部署。
 - 应用分类：运维。
 - 支持架构：amd64。
-- 可选版本：`latest`；固定版本以应用商店当前版本目录和安装表单为准。
+- 可选版本：固定版 `18.0.0` 和 `latest`。
 - 安装后按应用表单中的端口访问 Web UI、SSH 或对应服务。
 
 ## 端口
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
 | PANEL_APP_PORT_HTTP | 端口 | 40085 | 是 |
-| SSH_PORT | SSH端口 | 40086 | 是 |
+| PANEL_APP_PORT_SSH | SSH端口 | 40086 | 是 |
 
 ## 数据持久化
 | 变量 | 说明 | 默认值 | 必填 |
@@ -24,6 +26,11 @@
 | DATA_PATH | 数据文件夹路径 | ./data | 是 |
 
 升级或迁移前，请在 1Panel 中备份上述数据目录。
+
+## 老用户升级
+
+- 从 `17.2.13` 升级到 `18.0.0` 时，保留现有 `DATA_PATH`、Web 端口和 SSH 端口。旧安装的 `SSH_PORT` 会作为兼容回退值供新 Compose 使用，不需要手工改写旧 `.env`；新安装使用 `PANEL_APP_PORT_SSH`。服务仍将完整数据目录挂载到 `/opt/onedev`；升级前请先在 1Panel 备份该目录。
+- OneDev `18.0.0` 的上游兼容说明列出了 `17.2.12` 的 MySQL 驱动迁移；当前固定版 `17.2.13` 已包含该改动。若自定义了 JDBC 选项，请按上游说明确认 MariaDB Connector/J 兼容性。
 
 ## 安全风险
 
@@ -38,3 +45,5 @@
 - 官网: <https://onedev.io>
 - 文档: <https://docs.onedev.io>
 - 源码: <https://github.com/theonedev/onedev>
+- 18.0.0 发布: <https://github.com/theonedev/onedev/releases/tag/v18.0.0>
+- 升级兼容说明: <https://code.onedev.io/onedev/server/~builds/9008/markdown/Incompatibilities/server-product/system/incompatibilities/incompatibilities.md>
