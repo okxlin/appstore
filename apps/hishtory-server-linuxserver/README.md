@@ -1,9 +1,12 @@
 # hiSHtory Server
 
-## 应用简介
+## 产品介绍
 hiSHtory Shell 历史同步服务。
 
-英文说明：Shell history sync server maintained by LinuxServer.io.
+## 主要功能
+- 在多台设备之间同步 shell 历史记录。
+- 支持 SQLite 本地数据库，也可配置 PostgreSQL 连接 URI。
+- 由 LinuxServer.io 维护容器镜像。
 
 ## 部署说明
 - 本应用使用 Docker Compose 在 1Panel 中部署。
@@ -22,7 +25,7 @@ hiSHtory Shell 历史同步服务。
 | --- | --- | --- | --- |
 | CONFIG_PATH | 配置文件路径 | ./data/config | 是 |
 
-升级或迁移前，请在 1Panel 中备份上述数据目录。
+升级或迁移前，请在 1Panel 中备份上述数据目录。`CONFIG_PATH` 到容器 `/config` 的挂载和默认 `HISHTORY_SQLITE_DB=/config/hishtory.db` 在本次镜像更新中保持不变；已有配置和 SQLite 数据会继续使用同一目录。
 
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |

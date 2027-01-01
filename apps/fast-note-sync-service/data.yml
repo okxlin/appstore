@@ -19,6 +19,10 @@ additionalProperties:
     ru: Высокопроизводительный сервис синхронизации заметок Obsidian с низкой задержкой
     ms: Perkhidmatan penyegerakan nota Obsidian berprestasi tinggi dan kependaman rendah
     pt-br: Serviço de sincronização de notas Obsidian de alto desempenho e baixa latência
+    tr: Yüksek performanslı ve düşük gecikmeli Obsidian not senkronizasyon hizmeti
+    es-es: Servicio de sincronización de notas de Obsidian de alto rendimiento y baja latencia
+    fa: سرویس همگام‌سازی یادداشت Obsidian با عملکرد بالا و تأخیر کم
+    lo: ບໍລິການຊິງຄ໌ບັນທຶກ Obsidian ປະສິດທິພາບສູງ ແລະຄວາມໜ່ວງຕ່ຳ
   type: tool
   crossVersionUpdate: true
   limit: 0

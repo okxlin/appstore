@@ -19,6 +19,10 @@ additionalProperties:
     ru: Локальный движок оркестрации рабочих процессов
     ms: Enjin orkestrasi aliran kerja yang mengutamakan penggunaan setempat
     pt-br: Mecanismo local de orquestracao de fluxos de trabalho
+    tr: Yerel öncelikli iş akışı düzenleme motoru
+    es-es: Motor de orquestación de flujos de trabajo con prioridad local
+    fa: موتور ارکستراسیون گردش‌کار با اولویت محلی
+    lo: ເຄື່ອງຈັດການລຳດັບວຽກທີ່ເນັ້ນການໃຊ້ງານໃນເຄື່ອງ
   type: tool
   crossVersionUpdate: true
   limit: 0

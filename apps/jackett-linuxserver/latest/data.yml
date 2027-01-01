@@ -14,6 +14,10 @@ additionalProperties:
         ru: HTTP-порт
         ms: Port HTTP
         pt-br: Porta HTTP
+        tr: HTTP bağlantı noktası
+        es-es: Puerto HTTP
+        fa: درگاه HTTP
+        lo: ພອດ HTTP
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Путь к папке конфигурации
         ms: Laluan folder konfigurasi
         pt-br: Caminho da pasta de configuração
+        tr: Yapılandırma klasörü yolu
+        es-es: Ruta de la carpeta de configuración
+        fa: مسیر پوشه پیکربندی
+        lo: ເສັ້ນທາງໂຟນເດີການຕັ້ງຄ່າ
       required: true
       type: text
     - default: ./data/downloads
@@ -47,6 +55,10 @@ additionalProperties:
         ru: Каталог загрузок blackhole
         ms: Laluan muat turun blackhole
         pt-br: Caminho de downloads blackhole
+        tr: Blackhole indirme klasörü yolu
+        es-es: Ruta de descargas de blackhole
+        fa: مسیر دانلودهای blackhole
+        lo: ເສັ້ນທາງດາວໂຫຼດ blackhole
       required: true
       type: text
     - default: Asia/Shanghai
@@ -63,6 +75,10 @@ additionalProperties:
         ru: Часовой пояс
         ms: Zon waktu
         pt-br: Fuso horário
+        tr: Saat dilimi
+        es-es: Zona horaria
+        fa: منطقه زمانی
+        lo: ເຂດເວລາ
       required: true
       type: text
     - default: "true"
@@ -79,6 +95,10 @@ additionalProperties:
         ru: Автообновление
         ms: Kemas kini automatik
         pt-br: Atualizacao automatica
+        tr: Otomatik güncelleme
+        es-es: Actualización automática
+        fa: به‌روزرسانی خودکار
+        lo: ອັບເດດອັດຕະໂນມັດ
       required: true
       type: select
       values:
@@ -100,5 +120,9 @@ additionalProperties:
         ru: Дополнительные параметры запуска
         ms: Pilihan jalan tambahan
         pt-br: Opcoes extras de execucao
+        tr: Ek çalıştırma seçenekleri
+        es-es: Opciones adicionales de ejecución
+        fa: گزینه‌های اضافی اجرا
+        lo: ຕົວເລືອກການຮັນເພີ່ມເຕີມ
       required: false
       type: text

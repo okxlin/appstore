@@ -1,0 +1,98 @@
+additionalProperties:
+  description:
+    en: Self-hosted Git server with CI/CD and Kanban.
+    zh: 具有 CI/CD 和 Kanban 的自托管 Git 服务器。
+    zh-Hant: 具備 CI/CD 和 Kanban 的自託管 Git 伺服器。
+    ja: CI/CD とカンバンを備えたセルフホスト Git サーバー。
+    ko: CI/CD와 칸반을 갖춘 자체 호스팅 Git 서버.
+    ru: Самостоятельно размещаемый Git-сервер с CI/CD и канбаном.
+    ms: Pelayan Git kendalian sendiri dengan CI/CD dan Kanban.
+    pt-br: Servidor Git auto-hospedado com CI/CD e Kanban.
+    tr: CI/CD ve Kanban özellikli, kendi barındırdığınız Git sunucusu.
+    es-es: Servidor Git autohospedado con CI/CD y Kanban.
+    fa: سرور Git خودمیزبان با CI/CD و کانبان.
+    lo: ເຊີບເວີ Git ທີ່ໂຮສເອງ ພ້ອມ CI/CD ແລະ Kanban.
+  formFields:
+    - default: 40085
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      label:
+        en: 'Port'
+        zh: '端口'
+        zh-Hant: '埠'
+        ja: 'ポート'
+        ko: '포트'
+        ru: 'Порт'
+        ms: 'Port'
+        pt-br: 'Porta'
+        tr: 'Bağlantı noktası'
+        es-es: 'Puerto'
+        fa: 'درگاه'
+        lo: 'ພອດ'
+      required: true
+      rule: paramPort
+      type: number
+    - default: 40086
+      edit: true
+      envKey: PANEL_APP_PORT_SSH
+      labelEn: SSH Port
+      labelZh: SSH端口
+      label:
+        en: 'SSH Port'
+        zh: '面板内SSH端口'
+        zh-Hant: '面板內 SSH 埠'
+        ja: 'SSH ポート'
+        ko: 'SSH 포트'
+        ru: 'Порт SSH'
+        ms: 'Port SSH'
+        pt-br: 'Porta SSH'
+        tr: 'SSH Bağlantı Noktası'
+        es-es: 'Puerto SSH'
+        fa: 'درگاه SSH'
+        lo: 'ພອດ SSH'
+      required: true
+      rule: paramPort
+      type: number
+    - default: ./data
+      edit: true
+      envKey: DATA_PATH
+      labelEn: Data folder path
+      labelZh: 数据文件夹路径
+      label:
+        en: 'Data folder path'
+        zh: '数据文件夹路径'
+        zh-Hant: '資料夾路徑'
+        ja: 'データフォルダパス'
+        ko: '데이터 폴더 경로'
+        ru: 'Путь к папке данных'
+        ms: 'Laluan folder data'
+        pt-br: 'Caminho da pasta de dados'
+        tr: 'Klasör yolu'
+        es-es: 'Ruta de la carpeta de datos'
+        fa: 'مسیر پوشهٔ داده'
+        lo: 'ເສັ້ນທາງໂຟນເດີຂໍ້ມູນ'
+      required: true
+      type: text
+    # Keep the old variable declared so upgrades can reuse existing .env values.
+    - default: 40086
+      edit: false
+      envKey: SSH_PORT
+      labelEn: Legacy SSH port
+      labelZh: 旧版 SSH 端口
+      label:
+        en: 'Legacy SSH port'
+        zh: '旧版 SSH 端口'
+        zh-Hant: '舊版 SSH 埠'
+        ja: '旧 SSH ポート'
+        ko: '이전 SSH 포트'
+        ru: 'Устаревший порт SSH'
+        ms: 'Port SSH lama'
+        pt-br: 'Porta SSH antiga'
+        tr: 'Eski SSH bağlantı noktası'
+        es-es: 'Puerto SSH heredado'
+        fa: 'درگاه قدیمی SSH'
+        lo: 'ພອດ SSH ເກົ່າ'
+      required: false
+      type: number

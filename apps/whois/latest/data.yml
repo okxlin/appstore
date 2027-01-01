@@ -14,6 +14,10 @@ additionalProperties:
         ru: Адрес привязки
         ms: Alamat ikatan
         pt-br: Endereco de vinculacao
+        tr: Bağlama adresi
+        es-es: Dirección de enlace
+        fa: نشانی اتصال
+        lo: ທີ່ຢູ່ການຜູກມັດ
       required: true
       type: text
     - default: 38043
@@ -30,6 +34,10 @@ additionalProperties:
         ru: HTTP-порт
         ms: Port HTTP
         pt-br: Porta HTTP
+        tr: HTTP bağlantı noktası
+        es-es: Puerto HTTP
+        fa: درگاه HTTP
+        lo: ພອດ HTTP
       required: true
       rule: paramPort
       type: number

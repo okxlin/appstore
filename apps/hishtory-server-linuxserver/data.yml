@@ -19,6 +19,10 @@ additionalProperties:
     ru: Сервер синхронизации истории shell, поддерживаемый LinuxServer.io
     ms: Pelayan penyegerakan sejarah shell yang diselenggara oleh LinuxServer.io
     pt-br: Servidor de sincronizacao de historico shell mantido pela LinuxServer.io
+    tr: LinuxServer.io tarafından sürdürülen kabuk geçmişi eşitleme sunucusu
+    es-es: Servidor de sincronización del historial de shell mantenido por LinuxServer.io
+    fa: سرور همگام‌سازی تاریخچه شل که توسط LinuxServer.io نگهداری می‌شود
+    lo: ເຊີບເວີຊິງໂຄຣໄນປະຫວັດ shell ທີ່ດູແລໂດຍ LinuxServer.io
   type: tool
   crossVersionUpdate: true
   limit: 0
