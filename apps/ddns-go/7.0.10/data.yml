@@ -14,15 +14,10 @@ additionalProperties:
         ru: 'Порт'
         ms: 'Port'
         pt-br: 'Porta'
-        tr: 'Bağlantı noktası'
-        es-es: 'Puerto'
-        fa: 'درگاه'
-        lo: 'ພອດ'
       required: true
       rule: paramPort
       type: number
     - default: "./data"
-      edit: false
       disabled: true
       envKey: DATA_PATH
       labelEn: Data Path
@@ -36,9 +31,5 @@ additionalProperties:
         ru: 'Путь к данным'
         ms: 'Laluan data'
         pt-br: 'Caminho de dados'
-        tr: 'Veri yolu'
-        es-es: 'Ruta de datos'
-        fa: 'مسیر داده'
-        lo: 'ເສັ້ນທາງຂໍ້ມູນ'
       required: true
       type: text
