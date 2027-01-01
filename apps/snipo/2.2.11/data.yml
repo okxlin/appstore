@@ -6,6 +6,10 @@ additionalProperties:
       labelEn: Bind Address
       labelZh: 绑定地址
       label:
+        tr: "Bağlantı Adresi"
+        es-es: "Dirección de enlace"
+        fa: "نشانی اتصال"
+        lo: "ທີ່ຢູ່ຜູກມັດ"
         en: Bind Address
         zh: 绑定地址
         zh-Hant: 綁定位址
@@ -22,6 +26,10 @@ additionalProperties:
       labelEn: HTTP Port
       labelZh: HTTP 端口
       label:
+        tr: "HTTP Bağlantı Noktası"
+        es-es: "Puerto HTTP"
+        fa: "پورت HTTP"
+        lo: "ພອດ HTTP"
         en: HTTP Port
         zh: HTTP 端口
         zh-Hant: HTTP 連接埠
@@ -39,6 +47,10 @@ additionalProperties:
       labelEn: Master Password
       labelZh: 主密码
       label:
+        tr: "Ana Parola"
+        es-es: "Contraseña maestra"
+        fa: "گذرواژه اصلی"
+        lo: "ລະຫັດຜ່ານຫຼັກ"
         en: Master Password
         zh: 主密码
         zh-Hant: 主密碼
@@ -57,6 +69,10 @@ additionalProperties:
       labelEn: Session Secret (Auto-generated)
       labelZh: 会话密钥（自动生成）
       label:
+        tr: "Oturum Gizli Anahtarı (Otomatik oluşturulur)"
+        es-es: "Secreto de sesión (generado automáticamente)"
+        fa: "کلید نشست (تولید خودکار)"
+        lo: "ລະຫັດລັບເຊດຊັນ (ສ້າງອັດຕະໂນມັດ)"
         en: Session Secret (Auto-generated)
         zh: 会话密钥（自动生成）
         zh-Hant: 工作階段密鑰（自動產生）
@@ -74,6 +90,10 @@ additionalProperties:
       labelEn: Encryption Salt (Auto-generated)
       labelZh: 加密盐（自动生成）
       label:
+        tr: "Şifreleme Tuzu (Otomatik oluşturulur)"
+        es-es: "Sal de cifrado (generada automáticamente)"
+        fa: "نمک رمزنگاری (تولید خودکار)"
+        lo: "ເກືອການເຂົ້າລະຫັດ (ສ້າງອັດຕະໂນມັດ)"
         en: Encryption Salt (Auto-generated)
         zh: 加密盐（自动生成）
         zh-Hant: 加密鹽值（自動產生）
@@ -91,6 +111,10 @@ additionalProperties:
       labelEn: Session Duration
       labelZh: 会话有效期
       label:
+        tr: "Oturum Süresi"
+        es-es: "Duración de la sesión"
+        fa: "مدت نشست"
+        lo: "ໄລຍະເວລາເຊດຊັນ"
         en: Session Duration
         zh: 会话有效期
         zh-Hant: 工作階段有效期
@@ -107,6 +131,10 @@ additionalProperties:
       labelEn: Trust Reverse Proxy Headers
       labelZh: 信任反向代理请求头
       label:
+        tr: "Ters Proxy Başlıklarına Güven"
+        es-es: "Confiar en las cabeceras del proxy inverso"
+        fa: "اعتماد به سرآیندهای پراکسی معکوس"
+        lo: "ເຊື່ອຖືເຮດເດີ proxy ກັບຄືນ"
         en: Trust Reverse Proxy Headers
         zh: 信任反向代理请求头
         zh-Hant: 信任反向代理請求標頭
@@ -128,6 +156,10 @@ additionalProperties:
       labelEn: Maximum Files per Snippet
       labelZh: 每个片段的最大文件数
       label:
+        tr: "Parça Başına En Fazla Dosya"
+        es-es: "Máximo de archivos por fragmento"
+        fa: "حداکثر فایل‌ها در هر قطعه"
+        lo: "ຈຳນວນໄຟລ໌ສູງສຸດຕໍ່ snippet"
         en: Maximum Files per Snippet
         zh: 每个片段的最大文件数
         zh-Hant: 每個片段的最大檔案數
@@ -144,6 +176,10 @@ additionalProperties:
       labelEn: Enable Public Snippets
       labelZh: 启用公开片段
       label:
+        tr: "Herkese Açık Parçaları Etkinleştir"
+        es-es: "Habilitar fragmentos públicos"
+        fa: "فعال‌سازی قطعه‌های عمومی"
+        lo: "ເປີດໃຊ້ snippet ສາທາລະນະ"
         en: Enable Public Snippets
         zh: 启用公开片段
         zh-Hant: 啟用公開片段
@@ -165,6 +201,10 @@ additionalProperties:
       labelEn: Enable API Tokens
       labelZh: 启用 API Token
       label:
+        tr: "API Belirteçlerini Etkinleştir"
+        es-es: "Habilitar tokens de API"
+        fa: "فعال‌سازی توکن‌های API"
+        lo: "ເປີດໃຊ້ API token"
         en: Enable API Tokens
         zh: 启用 API Token
         zh-Hant: 啟用 API Token
@@ -186,6 +226,10 @@ additionalProperties:
       labelEn: Enable Backup and Restore
       labelZh: 启用备份与恢复
       label:
+        tr: "Yedekleme ve Geri Yüklemeyi Etkinleştir"
+        es-es: "Habilitar copia de seguridad y restauración"
+        fa: "فعال‌سازی پشتیبان‌گیری و بازیابی"
+        lo: "ເປີດໃຊ້ການສຳຮອງ ແລະ ການກູ້ຄືນ"
         en: Enable Backup and Restore
         zh: 启用备份与恢复
         zh-Hant: 啟用備份與還原
@@ -207,6 +251,10 @@ additionalProperties:
       labelEn: Log Level
       labelZh: 日志级别
       label:
+        tr: "Günlük Düzeyi"
+        es-es: "Nivel de registro"
+        fa: "سطح گزارش"
+        lo: "ລະດັບບັນທຶກ"
         en: Log Level
         zh: 日志级别
         zh-Hant: 日誌級別
@@ -232,6 +280,10 @@ additionalProperties:
       labelEn: Log Format
       labelZh: 日志格式
       label:
+        tr: "Günlük Biçimi"
+        es-es: "Formato de registro"
+        fa: "قالب گزارش"
+        lo: "ຮູບແບບບັນທຶກ"
         en: Log Format
         zh: 日志格式
         zh-Hant: 日誌格式
@@ -253,6 +305,10 @@ additionalProperties:
       labelEn: Data Directory
       labelZh: 数据目录
       label:
+        tr: "Veri Dizini"
+        es-es: "Directorio de datos"
+        fa: "فهرست داده"
+        lo: "ໄດເຣັກທໍຣີຂໍ້ມູນ"
         en: Data Directory
         zh: 数据目录
         zh-Hant: 資料目錄

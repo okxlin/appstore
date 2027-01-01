@@ -19,6 +19,10 @@ additionalProperties:
     ru: Легковесный менеджер фрагментов кода для одного пользователя
     ms: Pengurus cebisan kod ringan untuk seorang pengguna
     pt-br: Gerenciador leve de trechos de codigo para um unico usuario
+    tr: "Hafif, tek kullanıcılı kod parçacığı yöneticisi"
+    es-es: "Gestor ligero de fragmentos de código para un solo usuario"
+    fa: "مدیر سبک‌وزن قطعه‌کد برای یک کاربر"
+    lo: "ໂປຣແກຣມຈັດການ snippet ແບບຜູ້ໃຊ້ດຽວທີ່ເບົາ"
   type: website
   crossVersionUpdate: true
   limit: 0
