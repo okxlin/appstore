@@ -1,9 +1,12 @@
 # Jackett
 
-## 应用简介
-Jackett 索引器代理。
+## 产品介绍
+Jackett 是一个 tracker 索引器代理，可将多种 tracker 搜索接口统一提供给下载客户端。
 
-英文说明：Tracker indexer proxy maintained by LinuxServer.io.
+## 主要功能
+- 统一管理并查询多种 tracker。
+- 向下载客户端提供 Torznab 等兼容接口。
+- 使用由 LinuxServer.io 维护的容器镜像。
 
 ## 部署说明
 - 本应用使用 Docker Compose 在 1Panel 中部署。
@@ -23,7 +26,7 @@ Jackett 索引器代理。
 | CONFIG_PATH | 配置文件路径 | ./data/config | 是 |
 | DOWNLOAD_PATH | 黑洞下载目录 | ./data/downloads | 是 |
 
-升级或迁移前，请在 1Panel 中备份上述数据目录。
+升级或迁移前，请在 1Panel 中备份配置和下载目录。本次镜像更新不改变 `CONFIG_PATH`、`DOWNLOAD_PATH` 的挂载目标和现有配置；升级后继续沿用原有目录。
 
 ## 配置项
 | 变量 | 说明 | 默认值 | 必填 |
