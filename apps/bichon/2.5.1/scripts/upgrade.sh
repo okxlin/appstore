@@ -3,6 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 APP_DIR="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+ROOT_DIR="$APP_DIR"
 ENV_FILE="${ENV_FILE:-$APP_DIR/.env}"
 ADMIN_IMAGE="rustmailer/bichon:2.3.0"
 
@@ -19,26 +20,64 @@ read_env_value() {
   printf '%s\n' "$value"
 }
 
+resolve_app_path() {
+  local key="$1"
+  local raw="$2"
+  local clean candidate resolved current part
+  local -a parts=()
+  case "$raw" in
+    ""|/*|.|..|../*|*/../*|*/..) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  if [[ "$raw" =~ [[:cntrl:]] ]]; then
+    echo "unsafe ${key} path" >&2
+    return 1
+  fi
+  clean="${raw#./}"
+  [[ -n "$clean" ]] || { echo "unsafe ${key} path" >&2; return 1; }
+  command -v realpath >/dev/null 2>&1 || { echo "realpath is required" >&2; return 1; }
+  candidate="$ROOT_DIR/$clean"
+  resolved="$(realpath -m -- "$candidate")" || { echo "unsafe ${key} path" >&2; return 1; }
+  case "$resolved" in
+    "$ROOT_DIR"/*) ;;
+    *) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  current="$ROOT_DIR"
+  IFS='/' read -r -a parts <<< "$clean"
+  for part in "${parts[@]}"; do
+    [[ -z "$part" || "$part" == "." ]] && continue
+    current="$current/$part"
+    if [[ -L "$current" ]]; then
+      echo "unsafe ${key} path" >&2
+      return 1
+    fi
+  done
+  printf '%s\n' "$resolved"
+}
+
 "$SCRIPT_DIR/init.sh"
 
 APP_DATA_DIR="${APP_DATA_DIR:-$(read_env_value APP_DATA_DIR)}"
 APP_DATA_DIR="${APP_DATA_DIR:-./data}"
-if [[ "$APP_DATA_DIR" = /* ]]; then
-  RESOLVED_DATA_DIR="$(realpath -m -- "$APP_DATA_DIR")"
-else
-  RESOLVED_DATA_DIR="$(realpath -m -- "$APP_DIR/${APP_DATA_DIR#./}")"
-  case "$RESOLVED_DATA_DIR" in
-    "$APP_DIR"/*) ;;
-    *)
-      printf 'Relative APP_DATA_DIR must remain inside the application directory\n' >&2
-      exit 1
-      ;;
-  esac
+DATA_DIR="$APP_DATA_DIR"
+APP_ROOT_DIR="$ROOT_DIR"
+ABSOLUTE_DATA_DIR=0
+if test "$DATA_DIR" != "${DATA_DIR#/}"; then
+  ABSOLUTE_DATA_DIR=1
+  DATA_DIR="${DATA_DIR#/}"
+  ROOT_DIR=""
 fi
+RESOLVED_DATA_DIR="$(resolve_app_path APP_DATA_DIR "$DATA_DIR")"
+ROOT_DIR="$APP_ROOT_DIR"
 [[ -d "$RESOLVED_DATA_DIR" ]] || {
   printf 'APP_DATA_DIR does not exist: %s\n' "$RESOLVED_DATA_DIR" >&2
   exit 1
 }
+if [[ "$ABSOLUTE_DATA_DIR" == 1 ]]; then
+  [[ "$(stat -c '%u:%g' -- "$RESOLVED_DATA_DIR")" == '1000:1000' ]] || {
+    printf 'Absolute APP_DATA_DIR must be owned by UID/GID 1000:1000\n' >&2
+    exit 1
+  }
+fi
 
 docker_args=(docker run --rm --network none --user 1000:1000 --mount "type=bind,source=$RESOLVED_DATA_DIR,target=/data" --env BICHON_ROOT_DIR=/data)
 if [[ -n "${BICHON_INDEX_DIR:-$(read_env_value BICHON_INDEX_DIR)}" ]]; then
