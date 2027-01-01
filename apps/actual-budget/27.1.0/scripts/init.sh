@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
 
 read_env_value() {
   local key="$1"
-  local value
-
   [[ -f "$ENV_FILE" ]] || return 0
+  local value
   value="$(sed -n "s/^${key}=//p" "$ENV_FILE" | tail -n 1)"
   case "$value" in
     \"*\") value="${value#\"}"; value="${value%\"}" ;;
@@ -17,39 +18,66 @@ read_env_value() {
   printf '%s\n' "$value"
 }
 
-raw="${APP_DATA_DIR:-}"
-if [[ -z "$raw" ]]; then
-  raw="$(read_env_value APP_DATA_DIR)"
-fi
-raw="${raw:-./data}"
-
-[[ -n "$raw" ]] || {
-  printf 'APP_DATA_DIR must not be empty\n' >&2
-  exit 1
+configured_value() {
+  local key="$1"
+  local default_value="$2"
+  local value
+  value="${!key:-}"
+  if [[ -z "$value" ]]; then
+    value="$(read_env_value "$key")"
+  fi
+  printf '%s\n' "${value:-$default_value}"
 }
-if [[ "$raw" = /* ]]; then
-  printf 'APP_DATA_DIR must be relative to the application version directory\n' >&2
-  exit 1
-fi
 
-path="$(realpath -m -- "$ROOT_DIR/${raw#./}")"
-case "$path" in
-  "$ROOT_DIR"/*) ;;
-  *)
-    printf 'APP_DATA_DIR must remain inside the application version directory\n' >&2
-    exit 1
-    ;;
-esac
+resolve_app_path() {
+  local key="$1"
+  local raw="$2"
+  local clean candidate resolved current part
+  local -a parts=()
+  case "$raw" in
+    ""|/*|.|..|../*|*/../*|*/..) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  if [[ "$raw" =~ [[:cntrl:]] ]]; then
+    echo "unsafe ${key} path" >&2
+    return 1
+  fi
+  clean="${raw#./}"
+  [[ -n "$clean" ]] || { echo "unsafe ${key} path" >&2; return 1; }
+  command -v realpath >/dev/null 2>&1 || { echo "realpath is required" >&2; return 1; }
+  candidate="$ROOT_DIR/$clean"
+  resolved="$(realpath -m -- "$candidate")" || { echo "unsafe ${key} path" >&2; return 1; }
+  case "$resolved" in
+    "$ROOT_DIR"/*) ;;
+    *) echo "unsafe ${key} path" >&2; return 1 ;;
+  esac
+  current="$ROOT_DIR"
+  IFS='/' read -r -a parts <<< "$clean"
+  for part in "${parts[@]}"; do
+    [[ -z "$part" || "$part" == "." ]] && continue
+    current="$current/$part"
+    if [[ -L "$current" ]]; then
+      echo "unsafe ${key} path" >&2
+      return 1
+    fi
+  done
+  printf '%s\n' "$resolved"
+}
 
-install -d -m 0700 "$path"
-path="$(realpath -e -- "$path")"
-case "$path" in
-  "$ROOT_DIR"/*) ;;
-  *)
-    printf 'APP_DATA_DIR resolves outside the application version directory\n' >&2
-    exit 1
-    ;;
-esac
+ensure_dir() {
+  local key="$1"
+  local raw
+  local path
+  raw="$(configured_value "$key" "$2")"
+  path="$(resolve_app_path "$key" "$raw")"
+  mkdir -p -- "$path"
+  [[ "$(resolve_app_path "$key" "$raw")" == "$path" ]] || { echo "unsafe ${key} path" >&2; return 1; }
+}
 
-chmod 0700 "$path"
-chown -R --no-dereference 1001:1001 "$path"
+ensure_dir "APP_DATA_DIR" "./data"
+
+ensure_dir "APP_DATA_DIR" "./data"
+
+APP_DATA_DIR_VALUE="$(configured_value "APP_DATA_DIR" "./data")"
+DATA_DIR="$(resolve_app_path "APP_DATA_DIR" "$APP_DATA_DIR_VALUE")"
+chmod 0700 -- "$DATA_DIR"
+chown -R --no-dereference 1001:1001 -- "$DATA_DIR"
