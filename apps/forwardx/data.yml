@@ -21,6 +21,10 @@ additionalProperties:
     ru: Управляйте правилами переадресации, зашифрованными туннелями, маршрутами, правами пользователей, тарифами и трафиком на нескольких Linux-хостах.
     ms: Urus peraturan pemajuan, terowong disulitkan, orkestrasi pautan, kebenaran pengguna, pelan dan trafik merentasi hos Linux.
     pt-br: Gerencie regras de encaminhamento, túneis criptografados, rotas, permissões, planos e tráfego em vários hosts Linux.
+    tr: Birden fazla Linux ana bilgisayarında yönlendirme kurallarını, şifreli tünelleri, bağlantıları, kullanıcı izinlerini, planları ve trafiği yönetin.
+    es-es: Administre reglas de reenvío, túneles cifrados, enlaces, permisos de usuario, planes y tráfico en varios hosts Linux.
+    fa: قوانین انتقال، تونل‌های رمزگذاری‌شده، پیوندها، مجوزهای کاربران، طرح‌ها و ترافیک را در چند میزبان لینوکس مدیریت کنید.
+    lo: ຈັດການກົດການສົ່ງຕໍ່, ອຸໂມງເຂົ້າລະຫັດ, ລິ້ງ, ສິດຜູ້ໃຊ້, ແຜນການ ແລະ ການຈະລາຈອນຜ່ານໂຮສ Linux ຫຼາຍເຄື່ອງ.
   type: tool
   crossVersionUpdate: true
   limit: 1
