@@ -1,44 +1,33 @@
 # ddns-go
 
-## 产品介绍
+## 应用简介
+自动获得你的公网 IPv4 或 IPv6 地址，并解析到对应的域名服务。
 
-ddns-go 自动获取公网 IPv4 或 IPv6 地址，并将地址更新到配置的 DNS 服务。应用提供 Web 管理界面，可配置域名服务商和更新参数。
-
-## 主要功能
-
-- 自动检测公网 IPv4 或 IPv6 地址并更新 DNS 记录。
-- 通过 Web 管理界面配置域名、服务商账号和更新选项。
-- 支持主机网络和 1Panel bridge 网络两种部署方式。
+英文说明：Automatically obtain your public IPv4 or IPv6 address and resolve it to the corresponding domain name service.
 
 ## 部署说明
-
-- 固定版本 `7.0.7` 和 `latest` 使用主机网络；`latest-bridge` 使用 `1panel-network`。
-- 主机网络版本由 `PANEL_APP_PORT_HTTP` 设置进程监听端口，不使用 Docker `ports` 映射。请确认主机端口未被其他服务占用，并检查主机防火墙。
-- `latest-bridge` 将主机端口 `PANEL_APP_PORT_HTTP` 映射到容器内的 `9876` 端口。
-- 应用分类：工具；支持架构：amd64。
+- 本应用使用 Docker Compose 在 1Panel 中部署。
+- 应用分类：工具。
+- 支持架构：amd64。
+- 可选版本：`latest`、`latest-bridge`；固定版本以应用商店当前版本目录和安装表单为准。
+- 安装后按应用表单中的端口访问 Web UI、SSH 或对应服务。
 
 ## 端口
-
-| 变量 | 说明 | 默认值 | 主机网络版本 | bridge 版本 |
-| --- | --- | --- | --- | --- |
-| PANEL_APP_PORT_HTTP | Web 管理界面端口 | 9876 | 进程监听端口 | 主机映射端口 |
-
-## 数据持久化
-
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
-| DATA_PATH | ddns-go 配置和状态目录 | `./data` | 是 |
+| PANEL_APP_PORT_HTTP | 端口 | 9876 | 是 |
 
-## 老用户升级
+## 数据持久化
+| 变量 | 说明 | 默认值 | 必填 |
+| --- | --- | --- | --- |
+| DATA_PATH | 数据路径 | ./data | 是 |
 
-- 升级会继续使用现有 `DATA_PATH`，不迁移或覆盖该目录中的 ddns-go 配置和状态。升级前建议在 1Panel 中备份该目录。
-- 在主机网络的 `7.0.7` 和 `latest` 版本中，`PANEL_APP_PORT_HTTP` 现在会传给 ddns-go 作为监听端口。此前主机网络版本实际固定监听 `9876`；若现有 `.env` 中保存了其他端口，升级后监听端口会切换到该值。升级前请核对端口占用、防火墙和反向代理配置。默认 `9876` 不变。
-- `latest-bridge` 仍将所配置的主机端口映射到容器内 `9876`，数据目录设置保持不变。
+升级或迁移前，请在 1Panel 中备份上述数据目录。
 
 ## 使用说明
-
-安装完成后，在 1Panel 应用页面查看运行状态、端口和日志。首次使用时通过 Web 管理界面配置 DNS 服务商和域名。主机网络模式会直接在主机上监听，请按需设置防火墙或反向代理。
+- 安装完成后，在 1Panel 应用页面查看运行状态、端口和日志。
+- 首次启用前，请按安装表单填写域名、账号、密码、Token、数据目录等参数。
+- 如需对外开放访问，请同步检查防火墙、安全组和反向代理配置。
 
 ## 参考资料
-
-- [ddns-go GitHub 项目](https://github.com/jeessy2/ddns-go)
+- 官网: <https://github.com/jeessy2/ddns-go>

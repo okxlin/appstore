@@ -19,10 +19,6 @@ additionalProperties:
     ru: Автоматически получает ваш публичный IPv4/IPv6 и обновляет соответствующий DNS-сервис
     ms: Dapatkan alamat IPv4 atau IPv6 awam anda secara automatik dan kemas kini ke perkhidmatan domain yang berkaitan
     pt-br: Obtém automaticamente seu IPv4/IPv6 público e resolve no serviço de domínio correspondente
-    tr: Genel IPv4 veya IPv6 adresinizi otomatik alır ve ilgili alan adı hizmetinde günceller
-    es-es: Obtiene automáticamente su IPv4 o IPv6 pública y la actualiza en el servicio DNS correspondiente
-    fa: نشانی عمومی IPv4 یا IPv6 را خودکار دریافت می‌کند و در سرویس دامنه به‌روزرسانی می‌کند
-    lo: ຮັບທີ່ຢູ່ IPv4 ຫຼື IPv6 ສາທາລະນະອັດຕະໂນມັດ ແລະອັບເດດໄປຍັງບໍລິການ DNS ທີ່ກຳນົດ
   type: tool
   crossVersionUpdate: true
   limit: 0

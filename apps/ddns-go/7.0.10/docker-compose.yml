@@ -3,11 +3,8 @@ services:
     container_name: ${CONTAINER_NAME}
     restart: always
     network_mode: "host"
-    command:
-      - "-l"
-      - ":${PANEL_APP_PORT_HTTP}"
     volumes:
       - "${DATA_PATH}:/root"
-    image: jeessy/ddns-go:v7.0.7
+    image: jeessy/ddns-go:v7.0.10
     labels:
       createdBy: "Apps"
