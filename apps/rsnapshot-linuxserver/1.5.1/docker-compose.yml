@@ -3,7 +3,7 @@ networks:
     external: true
 services:
   rsnapshot:
-    image: "linuxserver/rsnapshot:1.4.5"
+    image: "linuxserver/rsnapshot:1.5.1"
     container_name: ${CONTAINER_NAME}
     restart: always
     networks:
