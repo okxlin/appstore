@@ -19,6 +19,10 @@ additionalProperties:
     ru: Персональный трекер подписок с открытым исходным кодом
     ms: Penjejak langganan peribadi sumber terbuka
     pt-br: Rastreador pessoal de assinaturas de código aberto
+    tr: Açık kaynaklı kişisel abonelik takipçisi
+    es-es: Seguimiento personal de suscripciones de código abierto
+    fa: ردیاب شخصی اشتراک‌ها با کد منبع باز
+    lo: ເຄື່ອງມືຕິດຕາມການສະໝັກໃຊ້ສ່ວນບຸກຄົນແບບໂອເພນຊອດ
   type: tool
   crossVersionUpdate: true
   limit: 0
