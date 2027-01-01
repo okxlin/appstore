@@ -14,6 +14,10 @@ additionalProperties:
       ru: HTTP-порт
       ms: Port HTTP
       pt-br: Porta HTTP
+      tr: HTTP bağlantı noktası
+      es-es: Puerto HTTP
+      fa: درگاه HTTP
+      lo: ພອດ HTTP
     required: true
     type: number
     rule: paramPort
@@ -31,6 +35,10 @@ additionalProperties:
       ru: Порт Https
       ms: Port Https
       pt-br: Porta Https
+      tr: HTTPS bağlantı noktası
+      es-es: Puerto HTTPS
+      fa: درگاه HTTPS
+      lo: ພອດ HTTPS
     required: true
     type: number
     rule: paramPort
@@ -48,6 +56,10 @@ additionalProperties:
       ru: Порт Webserver
       ms: Port Webserver
       pt-br: Porta Webserver
+      tr: Web sunucusu bağlantı noktası
+      es-es: Puerto del servidor web
+      fa: درگاه وب‌سرور
+      lo: ພອດ webserver
     required: true
     type: number
     rule: paramPort
@@ -65,6 +77,10 @@ additionalProperties:
       ru: Путь к папке конфигурации
       ms: Laluan folder konfigurasi
       pt-br: Caminho da pasta de configuração
+      tr: Yapılandırma klasörü yolu
+      es-es: Ruta de la carpeta de configuración
+      fa: مسیر پوشه پیکربندی
+      lo: ເສັ້ນທາງໂຟນເດີການຕັ້ງຄ່າ
     required: true
     type: text
   - default: ""
@@ -81,6 +97,10 @@ additionalProperties:
       ru: Аргументы CLI Calibre
       ms: Argumen CLI Calibre
       pt-br: Argumentos CLI do Calibre
+      tr: Calibre CLI bağımsız değişkenleri
+      es-es: Argumentos de la CLI de Calibre
+      fa: آرگومان‌های خط فرمان Calibre
+      lo: ອາກິວເມັນ CLI ຂອງ Calibre
     required: false
     type: text
   - default: Asia/Shanghai
@@ -97,6 +117,10 @@ additionalProperties:
       ru: Часовой пояс
       ms: Zon waktu
       pt-br: Fuso horário
+      tr: Saat dilimi
+      es-es: Zona horaria
+      fa: منطقه زمانی
+      lo: ເຂດເວລາ
     required: true
     type: text
 
@@ -114,6 +138,10 @@ additionalProperties:
       ru: Имя пользователя (Basic Auth)
       ms: Nama pengguna (Basic Auth)
       pt-br: Usuario Basic Auth
+      tr: Basic Auth kullanıcı adı
+      es-es: Usuario de Basic Auth
+      fa: نام کاربری Basic Auth
+      lo: ຊື່ຜູ້ໃຊ້ Basic Auth
     required: true
     type: text
   - default: linuxserver-change-me
@@ -130,6 +158,10 @@ additionalProperties:
       ru: Пароль (Basic Auth)
       ms: Kata laluan Basic Auth
       pt-br: Senha Basic Auth
+      tr: Basic Auth parolası
+      es-es: Contraseña de Basic Auth
+      fa: گذرواژه Basic Auth
+      lo: ລະຫັດຜ່ານ Basic Auth
     random: true
     required: true
     rule: paramComplexity
@@ -148,6 +180,10 @@ additionalProperties:
       ru: Заголовок страницы браузера
       ms: Tajuk halaman pelayar
       pt-br: Titulo da pagina do navegador
+      tr: Tarayıcı sayfası başlığı
+      es-es: Título de la página del navegador
+      fa: عنوان صفحه مرورگر
+      lo: ຫົວຂໍ້ໜ້າເບຣາວເຊີ
     required: false
     type: text
   - default: Selkies
@@ -164,6 +200,10 @@ additionalProperties:
       ru: Заголовок боковой панели
       ms: Tajuk bar sisi
       pt-br: Titulo da barra lateral
+      tr: Kenar çubuğu başlığı
+      es-es: Título de la barra lateral
+      fa: عنوان نوار کناری
+      lo: ຫົວຂໍ້ແຖບຂ້າງ
     required: false
     type: text
   - default: selkies-dashboard
@@ -180,6 +220,10 @@ additionalProperties:
       ru: Интерфейс панели
       ms: UI papan pemuka
       pt-br: Interface do painel
+      tr: Kontrol paneli arayüzü
+      es-es: Interfaz del panel
+      fa: رابط داشبورد
+      lo: ໜ້າຈໍ dashboard
     required: false
     type: select
     values:
@@ -203,5 +247,9 @@ additionalProperties:
       ru: Локаль языка рабочего стола
       ms: Lokal bahasa desktop
       pt-br: Localidade do idioma da area de trabalho
+      tr: Masaüstü dili yerel ayarı
+      es-es: Configuración regional del idioma del escritorio
+      fa: منطقه محلی زبان دسکتاپ
+      lo: ຄ່າ locale ພາສາ desktop
     required: false
     type: text
