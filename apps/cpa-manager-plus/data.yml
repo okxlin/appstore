@@ -19,6 +19,10 @@ additionalProperties:
     ru: Расширенная панель управления и наблюдаемости для Cli-Proxy-API.
     ms: Panel pengurusan dan pemerhatian dipertingkat untuk Cli-Proxy-API.
     pt-br: Painel avançado de gerenciamento e observabilidade para Cli-Proxy-API.
+    tr: Cli-Proxy-API için gelişmiş yönetim ve gözlemlenebilirlik paneli.
+    es-es: Panel mejorado de gestión y observabilidad para Cli-Proxy-API.
+    fa: پنل پیشرفته مدیریت و مشاهده‌پذیری برای Cli-Proxy-API.
+    lo: ແຜງຈັດການແລະສັງເກດການແບບຂັ້ນສູງສຳລັບ Cli-Proxy-API.
   type: tool
   crossVersionUpdate: true
   limit: 0
