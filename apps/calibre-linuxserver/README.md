@@ -32,7 +32,7 @@ Calibre 电子书管理与桌面服务，使用 LinuxServer.io 提供的镜像�
 | `PANEL_APP_PORT_WEBSERVER` | Webserver 端口 | `8081` |
 | `CONFIG_PATH` | 主机端配置与数据目录 | `./data/config` |
 | `CUSTOM_USER` | Basic Auth 用户名 | `admin` |
-| `PASSWORD` | Basic Auth 密码 | 安装时设置 |
+| `PASSWORD` | Basic Auth 密码 | 新安装时由 1Panel 随机生成 |
 | `TIME_ZONE` | 时区 | `Asia/Shanghai` |
 | `CLI_ARGS` | Calibre 命令行参数 | 空 |
 | `TITLE` | 浏览器页面标题 | `Calibre` |

@@ -144,7 +144,7 @@ additionalProperties:
       lo: ຊື່ຜູ້ໃຊ້ Basic Auth
     required: true
     type: text
-  - default: linuxserver-change-me
+  - default: ""
     edit: true
     envKey: PASSWORD
     labelEn: Basic Auth Password
