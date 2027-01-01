@@ -1,9 +1,13 @@
 # Music Tag Web
 
-## 应用简介
-一款可以编辑歌曲的标题，专辑，艺术家，歌词，封面等信息的应用程序。
+## 产品介绍
 
-英文说明：An app that can edit the title, album, artist, lyrics, cover, and more of the song.
+Music Tag Web 是一款用于编辑歌曲标题、专辑、艺术家、歌词、封面等元数据的 Web 应用。
+
+## 主要功能
+
+- 编辑歌曲标题、专辑、艺术家、歌词和封面等信息。
+- 通过浏览器访问管理界面。
 
 ## 部署说明
 - 本应用使用 Docker Compose 在 1Panel 中部署。
@@ -17,20 +21,18 @@
 | --- | --- | --- | --- |
 | PANEL_APP_PORT_HTTP | 端口 | 40129 | 是 |
 
-## 数据持久化
+## 数据持久化与升级
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
 | DATA_PATH | 数据文件夹路径 | ./data | 是 |
 
-升级或迁移前，请在 1Panel 中备份上述数据目录。
+应用还会把配置写入 Compose 文件旁的 `config` 目录，并挂载到容器的 `/app/data`。升级前请在 1Panel 备份 `DATA_PATH` 指向的目录以及当前应用安装目录中的 `config`。通过 1Panel 原位升级并保留原安装目录和表单路径，避免卸载后重装或更改挂载路径；升级后确认歌曲文件和应用配置仍可读取。
 
 ## 使用说明
-- 账户与密码
 
-```
-username：admin
-password：admin
-```
+首次登录默认账户和密码均为 `admin`。首次登录后请立即修改密码。
+
+默认 HTTP 端口为 `40129`，可在安装表单中修改。
 
 ## 参考资料
 - 官网: <https://github.com/xhongc/music-tag-web>
