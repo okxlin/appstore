@@ -14,6 +14,10 @@ additionalProperties:
         ru: Веб-порт
         ms: Port web
         pt-br: Porta web
+        tr: Web bağlantı noktası
+        es-es: Puerto web
+        fa: درگاه وب
+        lo: ພອດເວັບ
       required: true
       rule: paramPort
       type: number
@@ -31,6 +35,10 @@ additionalProperties:
         ru: Имя пользователя
         ms: Nama pengguna log masuk
         pt-br: Nome de usuário
+        tr: Giriş kullanıcı adı
+        es-es: Nombre de usuario de acceso
+        fa: نام کاربری ورود
+        lo: ຊື່ຜູ້ໃຊ້ເຂົ້າລະບົບ
       required: true
       type: text
     - default: ""
@@ -47,6 +55,10 @@ additionalProperties:
         ru: Пароль
         ms: Kata laluan log masuk
         pt-br: Senha de acesso
+        tr: Giriş parolası
+        es-es: Contraseña de acceso
+        fa: گذرواژهٔ ورود
+        lo: ລະຫັດຜ່ານເຂົ້າລະບົບ
       random: true
       required: true
       rule: paramComplexity
@@ -65,5 +77,9 @@ additionalProperties:
         ru: Каталог данных
         ms: Direktori data
         pt-br: Diretório de dados
+        tr: Veri dizini
+        es-es: Directorio de datos
+        fa: پوشهٔ داده
+        lo: ໂຟນເດີຂໍ້ມູນ
       required: true
       type: text

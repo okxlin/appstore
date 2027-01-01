@@ -25,17 +25,17 @@ Flare 是一款轻量、快速的个人导航页与书签管理器。它使用�
 
 ## 数据持久化
 
-`APP_DATA_DIR` 会挂载到容器内的 `/app`，其中保存书签、应用入口和页面设置。升级、迁移或修改数据目录前，请先通过 1Panel 备份该目录。
+`APP_DATA_DIR` 会挂载到容器内的 `/app`，其中保存书签、应用入口和页面设置。0.7.0 升级到 0.7.1 时挂载路径保持不变。升级、迁移或修改数据目录前，请先通过 1Panel 备份该目录，并在升级时保留当前自定义路径。
 
 ## 版本与升级
 
-应用商店同时提供滚动更新版本和固定版本。需要可重复部署时请选择固定版本；升级后应确认登录、书签和页面设置仍然可用。
+应用商店同时提供滚动更新版本和固定版本。需要可重复部署时请选择固定版本；升级后应确认登录、书签和页面设置仍然可用。0.7.1 上游发布说明只列出构建版本元数据清理和质量报告更新。
 
 ## Introduction
 
 Flare is a lightweight and fast personal start page and bookmark manager. It runs as a single Go application without a database and includes an online editor for managing navigation content.
 
-The Web port is configured with `PANEL_APP_PORT_HTTP`. Sign in with the `FLARE_USER` and generated `FLARE_PASS` values, open `/guide` for the built-in guide, and use `/editor` to manage bookmarks. `APP_DATA_DIR` is mounted at `/app`; back up this directory before upgrades or migrations.
+The Web port is configured with `PANEL_APP_PORT_HTTP`. Sign in with the `FLARE_USER` and generated `FLARE_PASS` values, open `/guide` for the built-in guide, and use `/editor` to manage bookmarks. `APP_DATA_DIR` is mounted at `/app`; the 0.7.0 to 0.7.1 update keeps this mount unchanged. Back up this directory before upgrades or migrations and keep the existing custom path.
 
 ## Features
 
