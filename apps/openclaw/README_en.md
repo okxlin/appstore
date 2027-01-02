@@ -28,6 +28,8 @@ If you want a personal, single-user assistant that feels local, fast, and always
 
 A process inside a sandbox container with access to the socket can control the host Docker daemon and may obtain root-equivalent control of the host. Deploy that version only in a trusted environment and restrict who can access or change its configuration.
 
+`DOCKER_GID` defaults to `999`. If the Docker socket uses another group ID, set this field to the value returned by `stat -c '%g' /var/run/docker.sock` on the Docker host, then recreate the container. Older installs without this variable keep Compose's `999` fallback; upgrades do not move configuration, workspace data, or ports. Socket access grants Docker daemon management privileges.
+
 ## Post-Deployment Guide
 
 After deployment, to ensure OpenClaw operates correctly and can be accessed externally, please follow these configuration steps:
@@ -54,6 +56,7 @@ After deployment, to ensure OpenClaw operates correctly and can be accessed exte
 ## Upgrade Notice
 - Sandbox upgrades (including `2026.12.26-sandbox` to `2026.12.27-sandbox`) retain the existing configuration directory, workspace, and Bridge port. The old `.env` key `OPENCLAW_BRIDGE_PORT` remains a Compose fallback; new forms use `PANEL_APP_PORT_BRIDGE`.
 - The sandbox upgrade calls the initialization script. Onboarding runs only when `openclaw.json` is missing or empty; a non-empty configuration and workspace are not recreated or moved.
+- The sandbox form adds `DOCKER_GID` (default `999`). After upgrading, check and update it if the socket group differs; this only changes the container's supplementary group and does not migrate OpenClaw configuration or workspace data.
 - Keep the existing `OPENCLAW_CONFIG_DIR` and `OPENCLAW_WORKSPACE_DIR` values. Default relative paths continue to point to the same 1Panel app data directory. Existing absolute paths must already exist; the script does not change their ownership or contents.
 - Normal-version upgrades only migrate the legacy Bridge port field; they do not rerun first-time initialization or move existing configuration or workspace data.
 - Back up `data/conf` and `data/workspace` in 1Panel before upgrading.

@@ -23,6 +23,8 @@
 
 Sandbox 容器内能访问 Docker Socket 的进程可以调用宿主机 Docker API 管理容器和镜像，通常可借此获得等同宿主机 root 的控制能力。请只在可信环境部署该版本，并限制可访问和修改本应用配置的用户。
 
+`DOCKER_GID` 默认是 `999`。若 Docker Socket 的组 ID 不同，请在应用表单中填写宿主机执行 `stat -c '%g' /var/run/docker.sock` 的结果，再重建容器。旧安装未设置该变量时仍使用 Compose 的 `999` 回退值；升级不会改动配置目录、工作区或端口。开放 Docker Socket 等同授予 Docker daemon 管理权限。
+
 ## 端口
 | 变量 | 说明 | 默认值 | 必填 |
 | --- | --- | --- | --- |
@@ -40,6 +42,7 @@ Sandbox 容器内能访问 Docker Socket 的进程可以调用宿主机 Docker A
 ## 升级提醒
 - Sandbox 升级（包括从 `2026.12.26-sandbox` 升级到 `2026.12.27-sandbox`）会保留现有配置目录、工作区和 Bridge 端口。旧 `.env` 中的 `OPENCLAW_BRIDGE_PORT` 会作为兼容回退值；新表单使用 `PANEL_APP_PORT_BRIDGE`。
 - Sandbox 升级会调用初始化脚本；只有 `openclaw.json` 缺失或为空时才执行首次 onboard。非空配置文件和工作区内容不会被重建或搬移。
+- Sandbox 表单新增 `DOCKER_GID`（默认 `999`）。升级后若 Socket 组 ID 不同，请按上文查询并更新该值；这只调整容器附加组，不迁移 OpenClaw 配置或工作区。
 - 升级时保持 `OPENCLAW_CONFIG_DIR` 和 `OPENCLAW_WORKSPACE_DIR` 原值。默认相对路径继续指向同一 1Panel 应用数据目录；已有绝对路径必须存在，脚本不会更改该路径下的属主或文件内容。
 - 普通版本升级只迁移旧 Bridge 端口字段，不重新执行首次初始化，也不搬移已有配置或工作区数据。
 - 升级前请在 1Panel 中备份 `data/conf` 和 `data/workspace`。
