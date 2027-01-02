@@ -14,7 +14,7 @@
 - 应用分类：AI。
 - 支持架构：amd64、arm64。
 - 当前固定版本 `*-sandbox` 镜像仅提供 `linux/amd64`；arm64 主机请选择其他支持该架构的版本。
-- 可选版本：`2026.12.26-sandbox`、`2026.12.27` 和 `latest`。Sandbox 镜像只支持 amd64。
+- 可选版本：`2026.12.27-sandbox`、`2026.12.27` 和 `latest`。Sandbox 镜像只支持 amd64。
 - 安装后按应用表单中的端口访问 Web UI、SSH 或对应服务。
 
 ## 高风险权限
@@ -38,7 +38,7 @@ Sandbox 容器内能访问 Docker Socket 的进程可以调用宿主机 Docker A
 升级或迁移前，请在 1Panel 中备份上述数据目录。
 
 ## 升级提醒
-- 从 `2026.12.24-sandbox` 升级到 `2026.12.26-sandbox` 时，保留现有配置目录、工作区和 Bridge 端口。旧 `.env` 中的 `OPENCLAW_BRIDGE_PORT` 会作为兼容回退值；新表单使用 `PANEL_APP_PORT_BRIDGE`。
+- Sandbox 升级（包括从 `2026.12.26-sandbox` 升级到 `2026.12.27-sandbox`）会保留现有配置目录、工作区和 Bridge 端口。旧 `.env` 中的 `OPENCLAW_BRIDGE_PORT` 会作为兼容回退值；新表单使用 `PANEL_APP_PORT_BRIDGE`。
 - Sandbox 升级会调用初始化脚本；只有 `openclaw.json` 缺失或为空时才执行首次 onboard。非空配置文件和工作区内容不会被重建或搬移。
 - 升级时保持 `OPENCLAW_CONFIG_DIR` 和 `OPENCLAW_WORKSPACE_DIR` 原值。默认相对路径继续指向同一 1Panel 应用数据目录；已有绝对路径必须存在，脚本不会更改该路径下的属主或文件内容。
 - 普通版本升级只迁移旧 Bridge 端口字段，不重新执行首次初始化，也不搬移已有配置或工作区数据。

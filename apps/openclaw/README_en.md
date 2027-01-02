@@ -18,7 +18,7 @@ If you want a personal, single-user assistant that feels local, fast, and always
 
 ## Available versions
 
-- `2026.12.26-sandbox` — sandbox image with host Docker socket access; amd64 only.
+- `2026.12.27-sandbox` — sandbox image with host Docker socket access; amd64 only.
 - `2026.12.27` — regular fixed image.
 - `latest` — rolling image.
 
@@ -52,7 +52,7 @@ After deployment, to ensure OpenClaw operates correctly and can be accessed exte
    ```
 
 ## Upgrade Notice
-- When upgrading the sandbox version from `2026.12.24-sandbox` to `2026.12.26-sandbox`, the existing configuration directory, workspace, and Bridge port are retained. The old `.env` key `OPENCLAW_BRIDGE_PORT` remains a Compose fallback; new forms use `PANEL_APP_PORT_BRIDGE`.
+- Sandbox upgrades (including `2026.12.26-sandbox` to `2026.12.27-sandbox`) retain the existing configuration directory, workspace, and Bridge port. The old `.env` key `OPENCLAW_BRIDGE_PORT` remains a Compose fallback; new forms use `PANEL_APP_PORT_BRIDGE`.
 - The sandbox upgrade calls the initialization script. Onboarding runs only when `openclaw.json` is missing or empty; a non-empty configuration and workspace are not recreated or moved.
 - Keep the existing `OPENCLAW_CONFIG_DIR` and `OPENCLAW_WORKSPACE_DIR` values. Default relative paths continue to point to the same 1Panel app data directory. Existing absolute paths must already exist; the script does not change their ownership or contents.
 - Normal-version upgrades only migrate the legacy Bridge port field; they do not rerun first-time initialization or move existing configuration or workspace data.
