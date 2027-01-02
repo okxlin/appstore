@@ -1,0 +1,36 @@
+name: BBTalk
+tags:
+  - 实用工具
+title: 主打防偷窥锁屏的开源自托管私人碎碎念
+description: 主打工位防偷窥锁屏与锁定态速记的开源自托管个人微博，提供官方 Web / iOS / Windows / Android 四端
+additionalProperties:
+  key: bbtalk
+  name: BBTalk
+  tags:
+    - Tool
+  shortDescZh: 防偷窥锁屏 + 锁定态速记的开源自托管私人碎碎念，官方全端覆盖
+  shortDescEn: Self-hosted private microblog with privacy blur lock, locked quick-compose, and official 4-platform apps
+  description:
+    en: Open-source self-hosted private microblog and fleeting notes app with privacy blur lock, locked quick-compose, Markdown, local-to-S3 migration, full ZIP backup, and official Web/Windows/iOS/Android clients.
+    es-es: Microblog privado y notas rápidas de código abierto y autoalojado, con bloqueo de privacidad difuminado, redacción rápida bloqueada, Markdown, migración local a S3, respaldo ZIP completo y clientes oficiales para Web, Windows, iOS y Android.
+    fa: میکروبلاگ خصوصی و یادداشت‌برداری سریع متن‌باز و خودمیزبان با قفل محوکننده حریم خصوصی، ثبت سریع در حالت قفل، Markdown، انتقال محلی به S3، پشتیبان‌گیری کامل ZIP و کلاینت‌های رسمی Web/Windows/iOS/Android.
+    ja: プライバシーぼかしロック、ロック中のクイック投稿、Markdown、ローカルからS3への移行、ZIPバックアップ、公式 Web/Windows/iOS/Android クライアントを備えたオープンソースの自己ホスト型プライベートマイクロブログ＆メモアプリ。
+    lo: ແອັບໄມໂຄຣບລັອກສ່ວນຕົວ ແລະ ບັນທຶກສັ້ນແບບໂອເພນຊອດທີ່ໂຮສຕ໌ເອງໄດ້ ພ້ອມລະບົບລັອກມົວຄວາມເປັນສ່ວນຕົວ, ຂຽນດ່ວນໃນໂໝດລັອກ, Markdown, ຍ້າຍຂໍ້ມູນຈາກເຄື່ອງໄປ S3, ສຳຮອງ ZIP ຄົບຊຸດ ແລະ ແອັບທາງການ Web/Windows/iOS/Android.
+    ms: Aplikasi mikroblog peribadi dan nota pantas sumber terbuka yang dihoskan sendiri dengan kunci kabur privasi, tulis pantas semasa dikunci, Markdown, migrasi lokal ke S3, sandaran ZIP penuh serta klien rasmi Web/Windows/iOS/Android.
+    pt-br: Microblog privado e notas rápidas de código aberto e auto-hospedado, com bloqueio de privacidade desfocado, criação rápida bloqueada, Markdown, migração local para S3, backup completo em ZIP e clientes oficiais Web/Windows/iOS/Android.
+    ru: Открытый self-hosted приватный микроблог и заметки с размытием экрана от подглядывания, быстрой записью в заблокированном режиме, Markdown, миграцией локального хранилища в S3, полным ZIP-бэкапом и официальными клиентами для Web/Windows/iOS/Android.
+    ko: 프라이버시 블러 잠금, 잠금 상태 빠른 작성, Markdown, 로컬-S3 마이그레이션, 전체 ZIP 백업 및 공식 Web/Windows/iOS/Android 클라이언트를 제공하는 오픈소스 셀프 호스팅 개인 마이크로블로그 및 메모 앱.
+    zh-Hant: 開源自託管的私密個人微博與碎碎念應用，支援防偷窺模糊鎖屏、鎖定態直接速記、Markdown、附件 S3 遷移與完整 ZIP 備份，提供官方 Web/Windows/iOS/Android 用戶端。
+    zh: 开源自托管的私密个人微博与碎碎念应用，支持防偷窥模糊锁屏、锁定态直接速记、Markdown、附件 S3 迁移与完整 ZIP 备份，提供官方 Web/Windows/iOS/Android 客户端。
+    tr: Gizlilik bulanıklaştırma kilidi, kilitli hızlı not ekleme, Markdown, yerelden S3'e taşıma, tam ZIP yedekleme ve resmi Web/Windows/iOS/Android istemcileri sunan açık kaynaklı kendi kendine barındırılan özel mikroblog ve not uygulaması.
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  batchInstallSupport: true
+  website: https://bbtalk.space
+  github: https://github.com/cone387/BBTalk
+  document: https://github.com/cone387/BBTalk/blob/master/docs/configuration.md
+  architectures:
+    - amd64
+    - arm64

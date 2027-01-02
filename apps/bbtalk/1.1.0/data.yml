@@ -1,0 +1,93 @@
+additionalProperties:
+  formFields:
+    - default: 4010
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelZh: 端口
+      labelEn: Port
+      label:
+        en: Port
+        es-es: Puerto
+        fa: پورت
+        ja: ポート
+        lo: ພອດ
+        ms: Port
+        pt-br: Porta
+        ru: Порт
+        ko: 포트
+        zh-Hant: 連接埠
+        zh: 端口
+        tr: Bağlantı noktası
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      edit: true
+      envKey: ADMIN_PASSWORD
+      labelZh: 管理员初始密码（留空则自动生成）
+      labelEn: Initial Admin Password (auto-generated if empty)
+      label:
+        en: Initial Admin Password (auto-generated if empty)
+        es-es: Contraseña inicial de administrador (generada automáticamente si está vacía)
+        fa: گذرواژه اولیه مدیر (در صورت خالی بودن به‌طور خودکار تولید می‌شود)
+        ja: 初期管理者パスワード（空欄の場合は自動生成）
+        lo: ລະຫັດຜ່ານຜູ້ດູແລເລີ່ມຕົ້ນ (ສ້າງອັດຕະໂນມັດຖ້າປະວ່າງ)
+        ms: Kata Laluan Admin Awal (dijana automatik jika kosong)
+        pt-br: Senha inicial de administrador (gerada automaticamente se vazia)
+        ru: Начальный пароль администратора (автогенерация, если пусто)
+        ko: 초기 관리자 비밀번호(비워 두면 자동 생성)
+        zh-Hant: 管理員初始密碼（留空則自動產生）
+        zh: 管理员初始密码（留空则自动生成）
+        tr: İlk Yönetici Parolası (boş bırakılırsa otomatik oluşturulur)
+      required: false
+      type: password
+    - default: "false"
+      edit: true
+      envKey: REGISTRATION_ENABLED
+      labelZh: 允许自助注册
+      labelEn: Enable Self-Registration
+      label:
+        en: Enable Self-Registration
+        es-es: Permitir autorregistro
+        fa: فعال‌سازی ثبت‌نام خودکار کاربران
+        ja: セルフ登録を許可
+        lo: ອະນຸຍາດການລົງທະບຽນດ້ວຍຕົນເອງ
+        ms: Benarkan Pendaftaran Sendiri
+        pt-br: Permitir autorregistro
+        ru: Разрешить самостоятельную регистрацию
+        ko: 자체 회원가입 허용
+        zh-Hant: 允許自助註冊
+        zh: 允许自助注册
+        tr: Kendi Kendine Kayda İzin Ver
+      required: true
+      type: select
+      values:
+        - label: 关闭（推荐）
+          value: "false"
+        - label: 开启
+          value: "true"
+    - default: "false"
+      edit: true
+      envKey: CREATE_DEMO_USER
+      labelZh: 预置演示账号（240条示例数据）
+      labelEn: Seed Demo Account (240 sample notes)
+      label:
+        en: Seed Demo Account (240 sample notes)
+        es-es: Crear cuenta de demostración (240 notas de ejemplo)
+        fa: ایجاد حساب آزمایشی (۲۴۰ یادداشت نمونه)
+        ja: デモアカウントを事前作成（サンプル投稿240件）
+        lo: ສ້າງບັນຊີທົດລອງລ່ວງໜ້າ (240 ບັນທຶກຕົວຢ່າງ)
+        ms: Sediakan Akaun Demo (240 nota contoh)
+        pt-br: Criar conta de demonstração (240 notas de exemplo)
+        ru: Создать демо-аккаунт (240 примеров заметок)
+        ko: 데모 계정 사전 생성(샘플 메모 240개)
+        zh-Hant: 預置示範帳號（240 則範例資料）
+        zh: 预置演示账号（240条示例数据）
+        tr: Demo Hesabı Oluştur (240 örnek not)
+      required: true
+      type: select
+      values:
+        - label: 关闭
+          value: "false"
+        - label: 开启
+          value: "true"
