@@ -195,3 +195,23 @@ additionalProperties:
         es-es: Ruta del socket de Docker
         fa: مسیر سوکت Docker
         lo: ເສັ້ນທາງ Docker socket
+    - default: 999
+      edit: true
+      envKey: DOCKER_GID
+      labelEn: Docker Socket Group ID
+      labelZh: Docker Socket 组 ID
+      required: true
+      type: number
+      label:
+        en: Docker Socket Group ID
+        ja: Docker Socket Group ID
+        ms: ID kumpulan Docker socket
+        pt-br: ID do grupo do socket Docker
+        ru: ID группы Docker socket
+        ko: Docker 소켓 그룹 ID
+        zh-Hant: Docker Socket 群組 ID
+        zh: Docker Socket 组 ID
+        tr: Docker soket grup kimliği
+        es-es: ID del grupo del socket Docker
+        fa: شناسه گروه Docker socket
+        lo: ID ກຸ່ມ Docker socket
