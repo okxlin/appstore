@@ -1,6 +1,6 @@
 services:
   wizarr:
-    image: "ghcr.io/wizarrrr/wizarr:v2026.12.2@sha256:078d754c15b2f0ea64c0930884e7c183da81df7a104d84e2d9029902805dacef"
+    image: "ghcr.io/wizarrrr/wizarr:v2027.1.0@sha256:05279ea2f9877a57a42f4f2919b5ececa6073d93ad0daa1c9d613fbc722faf9f"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     networks:
