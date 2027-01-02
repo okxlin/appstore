@@ -1,0 +1,179 @@
+additionalProperties:
+  formFields:
+  - default: 3000
+    envKey: PANEL_APP_PORT_HTTP
+    labelZh: HTTP 端口
+    labelEn: HTTP Port
+    label:
+      en: HTTP Port
+      es-es: Puerto HTTP
+      fa: پورت HTTP
+      ja: HTTP ポート
+      ms: Port HTTP
+      pt-br: Porta HTTP
+      ru: Порт HTTP
+      ko: HTTP 포트
+      zh-Hant: HTTP 埠
+      zh: HTTP 端口
+      tr: HTTP Bağlantı Noktası
+      lo: ພອດ HTTP
+      zh-hant: HTTP 埠
+      pt-BR: Porta HTTP
+      es-ES: Puerto HTTP
+    required: true
+    type: number
+    edit: true
+    rule: paramPort
+    description:
+      en: Keep external access off. The admin interface allows passwordless access.
+      es-es: Mantenga desactivado el acceso externo. La administración no requiere contraseña.
+      fa: دسترسی خارجی را غیرفعال نگه دارید. پنل مدیریت بدون رمز عبور در دسترس است.
+      ja: 管理画面にはパスワードなしでアクセスできるため、外部アクセスは無効のままにしてください。
+      ms: Biarkan akses luaran dimatikan. Antara muka pentadbiran boleh diakses tanpa kata laluan.
+      pt-br: Mantenha o acesso externo desativado. O painel de administração permite acesso sem senha.
+      ru: Оставьте внешний доступ отключённым. Панель управления доступна без пароля.
+      ko: 관리 화면에 비밀번호 없이 접근할 수 있으므로 외부 접근을 꺼 두세요.
+      zh-Hant: 管理介面可免密碼存取，請關閉連接埠的外部存取。
+      zh: 管理界面可免密访问，请关闭「端口外部访问」。
+      tr: Yönetim paneline parolasız erişilebildiği için dış erişimi kapalı tutun.
+      lo: ປິດການເຂົ້າເຖິງຈາກພາຍນອກໄວ້ ເພາະສາມາດເຂົ້າໜ້າຈັດການໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ລະຫັດຜ່ານ.
+      zh-hant: 管理介面可免密碼存取，請關閉連接埠的外部存取。
+      pt-BR: Mantenha o acesso externo desativado. O painel de administração permite acesso sem senha.
+      es-ES: Mantenga desactivado el acceso externo. La administración no requiere contraseña.
+  - default: ''
+    envKey: PANEL_DB_HOST
+    key: postgresql
+    labelEn: Database Service
+    labelZh: 数据库服务
+    label:
+      en: Database Service
+      es-es: Servicio de base de datos
+      fa: سرویس پایگاه داده
+      ja: データベースサービス
+      ms: Perkhidmatan Pangkalan Data
+      pt-br: Serviço de Banco de Dados
+      ru: Сервис баз данных
+      ko: 데이터베이스 서비스
+      zh-Hant: 資料庫服務
+      zh: 数据库服务
+      tr: Veritabanı Hizmeti
+      lo: ບໍລິການຖານຂໍ້ມູນ
+      zh-hant: 資料庫服務
+      pt-BR: Serviço de Banco de Dados
+      es-ES: Servicio de base de datos
+    required: true
+    type: service
+  - default: mediary
+    envKey: PANEL_DB_NAME
+    labelZh: 数据库名
+    labelEn: Database Name
+    label:
+      en: Database Name
+      es-es: Nombre de la base de datos
+      fa: نام پایگاه داده
+      ja: データベース名
+      ko: 데이터베이스 이름
+      ms: Nama Pangkalan Data
+      pt-br: Nome do Banco de Dados
+      ru: Имя базы данных
+      tr: Veritabanı Adı
+      zh: 数据库名
+      zh-Hant: 資料庫名稱
+      lo: ຊື່ຖານຂໍ້ມູນ
+      zh-hant: 資料庫名稱
+      pt-BR: Nome do Banco de Dados
+      es-ES: Nombre de la base de datos
+    required: true
+    type: text
+    rule: paramCommon
+    random: true
+    edit: false
+  - default: mediary
+    envKey: PANEL_DB_USER
+    labelEn: Database User
+    labelZh: 数据库用户
+    label:
+      en: Database User
+      es-es: Usuario de la base de datos
+      fa: کاربر پایگاه داده
+      ja: データベースユーザー
+      ms: Pengguna Pangkalan Data
+      pt-br: Usuário do Banco de Dados
+      ru: Пользователь базы данных
+      ko: 데이터베이스 사용자
+      zh-Hant: 資料庫用戶
+      zh: 数据库用户
+      tr: Veritabanı Kullanıcısı
+      lo: ຊື່ຜູ້ໃຊ້ຖານຂໍ້ມູນ
+      zh-hant: 資料庫用戶
+      pt-BR: Usuário do Banco de Dados
+      es-ES: Usuario de la base de datos
+    random: true
+    required: true
+    rule: paramCommon
+    type: text
+    edit: false
+  - default: mediary
+    envKey: PANEL_DB_USER_PASSWORD
+    labelEn: Database Password
+    labelZh: 数据库密码
+    label:
+      en: Database Password
+      es-es: Contraseña de la base de datos
+      fa: رمز عبور پایگاه داده
+      ja: データベースのパスワード
+      ms: Kata Laluan Pangkalan Data
+      pt-br: Senha do Banco de Dados
+      ru: Пароль базы данных
+      ko: 데이터베이스 비밀번호
+      zh-Hant: 資料庫密碼
+      zh: 数据库密码
+      tr: Veritabanı Parolası
+      lo: ລະຫັດຜ່ານຖານຂໍ້ມູນ
+      zh-hant: 資料庫密碼
+      pt-BR: Senha do Banco de Dados
+      es-ES: Contraseña de la base de datos
+    random: true
+    required: true
+    rule: paramComplexity
+    type: password
+    edit: false
+  - default: ''
+    envKey: MEDIA_TRACK_WORKER_SECRET
+    labelZh: 工作流密钥
+    labelEn: Workflow secret
+    label:
+      zh: 工作流密钥
+      zh-Hant: 工作流程金鑰
+      en: Workflow secret
+      es-es: Clave secreta de los flujos de trabajo
+      fa: کلید محرمانهٔ گردش کار
+      ja: ワークフローの秘密鍵
+      ko: 워크플로 비밀 키
+      ms: Kunci rahsia aliran kerja
+      pt-br: Chave secreta do fluxo de trabalho
+      ru: Секретный ключ рабочих процессов
+      tr: İş akışı gizli anahtarı
+      lo: ກະແຈລັບຂອງຂັ້ນຕອນວຽກ
+      zh-hant: 工作流程金鑰
+      pt-BR: Chave secreta do fluxo de trabalho
+      es-ES: Clave secreta de los flujos de trabajo
+    description:
+      zh: 请单独生成随机密钥，不要复用数据库密码。
+      zh-Hant: 請另外產生隨機金鑰，請勿重複使用資料庫密碼。
+      en: Generate a separate random key. Keep it distinct from the database password.
+      es-es: Genere una clave aleatoria distinta de la contraseña de la base de datos.
+      fa: یک کلید تصادفی جدا از گذرواژهٔ پایگاه داده بسازید.
+      ja: データベースのパスワードとは別にランダムな鍵を生成してください。
+      ko: 데이터베이스 암호와 다른 임의의 키를 생성하세요.
+      ms: Jana kunci rawak yang berbeza daripada kata laluan pangkalan data.
+      pt-br: Gere uma chave aleatória diferente da senha do banco de dados.
+      ru: Создайте случайный ключ, отличный от пароля базы данных.
+      tr: Veritabanı parolasından farklı, rastgele bir anahtar oluşturun.
+      lo: ສ້າງກະແຈແບບສຸ່ມທີ່ຕ່າງຈາກລະຫັດຜ່ານຖານຂໍ້ມູນ.
+      zh-hant: 請另外產生隨機金鑰，請勿重複使用資料庫密碼。
+      pt-BR: Gere uma chave aleatória diferente da senha do banco de dados.
+      es-ES: Genere una clave aleatoria distinta de la contraseña de la base de datos.
+    required: true
+    type: password
+    edit: true
