@@ -1,9 +1,14 @@
 # Joplin（浏览器版）
 
-## 应用简介
-Joplin（浏览器版）。
+## 产品介绍
+Joplin（浏览器版）使用 LinuxServer Joplin 镜像，提供浏览器访问的 Joplin 桌面界面。
 
 英文说明：Joplin (browser).
+
+## 主要功能
+- 通过浏览器使用 Joplin 桌面界面。
+- 使用 Basic Auth 保护 Web 访问。
+- 配置保存在 Docker 命名卷 `joplin-config` 中。
 
 ## 部署说明
 - 本应用使用 Docker Compose 在 1Panel 中部署。
@@ -39,6 +44,11 @@ Joplin（浏览器版）。
 - `PASSWORD`：密码
 
 > 安全提示：该容器 GUI 内含终端且具备高权限能力，不建议直接暴露公网；如需公网访问，建议放在反向代理后并增加更强的认证与访问控制。
+
+## 升级与数据保留
+- 从 3.7.27 升级到 3.7.28 时继续使用命名卷 `joplin-config`，现有配置和用户数据会沿用。
+- 升级脚本只为缺少的 LinuxServer 配置项补默认值；已有非空密码和自定义值会保留，空密码会生成新值。
+- 卸载会移除容器，但保留 `joplin-config` 数据卷。确认备份后，才手动删除该卷。
 
 ## 参考资料
 - 官网: <https://joplinapp.org>
