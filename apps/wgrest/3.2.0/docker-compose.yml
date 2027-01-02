@@ -1,6 +1,6 @@
 services:
   wgrest:
-    image: "ghcr.io/suquant/wgrest:3.1.1@sha256:65d230359ea2b04848e50bf6a4b226296ff0d0e2817b6ec8a192891a908dc568"
+    image: "ghcr.io/suquant/wgrest:3.2.0@sha256:b466b9c32af1c5addf8f2ef813fdd5f4f527dc497af653c11c9a3df0e6b35655"
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     cap_add:
